@@ -64,7 +64,7 @@ const MARKUP = `<section class="cd-hx" aria-label="Court designer introduction">
 
 function mountHero3D(el: HTMLElement): () => void {
   const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
   r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;
   el.appendChild(r.domElement);
   const sc=new THREE.Scene();
@@ -176,7 +176,7 @@ function mountCourtDesigner(root: HTMLElement, tr: (s: string) => string): { dis
   // ---------- 3D ----------
   const host=$('c');
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   host.appendChild(renderer.domElement);
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(45,1,0.1,500);
@@ -952,14 +952,21 @@ function mountCourtDesigner(root: HTMLElement, tr: (s: string) => string): { dis
 export function CourtDesignerPage() {
   const ref = useRef<HTMLDivElement>(null)
   const { t } = useI18n()
+  const pageTitle = t('Craft Your Court')
+  useEffect(() => { document.title = `${pageTitle} | India Sports Infra` }, [pageTitle])
   const tRef = useRef(t)
   tRef.current = t
   const handle = useRef<{ dispose: () => void; relocalize: () => void } | null>(null)
   useEffect(() => {
     if (!ref.current) return
-    const h = mountCourtDesigner(ref.current, (s) => tRef.current(s))
-    handle.current = h
-    return () => { handle.current = null; h.dispose() }
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const sync = () => {
+      if (mq.matches && ref.current && !handle.current) handle.current = mountCourtDesigner(ref.current, (s) => tRef.current(s))
+      if (!mq.matches && handle.current) { handle.current.dispose(); handle.current = null }
+    }
+    sync()
+    mq.addEventListener('change', sync)
+    return () => { mq.removeEventListener('change', sync); handle.current?.dispose(); handle.current = null }
   }, [])
   // the dictionary loads after the language is picked, so this string changes once the translations are ready
   const sig = t('Choose your sport')

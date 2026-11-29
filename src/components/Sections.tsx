@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ArrowUp, ArrowUpRight, ChevronDown, BadgeCheck, FileCheck, FlaskConical, ShieldCheck, Check, ChevronLeft, ChevronRight, ChevronsRight, Mail, MapPin, MessageCircle, Phone, Play, Plus, Send, User, Trophy, Clock, X, CalendarDays, Radio, Layers, UsersRound } from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, ChevronDown, ShieldCheck, Check, ChevronLeft, ChevronRight, ChevronsRight, Mail, MapPin, MessageCircle, Phone, Play, Plus, Send, User, Trophy, Clock, X, CalendarDays, Radio, Layers, UsersRound } from 'lucide-react'
 import {
   A, CAPABILITIES, CERTS, CONTACT, FAQS, GALLERY, NAV, ZOHO, PORTFOLIO, TESTIMONIALS, VIDEOS,
 } from '../data/content'
@@ -10,13 +10,13 @@ import { useI18n } from '../i18n'
 import { postLead } from '../lib/zoho'
 import { getPrefs, openCookieSettings, useConsent } from '../lib/consent'
 import { useLightTheme } from '../lib/theme'
-import ProjectGlobe from './ProjectGlobe'
 import { Facebook, Instagram, Linkedin, Youtube } from './Brand'
 import CallDatePicker, { iso } from './CallDatePicker'
 import { Counter, Reveal } from './ui'
-import Beams from './Beams'
-import DomeGallery from './DomeGallery'
-import FolderFloat from './FolderFloat'
+const ProjectGlobe = lazy(() => import('./ProjectGlobe'))
+const Beams = lazy(() => import('./Beams'))
+const DomeGallery = lazy(() => import('./DomeGallery'))
+const FolderFloat = lazy(() => import('./FolderFloat'))
 
 export function Head({ num, label, title, aside }: { num?: string; label: string; title: string; aside?: string }) {
   const { t } = useI18n()
@@ -222,7 +222,7 @@ export function About() {
     <div className="about-dark" ref={wrap}>
       <section id="about" className="ab-hero ab2">
         <div className="about-cubes" aria-hidden="true">
-          <Beams className="holo-bg" color={lightTheme ? '#3564AE' : '#C7D7EC'} backgroundColor={lightTheme ? '#EEF3F9' : '#07152C'} beamWidth={150} rotation={28} speed={0.8} glow={0.55} lightMode={lightTheme} opacity={lightTheme ? 0.55 : 0.88} />
+          <Suspense fallback={null}><Beams className="holo-bg" color={lightTheme ? '#3564AE' : '#C7D7EC'} backgroundColor={lightTheme ? '#EEF3F9' : '#07152C'} beamWidth={150} rotation={28} speed={0.8} glow={0.55} lightMode={lightTheme} opacity={lightTheme ? 0.55 : 0.88} /></Suspense>
         </div>
         <svg className="ab2-rings" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g fill="none">
@@ -311,7 +311,7 @@ export function About() {
           <h2 className="ab-h2" id="dome-gallery-title">{t("Founder's")} <span>{t('Gallery')}</span></h2>
         </Reveal>
         <div className="about-dome-gallery" ref={galleryStage}>
-          <DomeGallery
+          <Suspense fallback={null}><DomeGallery
             images={DOME_IMAGES}
             fit={1.67}
             zoom={1.06}
@@ -328,7 +328,7 @@ export function About() {
               galleryTrigger.current = trigger
               setGalleryImage(image)
             }}
-          />
+          /></Suspense>
         </div>
         <dialog
           ref={galleryPreview}
@@ -349,7 +349,7 @@ export function About() {
             <Link to="/contact" className="vis-btn"><span className="vis-t">{t('Talk to our team')}</span><span className="vis-a"><ArrowRight size={18} /></span></Link>
           </Reveal>
           <div className="ab-vision-folder">
-            <FolderFloat
+            <Suspense fallback={null}><FolderFloat
               label={t('Our vision')}
               sublabel={t('On and off the court')}
               items={[t('Player safety'), t('Better play'), t('Court design'), t('Sports flooring')]}
@@ -362,7 +362,7 @@ export function About() {
               itemTextColor={lightTheme ? '#fff' : '#18181b'}
               width={200}
               spread={128}
-            />
+            /></Suspense>
           </div>
         </div>
       </section>
@@ -404,7 +404,7 @@ export function Products() {
     <>
     <section className="ph2">
       <div className="ph2-mosaic" aria-hidden="true">
-        <Beams className="holo-bg" color={lightTheme ? '#3564AE' : '#7FA5E6'} backgroundColor={lightTheme ? '#EEF3F9' : '#07152C'} beamWidth={145} rotation={30} speed={0.85} glow={0.6} lightMode={lightTheme} opacity={lightTheme ? 0.55 : 0.9} />
+        <Suspense fallback={null}><Beams className="holo-bg" color={lightTheme ? '#3564AE' : '#7FA5E6'} backgroundColor={lightTheme ? '#EEF3F9' : '#07152C'} beamWidth={145} rotation={30} speed={0.85} glow={0.6} lightMode={lightTheme} opacity={lightTheme ? 0.55 : 0.9} /></Suspense>
       </div>
       <div className="ph2-in">
         <div className="ph2-copy">
@@ -492,7 +492,7 @@ export function Reach() {
               <div><dt>2</dt><dd>{t('Offices')}</dd></div>
             </dl>
           </div>
-          <ProjectGlobe />
+          <Suspense fallback={null}><ProjectGlobe /></Suspense>
           <div className="tickets">
             {PLACES.map((pl, i) => (
               <Reveal key={pl.name} delay={(i % 3) * 0.07} className={`ticket ${pl.origin ? 'origin' : ''}`}>
@@ -518,59 +518,31 @@ export function Reach() {
 export function Certifications() {
   const { t } = useI18n()
   const [sel, setSel] = useState<number | null>(null)
+  const certTrigger = useRef<HTMLButtonElement | null>(null)
   const n = CERTS.length
-  const heading = t('Tested and Approved.').split(' ')
   const go = (d: number) => setSel((i) => (i === null ? i : (i + d + n) % n))
-  const loop = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const [hovered, setHovered] = useState(false)
   useEffect(() => {
-    const el = loop.current
-    if (!el) return
-    let raf = 0
-    const mark = () => {
-      raf = 0
-      const mid = el.scrollLeft + el.clientWidth / 2
-      let best: HTMLElement | null = null
-      let dist = Infinity
-      el.querySelectorAll<HTMLElement>('.cert').forEach((c) => {
-        const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid)
-        c.classList.remove('mid')
-        if (d < dist) { dist = d; best = c }
-      })
-      best && (best as HTMLElement).classList.add('mid')
-    }
-    const on = () => { if (!raf) raf = requestAnimationFrame(mark) }
-    mark()
-    const mq = window.matchMedia('(max-width: 680px)')
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let paused = false
-    let resume = 0
-    const hold = () => { paused = true; clearTimeout(resume) }
-    const release = () => { clearTimeout(resume); resume = window.setTimeout(() => { paused = false }, 3500) }
-    const tick = window.setInterval(() => {
-      if (!mq.matches || reduce || paused || document.hidden) return
-      const cards = el.querySelectorAll<HTMLElement>('.cert')
-      const half = cards[n].offsetLeft - cards[0].offsetLeft
-      const step = cards[1].offsetLeft - cards[0].offsetLeft
-      if (el.scrollLeft >= half) {
-        el.style.scrollSnapType = 'none'
-        el.scrollLeft -= half
-        requestAnimationFrame(() => { el.style.scrollSnapType = '' ; el.scrollBy({ left: step, behavior: 'smooth' }) })
-      } else el.scrollBy({ left: step, behavior: 'smooth' })
-    }, 2600)
-    el.addEventListener('touchstart', hold, { passive: true })
-    el.addEventListener('touchend', release, { passive: true })
-    el.addEventListener('pointerdown', hold)
-    el.addEventListener('pointerup', release)
-    el.addEventListener('scroll', on, { passive: true })
-    window.addEventListener('resize', on)
-    return () => { clearInterval(tick); clearTimeout(resume); el.removeEventListener('touchstart', hold); el.removeEventListener('touchend', release); el.removeEventListener('pointerdown', hold); el.removeEventListener('pointerup', release); el.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf) }
-  }, [])
+    if (sel !== null || hovered || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const tick = window.setInterval(() => { if (!document.hidden) setActive(i => (i + 1) % n) }, 3200)
+    return () => clearInterval(tick)
+  }, [sel, hovered, n])
   useEffect(() => {
     if (sel === null) return
     const k = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSel(null)
       if (e.key === 'ArrowRight') go(1)
       if (e.key === 'ArrowLeft') go(-1)
+      if (e.key === 'Tab') {
+        const dialog = document.querySelector<HTMLElement>('.cert-lb')
+        const controls = dialog?.querySelectorAll<HTMLButtonElement>('button')
+        if (!dialog || !controls?.length) return
+        const first = controls[0]
+        const last = controls[controls.length - 1]
+        if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { e.preventDefault(); last.focus() }
+        else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) { e.preventDefault(); first.focus() }
+      }
     }
     window.addEventListener('keydown', k)
     document.body.style.overflow = 'hidden'
@@ -579,31 +551,25 @@ export function Certifications() {
   return (
     <section id="certifications" className="section">
       <div className="container">
-        <div className="cert-head">
-          <span className="cert-kicker"><ShieldCheck size={15} /> {t('Certification')}</span>
-          <h2>{heading.map((w, i) => (i === heading.length - 1 ? <em key={i}>{w}</em> : <span key={i}>{w} </span>))}</h2>
-          <p>{t('BWF equipment approvals and laboratory reports for shock absorption, vertical deformation and friction. Select a document to view it.')}</p>
-          <ul className="cert-badges">
-            <li><BadgeCheck size={17} /> {t('BWF approved')}</li>
-            <li><FlaskConical size={17} /> {t('Lab tested')}</li>
-            <li><FileCheck size={17} /> {n} {t('documents')}</li>
-          </ul>
+        <div className="cert-head cert-intro">
+          <span className="cert-kicker"><ShieldCheck size={16} /> {t('Certification')} <span className="cert-intro-count">{String(n).padStart(2, '0')} {t('documents')}</span></span>
+          <h2><span>{t('Built for play.')}</span><em>{t('Backed by proof.')}</em></h2>
+          <p>{t('Explore our BWF equipment approvals, laboratory test reports and project completion certificates. Select a document to view it.')}</p>
         </div>
       </div>
-      <div className="cert-loop" ref={loop}>
-        <div className="cert-track">
-          {[...CERTS, ...CERTS].map((c, k) => {
-            const i = k % CERTS.length
+      <div className="proof-stage" aria-label={t('Certification')}>
+          {CERTS.map((c, i) => {
+            let offset = (i - active + n) % n
+            if (offset > n / 2) offset -= n
             return (
-              <button key={k} className="cert" onClick={() => setSel(i)} aria-hidden={k >= CERTS.length} tabIndex={k >= CERTS.length ? -1 : 0}>
-                <span className="cert-paper"><img src={A(c.image)} alt={t(c.title)} width="800" height="1000" loading="lazy" /></span>
+              <button key={c.title} className={`proof-card ${offset === 0 ? 'center' : ''}`} style={{ ['--x' as string]: `${Math.sign(offset) * (offset === 0 ? 0 : 290 + Math.max(0, Math.abs(offset) - 1) * 185)}px`, ['--xm' as string]: `${Math.sign(offset) * (offset === 0 ? 0 : 200 + Math.max(0, Math.abs(offset) - 1) * 130)}px`, ['--scale' as string]: offset === 0 ? 1 : Math.abs(offset) === 1 ? .84 : .7, ['--opacity' as string]: Math.abs(offset) === 3 ? .82 : 1, ['--depth' as string]: 4 - Math.abs(offset) }} onMouseEnter={() => { if (offset === 0) setHovered(true) }} onMouseLeave={() => setHovered(false)} onFocus={() => { if (offset === 0) setHovered(true) }} onBlur={() => setHovered(false)} onClick={(e) => { if (offset === 0) { certTrigger.current = e.currentTarget; setSel(i) } else setActive(i) }} aria-label={t(c.title)} aria-current={offset === 0 ? 'true' : undefined} tabIndex={Math.abs(offset) <= 2 ? 0 : -1}>
+                <span className="cert-paper"><img src={A(c.image)} alt="" width="800" height="1000" loading="lazy" /></span>
                 <span className="cert-name">{t(c.title)}</span>
               </button>
             )
           })}
-        </div>
       </div>
-      {createPortal(<AnimatePresence>
+      {createPortal(<AnimatePresence onExitComplete={() => { certTrigger.current?.focus({ preventScroll: true }); certTrigger.current = null }}>
         {sel !== null && (
           <motion.div className="lightbox cert-lb" role="dialog" aria-modal="true" aria-label={t(CERTS[sel].title)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSel(null)}>
             <button className="lb-close" aria-label="Close" autoFocus><X size={22} /></button>
@@ -649,7 +615,7 @@ export function Videos() {
         </div>
         <div className="vd-stage">
           <div className="vd-frame">
-            {playing && !media ? (
+            {!media ? (
               <div className="media-off"><p>{t('Videos need the Embedded media cookies.')}</p><button type="button" onClick={openCookieSettings}>{t('Change cookie settings')}</button></div>
             ) : playing ? (
               <iframe key={v.id} src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`} title={v.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
@@ -660,10 +626,10 @@ export function Videos() {
               </button>
             )}
           </div>
-          <button className="vd-next" onClick={() => pick(next)} aria-label={`${t('Up next')}: ${VIDEOS[next].title}`}>
+          {media && <button className="vd-next" onClick={() => pick(next)} aria-label={`${t('Up next')}: ${VIDEOS[next].title}`}>
             <img src={`https://i.ytimg.com/vi/${VIDEOS[next].id}/mqdefault.jpg`} alt="" loading="lazy" />
             <span><small>{t('Up next')}</small><b>{t(VIDEOS[next].title)}</b></span>
-          </button>
+          </button>}
         </div>
       </div>
     </section>
@@ -712,10 +678,10 @@ export function Testimonials() {
             <div className="tm-nav"><button type="button" onClick={() => shift(-1)} aria-label={t('Previous')}>&lsaquo;</button><button type="button" onClick={() => shift(1)} aria-label={t('Next')}>&rsaquo;</button></div>
           </div>
         </div>
-        <div className="tm-grid" ref={gridRef} role="list">
+        <div className="tm-grid" ref={gridRef}>
           {[...visible, ...visible].map((x, i) => (
             <Reveal key={`${x.name}-${start}-${i}`} delay={i * 0.06} className={`tm-cell ${i >= visible.length ? 'tm-duplicate' : ''}`}>
-              <figure className={`tm-card ${i === 1 ? 'alt' : ''}`} role="listitem">
+              <figure className={`tm-card ${i === 1 ? 'alt' : ''}`}>
                 <span className="tm-mark" aria-hidden="true">&ldquo;</span>
                 <blockquote>{t(x.quote)}</blockquote>
                 <figcaption className="who"><span className="ini">{initials(x.name)}</span><span><strong>{x.name}</strong><small>{t(x.role)}</small></span></figcaption>
@@ -953,7 +919,7 @@ export function Contact() {
   return (
     <>
       <section id="contact" className="section contact-sec">
-        <div className="c-bg" aria-hidden="true"><Beams className="contact-holo" color={lightTheme ? '#3564AE' : '#9EBBE8'} backgroundColor={lightTheme ? '#EEF3F9' : '#07152C'} beamWidth={125} rotation={26} speed={0.7} glow={0.5} lightMode={lightTheme} opacity={lightTheme ? 0.4 : 0.46} /><i className="c-wall" /><i className="c-floor" /></div>
+        <div className="c-bg" aria-hidden="true"><Suspense fallback={null}><Beams className="contact-holo" color={lightTheme ? '#3564AE' : '#9EBBE8'} backgroundColor={lightTheme ? '#EEF3F9' : '#07152C'} beamWidth={125} rotation={26} speed={0.7} glow={0.5} lightMode={lightTheme} opacity={lightTheme ? 0.4 : 0.46} /></Suspense><i className="c-wall" /><i className="c-floor" /></div>
         <div className="container contact-grid">
           <div className="contact-side">
             <span className="c-kicker"><ChevronsRight size={16} /> {t('Contact')}</span>
