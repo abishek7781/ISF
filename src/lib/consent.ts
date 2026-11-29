@@ -8,7 +8,7 @@ export type Prefs = { decided: boolean; analytics: boolean; media: boolean }
 
 const read = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
 
-/** What the visitor allows. Until they choose: analytics off, and embedded media on (the videos use YouTube's privacy-enhanced player). */
+/** Optional analytics and third-party media remain off until the visitor chooses. */
 export function getPrefs(): Prefs {
   const v = read(KEY)
   if (v === 'all') return { decided: true, analytics: true, media: true }
@@ -16,10 +16,11 @@ export function getPrefs(): Prefs {
   if (v === 'custom') {
     try { const p = JSON.parse(read(PREFS) || '{}'); return { decided: true, analytics: !!p.analytics, media: !!p.media } } catch { /* fall through */ }
   }
-  return { decided: false, analytics: false, media: true }
+  return { decided: false, analytics: false, media: false }
 }
 
 export function savePrefs(analytics: boolean, media: boolean) {
+  const hadPageSense = !!document.getElementById('pagesense')
   const v = analytics && media ? 'all' : !analytics && !media ? 'essential' : 'custom'
   try {
     localStorage.setItem(KEY, v)
@@ -27,6 +28,8 @@ export function savePrefs(analytics: boolean, media: boolean) {
   } catch { /* storage unavailable */ }
   applyConsent()
   window.dispatchEvent(new CustomEvent('isf-consent', { detail: getPrefs() }))
+  // Removing a script element does not undo code it already ran; reload after revoking analytics.
+  if (hadPageSense && !analytics) window.location.reload()
 }
 
 export const openCookieSettings = () => window.dispatchEvent(new Event('isf-open-consent'))
@@ -39,7 +42,7 @@ export function applyConsent() {
     s.src = PAGESENSE
     s.async = true
     // load it when the browser is idle, so it never competes with the page itself
-    const add = () => document.body.appendChild(s)
+    const add = () => { if (getPrefs().analytics && !document.getElementById('pagesense')) document.body.appendChild(s) }
     const ric = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback
     if (ric) ric(add, { timeout: 4000 }); else window.setTimeout(add, 2500)
   }

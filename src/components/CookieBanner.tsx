@@ -11,7 +11,7 @@ export default function CookieBanner() {
   const [leaving, setLeaving] = useState(false)
   const [open, setOpen] = useState(false)
   const [analytics, setAnalytics] = useState(false)
-  const [media, setMedia] = useState(true)
+  const [media, setMedia] = useState(false)
   const bar = useRef<HTMLDivElement>(null)
 
   // On the home page the call-back popup comes first; the cookie bar appears once that popup is closed.

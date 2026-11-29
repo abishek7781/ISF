@@ -1,17 +1,19 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Analytics } from '@vercel/analytics/react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, type Location } from 'react-router-dom'
 import Header from './components/Header'
 import { FloatingActions, Footer } from './components/Sections'
 import { A } from './data/content'
+import { useConsent } from './lib/consent'
 import CookieBanner from './components/CookieBanner'
 import EntryForm from './components/EntryForm'
-import PrivacyPage from './components/Privacy'
 import { AboutPage, ContactPage, HomePage, PortfolioPage, ProductsPage, ScrollToTop } from './pages'
-import { CourtDesignerPage } from './components/CourtDesigner'
 
 import { NotFound } from './components/Tools'
+
+const PrivacyPage = lazy(() => import('./components/Privacy'))
+const CourtDesignerPage = lazy(() => import('./components/CourtDesigner').then(m => ({ default: m.CourtDesignerPage })))
 
 function PreLogo() {
   return (
@@ -23,26 +25,15 @@ function PreLogo() {
   )
 }
 
-/** After the page has settled, quietly fetch the 3D code so the Portfolio page opens fast. Skipped on slow or data-saving connections. */
-function prefetch3D() {
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
-  if (c?.saveData || /(^|-)2g$|3g/.test(c?.effectiveType || '')) return
-  const go = () => { const ric = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback; (ric ?? ((f: () => void) => setTimeout(f, 1500)))(() => void import('./components/PortfolioBuilds'), { timeout: 6000 }) }
-  if (document.readyState === 'complete') window.setTimeout(go, 5000)
-  else window.addEventListener('load', () => window.setTimeout(go, 5000), { once: true })
-}
-
 function Preloader() {
   const [open, setOpen] = useState(false)
   // The intro animation is for phones and tablets only; laptops and desktops go straight in.
-  const [gone, setGone] = useState(() => window.matchMedia('(min-width: 1081px)').matches)
+  const [gone, setGone] = useState(() => window.matchMedia('(max-width: 680px), (min-width: 1081px), (prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
-    prefetch3D()
     if (gone) return
     document.body.style.overflow = 'hidden'
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const t1 = window.setTimeout(() => { setOpen(true); document.body.style.overflow = '' }, 1200)
-    const t2 = window.setTimeout(() => setGone(true), reduce ? 1300 : 1850)
+    const t1 = window.setTimeout(() => { setOpen(true); document.body.style.overflow = '' }, 350)
+    const t2 = window.setTimeout(() => setGone(true), 1000)
     return () => { clearTimeout(t1); clearTimeout(t2); document.body.style.overflow = '' }
   }, [])
   if (gone) return null
@@ -73,8 +64,8 @@ function PageRoutes({ location }: { location: Location }) {
       <Route path="/portfolio" element={<PortfolioPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
-      <Route path="/designer" element={<CourtDesignerPage />} />
-      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/designer" element={<Suspense fallback={null}><CourtDesignerPage /></Suspense>} />
+      <Route path="/privacy" element={<Suspense fallback={null}><PrivacyPage /></Suspense>} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
@@ -91,6 +82,7 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  const { analytics } = useConsent()
   const [theme, setTheme] = useState<string>(() => document.documentElement.dataset.theme || 'light')
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -127,7 +119,7 @@ export default function App() {
       <FloatingActions />
       <EntryForm />
       <CookieBanner />
-      <Analytics />
+      {analytics && <Analytics />}
     </BrowserRouter>
   )
 }

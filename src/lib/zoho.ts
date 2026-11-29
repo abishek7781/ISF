@@ -7,6 +7,12 @@ export async function postLead(fields: Record<string, string>): Promise<void> {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ ...ZOHO.hidden, ...fields }).toString(),
   })
-  if (!response.ok) throw new Error('Zoho did not accept the lead request')
+  if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error('Zoho did not accept the lead request')
+  }
+  const result: unknown = await response.json()
+  if (!result || typeof result !== 'object' || !('ok' in result) || result.ok !== true) {
+    throw new Error('Zoho did not confirm the lead request')
+  }
 }
 

@@ -29,7 +29,7 @@ export function createStage(host: HTMLElement, o: Opts): Stage {
   const touch = window.matchMedia('(pointer: coarse)').matches
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, touch ? 1.25 : 1.5))
   renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = touch ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap
+  renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = o.exposure ?? 1
   renderer.outputColorSpace = THREE.SRGBColorSpace
