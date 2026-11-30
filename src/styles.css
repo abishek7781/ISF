@@ -94,7 +94,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 }
 
 /* Sitemap */
-.sitemap-page{--sitemap-ink:#EEF5F0;--sitemap-accent:#70D17A;--sitemap-line:#29493D;min-height:calc(100svh - 80px);padding:clamp(32px,4vw,56px) 0 72px;background:#07152C;color:var(--sitemap-ink);transition:background .35s,color .35s}
+.sitemap-page{--sitemap-ink:#EEF5F0;--sitemap-accent:#70D17A;--sitemap-line:#29493D;min-height:calc(100svh - 80px);padding:clamp(32px,4vw,56px) 0 72px;background-color:#07152C;background-image:linear-gradient(rgba(7,21,44,.93),rgba(7,21,44,.93)),url('/images/testimonials-bg.webp');background-size:cover;background-position:center;color:var(--sitemap-ink);transition:background .35s,color .35s}
 .sitemap-layout{display:grid;grid-template-columns:20% minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start;padding-top:0;border-top:0}
 .sitemap-intro{position:sticky;top:112px;display:block;padding-top:.6rem}
 .sitemap-intro>div{display:grid;gap:.9rem}
@@ -134,7 +134,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 [data-theme=light] .branch-section{background:rgba(255,255,255,.54);border-color:rgba(20,53,41,.13)}[data-theme=light] .branch-section:hover{background:#F2FAF3;border-color:rgba(47,141,74,.35)}[data-theme=light] .branch-heading{border-color:rgba(20,53,41,.12)}
 .branch-fold{display:grid!important}
 .sitemap-page{padding-top:clamp(105px,9vw,149px)!important}
-[data-theme=light] .sitemap-page{--sitemap-ink:#143529;--sitemap-accent:#2F8D4A;--sitemap-line:#AFCBB7;background:#F7FAF6;color:var(--sitemap-ink)}
+[data-theme=light] .sitemap-page{--sitemap-ink:#143529;--sitemap-accent:#2F8D4A;--sitemap-line:#AFCBB7;background-color:#F7FAF6;background-image:linear-gradient(rgba(247,250,246,.93),rgba(247,250,246,.93)),url('/images/testimonials-bg.webp');color:var(--sitemap-ink)}
 [data-theme=light] .sitemap-layout{border-color:rgba(20,53,41,.16)}
 [data-theme=light] .sitemap-intro p{color:#60786A}[data-theme=light] .sitemap-footnote{border-color:rgba(20,53,41,.14);color:#6B8175}
 @media (max-width:900px){.sitemap-layout{grid-template-columns:1fr;gap:2.5rem}.sitemap-intro{position:static;display:grid;grid-template-columns:1fr 1fr;gap:2rem}.sitemap-intro p{margin-top:1.7rem}.sitemap-footnote{grid-column:1/-1;margin-top:0}.branch-menu{max-width:none}}
