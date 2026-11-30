@@ -8,7 +8,7 @@ import BranchedMenu, { type BranchedMenuItem } from './BranchedMenu'
 
 const GROUPS: BranchedMenuItem[] = [
   {
-    label: 'Explore the site', children: [
+    label: 'Explore the site', icon: Layers01Icon, children: [
       { label: 'Home', value: '/', note: 'Our work, services and proof in one place.', icon: Home01Icon },
       { label: 'Products', value: '/products', note: 'Flooring systems for courts and sports venues.', icon: PackageIcon },
       { label: 'Portfolio', value: '/portfolio', note: 'A closer look at completed projects.', icon: Image01Icon },
@@ -16,7 +16,7 @@ const GROUPS: BranchedMenuItem[] = [
     ],
   },
   {
-    label: 'Plan your project', children: [
+    label: 'Plan your project', icon: PaintBoardIcon, children: [
       { label: 'Court designer', value: '/designer', note: 'Explore a court layout before you build.', icon: PaintBoardIcon },
       { label: 'Contact', value: '/contact', note: 'Request a callback, quote or site visit.', icon: Contact01Icon },
       { label: 'Certifications', value: '/about#certifications', note: 'See approvals, tests and completion proof.', icon: Certificate01Icon },
@@ -24,7 +24,7 @@ const GROUPS: BranchedMenuItem[] = [
     ],
   },
   {
-    label: 'Helpful information', children: [
+    label: 'Helpful information', icon: HelpCircleIcon, children: [
       { label: 'FAQ', value: '/#faq', note: 'Answers to common project questions.', icon: HelpCircleIcon },
       { label: 'Privacy policy', value: '/privacy', note: 'How we handle information and consent.', icon: LockIcon },
     ],

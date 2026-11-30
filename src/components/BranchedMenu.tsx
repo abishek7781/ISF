@@ -12,6 +12,7 @@ export interface BranchedMenuItem {
   label: string
   value?: string
   children?: BranchedMenuChild[]
+  icon?: ReactNode | IconSvgElement
 }
 
 interface BranchedMenuProps {
@@ -122,7 +123,8 @@ export default function BranchedMenu({
               aria-expanded={children ? isOpen : undefined}
               onClick={() => children ? toggle(index) : select(leafValue, item)}
             >
-              <span>{String(index + 1).padStart(2, '0')}</span>{item.label}
+              <span className="branch-heading-icon" aria-hidden="true">{item.icon && renderIcon(item.icon)}</span>
+              <span className="branch-heading-number">{String(index + 1).padStart(2, '0')}</span><strong>{item.label}</strong>
               {children && <i aria-hidden="true">{isOpen ? '−' : '+'}</i>}
             </button>
             {children && (
