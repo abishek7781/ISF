@@ -34,9 +34,11 @@ export default function Sitemap() {
     <section className="sitemap-page">
       <div className="container sitemap-wrap">
         <div className="sitemap-intro">
-          <span>Sitemap</span>
-          <h1>Everything, in one place.</h1>
-          <p>Browse the main pages and useful information across India Sports Infra.</p>
+          <div>
+            <span>Site index</span>
+            <h1>Sitemap</h1>
+          </div>
+          <p>Browse every page, service and useful resource across India Sports Infra.</p>
         </div>
 
         <div className="sitemap-grid">
