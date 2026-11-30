@@ -1,62 +1,60 @@
-import { ArrowUpRight } from 'lucide-react'
+import {
+  Certificate01Icon, Contact01Icon, HelpCircleIcon, Home01Icon, Image01Icon,
+  Layers01Icon, LockIcon, PackageIcon, PaintBoardIcon, UserGroupIcon,
+} from '@hugeicons/core-free-icons'
 import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import BranchedMenu, { type BranchedMenuItem } from './BranchedMenu'
 
-type SitemapItem = { label: string; to: string; note: string }
-type SitemapGroup = { label: string; items: SitemapItem[] }
-
-const GROUPS: SitemapGroup[] = [
+const GROUPS: BranchedMenuItem[] = [
   {
-    label: 'Explore the site', items: [
-      { label: 'Home', to: '/', note: 'Our work, services and proof in one place.' },
-      { label: 'Products', to: '/products', note: 'Flooring systems for courts and sports venues.' },
-      { label: 'Portfolio', to: '/portfolio', note: 'A closer look at completed projects.' },
-      { label: 'About', to: '/about', note: 'The people and thinking behind ISF.' },
+    label: 'Explore the site', children: [
+      { label: 'Home', value: '/', note: 'Our work, services and proof in one place.', icon: Home01Icon },
+      { label: 'Products', value: '/products', note: 'Flooring systems for courts and sports venues.', icon: PackageIcon },
+      { label: 'Portfolio', value: '/portfolio', note: 'A closer look at completed projects.', icon: Image01Icon },
+      { label: 'About', value: '/about', note: 'The people and thinking behind ISF.', icon: UserGroupIcon },
     ],
   },
   {
-    label: 'Plan your project', items: [
-      { label: 'Court designer', to: '/designer', note: 'Explore a court layout before you build.' },
-      { label: 'Contact', to: '/contact', note: 'Request a callback, quote or site visit.' },
-      { label: 'Certifications', to: '/about#certifications', note: 'See approvals, tests and completion proof.' },
-      { label: 'Our services', to: '/#services', note: 'From design and subfloors to handover.' },
+    label: 'Plan your project', children: [
+      { label: 'Court designer', value: '/designer', note: 'Explore a court layout before you build.', icon: PaintBoardIcon },
+      { label: 'Contact', value: '/contact', note: 'Request a callback, quote or site visit.', icon: Contact01Icon },
+      { label: 'Certifications', value: '/about#certifications', note: 'See approvals, tests and completion proof.', icon: Certificate01Icon },
+      { label: 'Our services', value: '/#services', note: 'From design and subfloors to handover.', icon: Layers01Icon },
     ],
   },
   {
-    label: 'Helpful information', items: [
-      { label: 'FAQ', to: '/#faq', note: 'Answers to common project questions.' },
-      { label: 'Privacy policy', to: '/privacy', note: 'How we handle information and consent.' },
+    label: 'Helpful information', children: [
+      { label: 'FAQ', value: '/#faq', note: 'Answers to common project questions.', icon: HelpCircleIcon },
+      { label: 'Privacy policy', value: '/privacy', note: 'How we handle information and consent.', icon: LockIcon },
     ],
   },
 ]
 
 export default function Sitemap() {
+  const navigate = useNavigate()
   return (
     <section className="sitemap-page">
       <div className="container sitemap-wrap">
-        <div className="sitemap-intro">
+        <div className="sitemap-layout">
+          <div className="sitemap-intro">
           <div>
             <span>Site index</span>
             <h1>Sitemap</h1>
           </div>
-          <p>Browse every page, service and useful resource across India Sports Infra.</p>
+            <p>Browse every page, service and useful resource across India Sports Infra.</p>
+            <div className="sitemap-footnote"><span>Can’t find what you need?</span><Link to="/contact">Talk to our team <span aria-hidden="true">↗</span></Link></div>
+          </div>
+          <BranchedMenu
+            items={GROUPS}
+            defaultOpen={[0, 1, 2]}
+            defaultActive="/"
+            onSelect={value => navigate(value)}
+            color="var(--sitemap-ink)"
+            accentColor="var(--sitemap-accent)"
+            lineColor="var(--sitemap-line)"
+          />
         </div>
-
-        <div className="sitemap-grid">
-          {GROUPS.map(({ label, items }, groupIndex) => (
-            <section className="sitemap-group" key={label}>
-              <div className="sitemap-group-head"><span>{String(groupIndex + 1).padStart(2, '0')}</span><h2>{label}</h2></div>
-              <ul className="sitemap-links">
-                {items.map((item) => (
-                  <li key={item.label}><Link className="sitemap-link" to={item.to}>
-                    <span><strong>{item.label}</strong><small>{item.note}</small></span><ArrowUpRight size={16} />
-                  </Link></li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-
-        <div className="sitemap-footnote"><span>Can’t find what you need?</span><Link to="/contact">Talk to our team <ArrowUpRight size={15} /></Link></div>
       </div>
     </section>
   )
