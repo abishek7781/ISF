@@ -8,7 +8,7 @@ import { A } from './data/content'
 import { useConsent } from './lib/consent'
 import CookieBanner from './components/CookieBanner'
 import EntryForm from './components/EntryForm'
-import { AboutPage, ContactPage, HomePage, PortfolioPage, ProductsPage, ScrollToTop } from './pages'
+import { AboutPage, ContactPage, HomePage, PortfolioPage, ProductsPage, SitemapPage, ScrollToTop } from './pages'
 
 import { NotFound } from './components/Tools'
 
@@ -64,6 +64,7 @@ function PageRoutes({ location }: { location: Location }) {
       <Route path="/portfolio" element={<PortfolioPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
+      <Route path="/sitemap" element={<SitemapPage />} />
       <Route path="/designer" element={<Suspense fallback={null}><CourtDesignerPage /></Suspense>} />
       <Route path="/privacy" element={<Suspense fallback={null}><PrivacyPage /></Suspense>} />
       <Route path="*" element={<NotFoundPage />} />

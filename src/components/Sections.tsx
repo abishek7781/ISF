@@ -1003,7 +1003,7 @@ export function Footer() {
         </nav>
         <div className="foot-m-info">
           <div><a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a><small>{t('Chennai, India')}</small></div>
-          <div className="r"><span>© 2026</span><Link to="/privacy">{t('Privacy Policy')}</Link></div>
+          <div className="r"><span>© 2026</span><Link to="/sitemap">Sitemap</Link><Link to="/privacy">{t('Privacy Policy')}</Link></div>
         </div>
       </div>
       <div className="container foot-desk">
@@ -1039,7 +1039,7 @@ export function Footer() {
         </div>
 
         <div className="foot-bottom">
-          <span>{t('© 2026 India Sports Infra. All rights reserved.')} <Link className="foot-priv" to="/privacy">{t('Privacy Policy')}</Link></span>
+          <span>{t('© 2026 India Sports Infra. All rights reserved.')} <Link className="foot-priv" to="/sitemap">Sitemap</Link> <Link className="foot-priv" to="/privacy">{t('Privacy Policy')}</Link></span>
           <button type="button" className="to-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t('Back to top')} <ArrowUp size={15} /></button>
         </div>
       </div>

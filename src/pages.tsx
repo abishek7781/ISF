@@ -9,6 +9,7 @@ import {
 import { Counter, Odometer, Reveal } from './components/ui'
 import { useI18n } from './i18n'
 import { A, CLIENTS, CONTACT, OUR_SERVICES, PARTNERS, STATS } from './data/content'
+import Sitemap from './components/Sitemap'
 
 const PortfolioBuilds = lazy(() => import('./components/PortfolioBuilds'))
 
@@ -167,6 +168,15 @@ export function ContactPage() {
     <div className="dark-page">
       <PageHeader title="Contact" text="Get a call back from our sports infrastructure team." />
       <Contact />
+    </div>
+  )
+}
+
+export function SitemapPage() {
+  return (
+    <div className="dark-page">
+      <PageHeader title="Sitemap" />
+      <Sitemap />
     </div>
   )
 }
