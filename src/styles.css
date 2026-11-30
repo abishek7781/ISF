@@ -95,7 +95,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 
 /* Sitemap */
 .sitemap-page{--sitemap-ink:#EEF5F0;--sitemap-accent:#70D17A;--sitemap-line:#29493D;min-height:calc(100svh - 80px);padding:clamp(96px,8vw,132px) 0 96px;background:#07152C;color:var(--sitemap-ink);transition:background .35s,color .35s}
-.sitemap-layout{display:grid;grid-template-columns:minmax(290px,.72fr) minmax(480px,1.28fr);gap:clamp(4rem,9vw,9rem);align-items:start;padding-top:clamp(1.5rem,3vw,2.5rem);border-top:1px solid rgba(188,218,205,.2)}
+.sitemap-layout{display:grid;grid-template-columns:20% minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start;padding-top:clamp(1.5rem,3vw,2.5rem);border-top:1px solid rgba(188,218,205,.2)}
 .sitemap-intro{position:sticky;top:112px;display:block;padding-top:.6rem}
 .sitemap-intro>div{display:grid;gap:.9rem}
 .sitemap-intro span{color:var(--sitemap-accent);font-size:.67rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
