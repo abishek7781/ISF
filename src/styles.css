@@ -123,10 +123,11 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 .branch-lines .branch-active-line{stroke:var(--bm-accent);transition:stroke-dashoffset var(--bm-draw) cubic-bezier(.23,1,.32,1)}
 .branch-item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:.8rem;width:100%;height:var(--bm-row);padding:0 0 0 var(--bm-indent);border:0;border-bottom:1px solid color-mix(in srgb,var(--bm-line) 55%,transparent);background:transparent;color:color-mix(in srgb,var(--bm-color) 63%,transparent);text-align:left;cursor:pointer;transition:color .2s,border-color .2s}
 .branch-item:hover,.branch-item[data-active]{color:var(--bm-color);border-color:color-mix(in srgb,var(--bm-accent) 32%,transparent)}
+.branch-item[data-active] .branch-copy strong{color:var(--bm-accent)}
 .branch-icon{display:inline-flex;color:var(--bm-accent);opacity:.68}.branch-item[data-active] .branch-icon,.branch-item:hover .branch-icon{opacity:1}
 .branch-copy{display:grid;gap:.2rem;min-width:0}.branch-copy strong{font-size:.88rem;font-weight:650}.branch-copy small{overflow:hidden;color:color-mix(in srgb,var(--bm-color) 43%,transparent);font-size:.7rem;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
 .branch-arrow{color:var(--bm-accent);font-size:.9rem;opacity:.45;transition:transform .2s,opacity .2s}.branch-item:hover .branch-arrow,.branch-item[data-active] .branch-arrow{opacity:1;transform:translate(3px,-3px)}
-[data-theme=light] .sitemap-page{--sitemap-ink:#143529;--sitemap-accent:#3F9E45;--sitemap-line:#BBD3C1;background:#F7FAF6;color:var(--sitemap-ink)}
+[data-theme=light] .sitemap-page{--sitemap-ink:#143529;--sitemap-accent:#2F8D4A;--sitemap-line:#AFCBB7;background:#F7FAF6;color:var(--sitemap-ink)}
 [data-theme=light] .sitemap-layout{border-color:rgba(20,53,41,.16)}
 [data-theme=light] .sitemap-intro p{color:#60786A}[data-theme=light] .sitemap-footnote{border-color:rgba(20,53,41,.14);color:#6B8175}
 @media (max-width:900px){.sitemap-layout{grid-template-columns:1fr;gap:2.5rem}.sitemap-intro{position:static;display:grid;grid-template-columns:1fr 1fr;gap:2rem}.sitemap-intro p{margin-top:1.7rem}.sitemap-footnote{grid-column:1/-1;margin-top:0}.branch-menu{max-width:none}}
