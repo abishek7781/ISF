@@ -98,7 +98,6 @@ export const GALLERY = [
 ]
 
 export const VIDEOS = [
-  { id: 'U71SKGrzVmo', title: 'Project showcase', by: 'India Sports Infra' },
   { id: '31yrUbdA_sM', title: 'Vidya Balan', by: 'Client testimonial' },
   { id: 'AWNZknvuUhI', title: 'M.K. Stalin Court Inauguration – Kolathur', by: 'India Sports Infra (ISI)' },
   { id: 'U74EYoUzCJc', title: 'TNBA VP Appreciation', by: 'India Sports Infra (ISI)' },
