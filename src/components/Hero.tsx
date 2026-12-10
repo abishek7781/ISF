@@ -60,7 +60,7 @@ export default function Hero() {
           ))}
         </h1>
         <div className="hero-bottom rise" style={{ animationDelay: '.6s' }}>
-          <p>FIRST INDIAN COMPANY TO DO B2C 700 badminton courts</p>
+          <p>India’s first B2C company focused exclusively on sports infrastructure, building better spaces for athletes and communities.</p>
           <div className="hero-cta">
             <Link to="/contact" className="visit-btn"><span className="vb-ico"><CalendarDays size={17} /></span><span className="vb-label">{t('Request a site visit')}</span><span className="vb-ico"><ArrowUpRight size={20} /></span></Link>
             <Link to="/portfolio" className="work-btn"><Play size={16} fill="currentColor" />{t('View our work')}</Link>
