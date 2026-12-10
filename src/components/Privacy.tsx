@@ -1,41 +1,87 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Baby, Building2, ClipboardList, Cookie, History, Hourglass, Lock, Mail, PlugZap, Share2, SlidersHorizontal, Target } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { CONTACT } from '../data/content'
 import { useI18n } from '../i18n'
 
 export const openCookieChoice = () => window.dispatchEvent(new Event('isf-open-consent'))
 
-const SECTIONS: [string, string][] = [
-  ['who', 'Who we are'],
-  ['collect', 'What we collect'],
-  ['use', 'How we use it'],
-  ['cookies', 'Cookies and storage'],
-  ['services', 'Services we use'],
-  ['sharing', 'Who we share it with'],
-  ['retention', 'How long we keep it'],
-  ['rights', 'Your choices and rights'],
-  ['security', 'Security'],
-  ['children', 'Children'],
-  ['changes', 'Changes to this policy'],
-  ['contact', 'Contact us'],
-]
+// id, title, one-line summary, icon
+const SECTIONS = [
+  ['who', 'Who we are', 'India Sports Infra decides how your information is used on this website.', Building2],
+  ['collect', 'What we collect', 'Your name, number and project details. Usage data only if you agree.', ClipboardList],
+  ['use', 'How we use it', 'To call you back, quote and run your project. We never sell it.', Target],
+  ['cookies', 'Cookies and storage', 'A few small items in your browser. Analytics is your choice.', Cookie],
+  ['services', 'Services we use', 'Zoho, YouTube, Google Maps and WhatsApp.', PlugZap],
+  ['sharing', 'Who we share it with', 'Our providers, project team and partners, or where the law requires.', Share2],
+  ['retention', 'How long we keep it', 'Only as long as we need it.', Hourglass],
+  ['rights', 'Your choices and rights', 'See, correct or delete your information at any time.', SlidersHorizontal],
+  ['security', 'Security', 'Reasonable protection, though no system is completely secure.', Lock],
+  ['children', 'Children', 'This site is for adults, businesses and institutions.', Baby],
+  ['changes', 'Changes to this policy', 'The date at the top shows the latest version.', History],
+  ['contact', 'Contact us', 'Email or call us with any question.', Mail],
+] as const
 
-const Check = () => <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" strokeWidth="1.5" /><path d="M6 10.5l2.7 2.7L14 7.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-const Cross = () => <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" strokeWidth="1.5" /><path d="M7 7l6 6M13 7l-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-const Sliders = () => <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M3 6h9M16 6h1M3 14h1M8 14h9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /><circle cx="14" cy="6" r="2" stroke="currentColor" strokeWidth="1.5" /><circle cx="6" cy="14" r="2" stroke="currentColor" strokeWidth="1.5" /></svg>
+function Sec({ id, children }: { id: string; children: ReactNode }) {
+  const i = SECTIONS.findIndex((x) => x[0] === id)
+  const [, title, short, Icon] = SECTIONS[i]
+  return (
+    <section id={id} className="pv-sec">
+      <div className="pv-rail">
+        <div className="pv-side">
+          <span className="pv-badge"><Icon size={20} aria-hidden="true" /></span>
+          <h2><i>{String(i + 1).padStart(2, '0')}</i>{title}</h2>
+          <p className="pv-short"><b>In short</b>{short}</p>
+        </div>
+      </div>
+      <div className="pv-text">{children}</div>
+    </section>
+  )
+}
 
 export default function PrivacyPage() {
   const { t } = useI18n()
-  const [active, setActive] = useState(SECTIONS[0][0])
+  const [active, setActive] = useState<string>(SECTIONS[0][0])
+  const jump = useRef<HTMLOListElement>(null)
+  const bar = useRef<HTMLSpanElement>(null)
+  const body = useRef<HTMLElement>(null)
   useEffect(() => { document.title = `${t('Privacy Policy')} | India Sports Infra` }, [t])
+  // a card stays stuck until the next one lands on it, so each rail runs to the end of the policy
   useEffect(() => {
-    const els = SECTIONS.map(([id]) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
-    const io = new IntersectionObserver((entries) => {
-      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
-      if (vis) setActive(vis.target.id)
-    }, { rootMargin: '-90px 0px -65% 0px' })
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    const article = body.current
+    if (!article) return
+    // only on wide screens, where the rail sits beside the text; in one column it would keep growing the page
+    const wide = window.matchMedia('(min-width: 901px)')
+    const size = () => {
+      const end = article.getBoundingClientRect().bottom
+      article.querySelectorAll<HTMLElement>('.pv-sec').forEach((sec) => {
+        const rail = sec.querySelector<HTMLElement>('.pv-rail')
+        if (rail) rail.style.height = wide.matches ? `${end - sec.getBoundingClientRect().top}px` : ''
+      })
+    }
+    const ro = new ResizeObserver(size)
+    ro.observe(article)
+    return () => ro.disconnect()
+  }, [])
+  // keep the current chip in view without moving the page
+  useEffect(() => {
+    const list = jump.current
+    const on = list?.querySelector<HTMLElement>('a.on')
+    if (list && on) list.scrollTo({ left: on.offsetLeft - list.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' })
+  }, [active])
+  useEffect(() => {
+    const onScroll = () => {
+      // menu highlight: the last section to reach the top (the final one at the page end)
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4
+      const current = atEnd ? SECTIONS[SECTIONS.length - 1] : [...SECTIONS].reverse().find(([id]) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 220)
+      setActive((current ?? SECTIONS[0])[0])
+      const r = body.current?.getBoundingClientRect()
+      if (r && bar.current) bar.current.style.transform = `scaleX(${Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height))})`
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll) }
   }, [])
   const email = CONTACT.emails[1]
   const collected: [string, string, string][] = [
@@ -74,46 +120,36 @@ export default function PrivacyPage() {
             </div>
           </header>
 
-          <div className="pv-glance" aria-label="Summary">
-            <div className="pv-g"><span className="pv-gi ok"><Check /></span><h3>What we collect</h3><p>Only what you type into our contact form or tell us directly, plus optional analytics.</p></div>
-            <div className="pv-g"><span className="pv-gi no"><Cross /></span><h3>What we never do</h3><p>We never sell your information or ask for payment details, ID numbers or passwords here.</p></div>
-            <div className="pv-g"><span className="pv-gi ct"><Sliders /></span><h3>Your control</h3><p>Change your cookie choice any time, or ask us to access, correct or delete your data.</p></div>
-          </div>
+          <nav className="pv-jump" aria-label="On this page">
+            <ol ref={jump}>
+              {SECTIONS.map(([id, label], i) => (
+                <li key={id}><a href={`#${id}`} className={active === id ? 'on' : ''} aria-current={active === id ? 'true' : undefined} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', `#${id}`) }}><i>{String(i + 1).padStart(2, '0')}</i>{label}</a></li>
+              ))}
+            </ol>
+            <span className="pv-progress" ref={bar} aria-hidden="true" />
+          </nav>
 
-          <div className="pv-grid">
-            <nav className="pv-toc" aria-label="On this page">
-              <b>On this page</b>
-              <ol>
-                {SECTIONS.map(([id, label], i) => (
-                  <li key={id}><a href={`#${id}`} className={active === id ? 'on' : ''} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', `#${id}`) }}><i>{String(i + 1).padStart(2, '0')}</i>{label}</a></li>
-                ))}
-              </ol>
-            </nav>
-
-            <article className="pv-body">
-              <section id="who" className="pv-sec">
-                <h2><i>01</i>Who we are</h2>
+          <article className="pv-body" ref={body}>
+              <Sec id="who">
                 <p>India Sports Infra is a sports infrastructure company that builds sports flooring, fabrication and lighting for courts, turfs and training facilities. For this website we decide why and how your personal information is used.</p>
                 <div className="pv-card">
                   <div><b>Company</b><span>India Sports Infra</span></div>
                   <div><b>Address</b><span>{CONTACT.address.join(', ')}</span></div>
                   <div><b>Email</b><span><a href={`mailto:${email}`}>{email}</a></span></div>
-                  <div><b>Phone</b><span><a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></span></div>
+                  <div><b>Phone</b><span><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></span></div>
                 </div>
-              </section>
+              </Sec>
 
-              <section id="collect" className="pv-sec">
-                <h2><i>02</i>What we collect</h2>
+              <Sec id="collect">
                 <p>We collect information in three ways: what you give us, what you tell us in conversation, and, only if you agree, how you use the site.</p>
                 <div className="pv-table pv-t3" role="table" aria-label="Information we collect">
                   <div className="pv-row pv-head" role="row"><span>Information</span><span>Details</span><span>Where from</span></div>
                   {collected.map((r) => <div className="pv-row" role="row" key={r[0]}><span>{r[0]}</span><span>{r[1]}</span><span>{r[2]}</span></div>)}
                 </div>
                 <p className="pv-note">We do not ask for payment details, government identity numbers or passwords on this website, and you should not send them to us through the contact form.</p>
-              </section>
+              </Sec>
 
-              <section id="use" className="pv-sec">
-                <h2><i>03</i>How we use it</h2>
+              <Sec id="use">
                 <ul>
                   <li>To call or message you about your court, turf or training facility and to prepare a quote.</li>
                   <li>To manage our enquiries, schedule site visits and follow up on projects.</li>
@@ -122,20 +158,18 @@ export default function PrivacyPage() {
                   <li>To meet our legal, accounting and record-keeping duties.</li>
                 </ul>
                 <p>We rely on your consent when you submit the form or accept analytics, and on our legitimate interest in answering enquiries and running our business. <strong>We do not sell your personal information.</strong></p>
-              </section>
+              </Sec>
 
-              <section id="cookies" className="pv-sec">
-                <h2><i>04</i>Cookies and storage</h2>
+              <Sec id="cookies">
                 <p>The site stores a few small items in your browser. Essential items are needed for the site to work the way you set it up. Analytics run only if you choose <em>Accept all</em> in the cookie banner.</p>
                 <div className="pv-table pv-t4" role="table" aria-label="Cookies and storage">
                   <div className="pv-row pv-head" role="row"><span>Name</span><span>Purpose</span><span>Type</span><span>Duration</span></div>
                   {rows.map((r) => <div className="pv-row" role="row" key={r[0]}><span>{r[0]}</span><span>{r[1]}</span><span>{r[2]}</span><span>{r[3]}</span></div>)}
                 </div>
                 <p className="pv-action"><button className="pv-btn" onClick={openCookieChoice}>{t('Change my cookie choice')}</button><span>You can also clear these items from your browser settings at any time.</span></p>
-              </section>
+              </Sec>
 
-              <section id="services" className="pv-sec">
-                <h2><i>05</i>Services we use</h2>
+              <Sec id="services">
                 <p>We use a small number of trusted services to run the site. Each handles data under its own terms.</p>
                 <div className="pv-svc">
                   <div><b>Zoho CRM</b><p>Receives the details you submit in the contact form so our team can respond. Zoho processes this data on our behalf.</p></div>
@@ -144,10 +178,9 @@ export default function PrivacyPage() {
                   <div><b>Google Maps</b><p>Shows our office location on the Contact page.</p></div>
                   <div><b>WhatsApp</b><p>Opens a chat with us when you use the WhatsApp button. Anything you send there is handled under WhatsApp&rsquo;s own terms.</p></div>
                 </div>
-              </section>
+              </Sec>
 
-              <section id="sharing" className="pv-sec">
-                <h2><i>06</i>Who we share it with</h2>
+              <Sec id="sharing">
                 <p>We share personal information only where it is needed to run our business or where the law requires it:</p>
                 <ul>
                   <li><strong>Service providers</strong> such as the tools listed above, who act on our instructions.</li>
@@ -155,18 +188,16 @@ export default function PrivacyPage() {
                   <li><strong>Authorities</strong> when we are legally required to disclose information.</li>
                 </ul>
                 <p>Some providers may process data outside India. Where that happens we expect them to protect it to a standard consistent with this policy and applicable law.</p>
-              </section>
+              </Sec>
 
-              <section id="retention" className="pv-sec">
-                <h2><i>07</i>How long we keep it</h2>
+              <Sec id="retention">
                 <p>We keep personal information only as long as we need it for the purposes above, unless you ask us to delete it sooner.</p>
                 <div className="pv-list">
                   {retention.map((r) => <div key={r[0]}><b>{r[0]}</b><span>{r[1]}</span></div>)}
                 </div>
-              </section>
+              </Sec>
 
-              <section id="rights" className="pv-sec">
-                <h2><i>08</i>Your choices and rights</h2>
+              <Sec id="rights">
                 <p>You can ask us at any time to:</p>
                 <ul>
                   <li>tell you what personal information we hold about you;</li>
@@ -176,33 +207,28 @@ export default function PrivacyPage() {
                   <li>withdraw consent for analytics, using the cookie button above.</li>
                 </ul>
                 <p>Where applicable law gives you further rights, including under India&rsquo;s Digital Personal Data Protection Act, 2023, we will honour them. To make a request, email <a href={`mailto:${email}`}>{email}</a>. We may need to confirm who you are first, and we aim to reply within a reasonable time.</p>
-              </section>
+              </Sec>
 
-              <section id="security" className="pv-sec">
-                <h2><i>09</i>Security</h2>
+              <Sec id="security">
                 <p>We take reasonable steps to protect the information you send us, including encrypted connections to this site and limiting access to the people who need it. No method of transmission over the internet or of electronic storage is completely secure, so we cannot guarantee absolute security.</p>
-              </section>
+              </Sec>
 
-              <section id="children" className="pv-sec">
-                <h2><i>10</i>Children</h2>
+              <Sec id="children">
                 <p>This website is intended for businesses, institutions and adults. We do not knowingly collect information from children. If you believe a child has sent us their details, tell us and we will delete them.</p>
-              </section>
+              </Sec>
 
-              <section id="changes" className="pv-sec">
-                <h2><i>11</i>Changes to this policy</h2>
+              <Sec id="changes">
                 <p>We may update this policy from time to time, for example when we add a feature or a service changes. The date at the top shows when it was last changed. We encourage you to review it now and then.</p>
-              </section>
+              </Sec>
 
-              <section id="contact" className="pv-sec">
-                <h2><i>12</i>Contact us</h2>
+              <Sec id="contact">
                 <p>Questions about this policy or about your information? We are happy to help.</p>
                 <div className="pv-cta">
-                  <div><b>Talk to our team</b><span>Email <a href={`mailto:${email}`}>{email}</a> or call <a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a>.</span></div>
+                  <div><b>Talk to our team</b><span>Email <a href={`mailto:${email}`}>{email}</a> or call <a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a>.</span></div>
                   <Link to="/contact" className="pv-btn">Contact us</Link>
                 </div>
-              </section>
+              </Sec>
             </article>
-          </div>
         </div>
       </section>
     </div>

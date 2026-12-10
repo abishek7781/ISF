@@ -9,6 +9,7 @@ import {
 import { Counter, Odometer, Reveal } from './components/ui'
 import { useI18n } from './i18n'
 import { A, CLIENTS, CONTACT, OUR_SERVICES, PARTNERS, STATS } from './data/content'
+import Sitemap from './components/Sitemap'
 
 const PortfolioBuilds = lazy(() => import('./components/PortfolioBuilds'))
 
@@ -36,7 +37,7 @@ function Intro() {
           </Reveal>
           <Reveal delay={0.1}>
             <p>
-              {t('We bring world-class sports flooring and specialised construction to India. Our solutions are shaped by international benchmarks and technical insights from Paris Olympic facilities, and every venue we design, engineer and build is made for athlete safety, consistent playability and long-term durability.')}
+              {t('We bring world-class sports infrastructure and specialised construction to India. Our solutions are shaped by international benchmarks and technical insights from Paris Olympic facilities, and every venue we design, engineer and build is made for athlete safety, consistent playability and long-term durability.')}
             </p>
             <Link to="/about" className="link">{t('More about ISF')} <ArrowRight size={16} /></Link>
           </Reveal>
@@ -63,7 +64,7 @@ function OurServices() {
   return (
     <section className="section svc-sec">
       <div className="container">
-        <Head label="Our service" title="The best badminton flooring company in India." aside="A wide variety of high-quality services, delivered by our own team from design to handover." />
+        <Head label="Our service" title="The best sports infrastructure company in India." aside="A wide variety of high-quality services, delivered by our own team from design to handover." />
         <div className="filters" role="tablist" aria-label="Filter services">
           {GROUPS.map((g) => (
             <button key={g} role="tab" aria-selected={group === g} className={group === g ? 'on' : ''} onClick={() => setGroup(g)}>{t(g)}</button>
@@ -87,10 +88,10 @@ function CtaBand() {
   return (
     <section className="cta-band">
       <div className="container cta-in">
-        <h2>{t('Hear from the experts in badminton court flooring and construction.')}</h2>
+        <h2>{t('Hear from the experts in sports infrastructure.')}</h2>
         <div className="cta-actions">
           <Link to="/contact" className="cta-main"><span>{t('Get a call back')}</span><i><ArrowRight size={18} /></i></Link>
-          <a href={`tel:${CONTACT.phone}`} className="cta-call"><i><Phone size={17} /></i><span><small>{t('Call')}</small><b>{CONTACT.phone}</b></span></a>
+          <a href={`tel:${CONTACT.tel}`} className="cta-call"><i><Phone size={17} /></i><span><small>{t('Call')}</small><b>{CONTACT.phone}</b></span></a>
         </div>
       </div>
     </section>
@@ -117,7 +118,7 @@ export function HomePage() {
 export function ProductsPage() {
   return (
     <div className="dark-page">
-      <PageHeader title="Products" text="A wide range of high-quality flooring systems for badminton and every major sport." />
+      <PageHeader title="Products" text="Complete sports infrastructure for every major sport: flooring, fabrication and lighting." />
       <Products />
       <Brochure />
       <CtaBand />
@@ -167,6 +168,15 @@ export function ContactPage() {
     <div className="dark-page">
       <PageHeader title="Contact" text="Get a call back from our sports infrastructure team." />
       <Contact />
+    </div>
+  )
+}
+
+export function SitemapPage() {
+  return (
+    <div className="dark-page">
+      <PageHeader title="Sitemap" />
+      <Sitemap />
     </div>
   )
 }

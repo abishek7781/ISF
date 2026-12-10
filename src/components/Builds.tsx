@@ -256,7 +256,7 @@ export function PortfolioHero() {
             ))}
           </ul>
           <dl className="pf-facts">
-            <div><dt>700+</dt><dd>{t('Badminton courts')}</dd></div>
+            <div><dt>1 Lakh+</dt><dd>{t('Court infrastructure')}</dd></div>
             <div><dt>7</dt><dd>{t('Floor layers')}</dd></div>
             <div><dt>BWF</dt><dd>{t('Approved systems')}</dd></div>
           </dl>

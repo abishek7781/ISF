@@ -66,9 +66,11 @@ export default function CookieBanner() {
           <span className="cb-ico"><Cookie size={20} /></span>
           <p>{t('We use cookies to keep the site working, understand how it is used and improve your experience. You can accept all or keep essential cookies only.')} <Link to="/privacy">{t('Privacy Policy')}</Link></p>
           <button type="button" className="cb-manage" aria-expanded={open} onClick={() => setOpen(!open)}>{t('Manage')} <ChevronDown size={14} /></button>
+          <button type="button" className="cb-no" onClick={() => done(false, false)}>{t('Essential only')}</button>
           <button type="button" className="cb-yes" onClick={() => done(true, true)}>{t('Accept all')}</button>
         </div>
         <div className="cb-drawer" aria-hidden={!open}>
+          <div>
           <div className="cb-cols">
             {cats.map((c) => (
               <div className={`cb-cat ${c.on ? 'on' : ''}`} key={c.key}>
@@ -79,7 +81,7 @@ export default function CookieBanner() {
           </div>
           <div className="cb-acts">
             <button type="button" className="cb-save" tabIndex={open ? 0 : -1} onClick={() => done(analytics, media)}>{t('Save choices')}</button>
-            <button type="button" className="cb-no" tabIndex={open ? 0 : -1} onClick={() => done(false, false)}>{t('Essential only')}</button>
+          </div>
           </div>
         </div>
       </div>

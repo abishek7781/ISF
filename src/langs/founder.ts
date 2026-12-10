@@ -1,6 +1,11 @@
 /** Translations for the founder section (keyed by the English text). */
 export const FOUNDER_STR: Record<string, Record<string, string>> = {
   zh: {
+    'Founder & CEO, India Sports Infra': 'India Sports Infra 创始人兼首席执行官',
+    'BWF World Championships and the Thomas & Uber Cup': '世界羽毛球锦标赛及汤尤杯',
+    'Venues made ready with Star Sports and DD Sports': '与Star Sports和DD Sports合作完成场馆准备',
+    'BWF-certified flooring for Indian conditions': '适应印度气候的BWF认证地板',
+    'Secretary, Chennai District Pickleball Association': '金奈地区匹克球协会秘书',
     'Elevating the standards of sports infrastructure, execution and athlete development in India.': '提升印度体育基础设施、赛事执行和运动员培养的标准。',
     'Before flooring, Manendra worked on the courts themselves. He managed venue operations at the BWF World Championships and the Thomas & Uber Cup, and was Total Event Organizer for Setup of the Tamil Nadu Badminton League, working closely with players such as Lin Dan, P.V. Sindhu and Kidambi Srikanth.': '在做地板之前，Manendra 一直在赛场上工作。他曾负责世界羽毛球锦标赛和汤尤杯的场馆运营，并担任泰米尔纳德邦羽毛球联赛的整体赛事搭建负责人，与林丹、P.V. 辛杜、斯里坎特等球员密切合作。',
     'Events': '赛事',
@@ -13,6 +18,11 @@ export const FOUNDER_STR: Record<string, Record<string, string>> = {
     'Secretary, Chennai District Pickleball Association, for over two years.': '金奈地区匹克球协会秘书，任职两年多。',
   },
   th: {
+    'Founder & CEO, India Sports Infra': 'ผู้ก่อตั้งและประธานเจ้าหน้าที่บริหาร India Sports Infra',
+    'BWF World Championships and the Thomas & Uber Cup': 'BWF World Championships และ Thomas & Uber Cup',
+    'Venues made ready with Star Sports and DD Sports': 'เตรียมสนามร่วมกับ Star Sports และ DD Sports',
+    'BWF-certified flooring for Indian conditions': 'พื้นสนามรับรองโดย BWF สำหรับสภาพอากาศอินเดีย',
+    'Secretary, Chennai District Pickleball Association': 'เลขาธิการสมาคมพิกเกิลบอลเขตเจนไน',
     'Elevating the standards of sports infrastructure, execution and athlete development in India.': 'ยกระดับมาตรฐานโครงสร้างพื้นฐานกีฬา การดำเนินงาน และการพัฒนานักกีฬาในอินเดีย',
     'Before flooring, Manendra worked on the courts themselves. He managed venue operations at the BWF World Championships and the Thomas & Uber Cup, and was Total Event Organizer for Setup of the Tamil Nadu Badminton League, working closely with players such as Lin Dan, P.V. Sindhu and Kidambi Srikanth.': 'ก่อนทำพื้นสนาม Manendra ทำงานอยู่ในสนามแข่งขันจริง เขาดูแลการปฏิบัติการสนามที่การแข่งขัน BWF World Championships และ Thomas & Uber Cup และเป็นผู้จัดงานรวมด้านการติดตั้งของ Tamil Nadu Badminton League โดยทำงานใกล้ชิดกับนักกีฬาอย่าง Lin Dan, P.V. Sindhu และ Kidambi Srikanth',
     'Events': 'การแข่งขัน',
@@ -25,6 +35,11 @@ export const FOUNDER_STR: Record<string, Record<string, string>> = {
     'Secretary, Chennai District Pickleball Association, for over two years.': 'เลขาธิการสมาคมพิกเกิลบอลเขตเจนไน มากกว่าสองปี',
   },
   hi: {
+    'Founder & CEO, India Sports Infra': 'संस्थापक और सीईओ, इंडिया स्पोर्ट्स इन्फ्रा',
+    'BWF World Championships and the Thomas & Uber Cup': 'BWF वर्ल्ड चैंपियनशिप और थॉमस एंड उबर कप',
+    'Venues made ready with Star Sports and DD Sports': 'Star Sports और DD Sports के साथ वेन्यू तैयार किए',
+    'BWF-certified flooring for Indian conditions': 'भारतीय जलवायु के लिए BWF-प्रमाणित फ़्लोरिंग',
+    'Secretary, Chennai District Pickleball Association': 'सचिव, चेन्नई ज़िला पिकलबॉल एसोसिएशन',
     'Elevating the standards of sports infrastructure, execution and athlete development in India.': 'भारत में खेल अवसंरचना, आयोजन और खिलाड़ी विकास के मानकों को ऊँचा उठाना।',
     'Before flooring, Manendra worked on the courts themselves. He managed venue operations at the BWF World Championships and the Thomas & Uber Cup, and was Total Event Organizer for Setup of the Tamil Nadu Badminton League, working closely with players such as Lin Dan, P.V. Sindhu and Kidambi Srikanth.': 'फ़्लोरिंग से पहले, Manendra ख़ुद कोर्ट पर काम करते थे। उन्होंने BWF वर्ल्ड चैंपियनशिप और थॉमस एंड उबर कप में वेन्यू संचालन संभाला, और तमिलनाडु बैडमिंटन लीग के सेटअप के टोटल इवेंट ऑर्गनाइज़र रहे, जहाँ वे लिन डैन, पी.वी. सिंधु और किदाम्बी श्रीकांत जैसे खिलाड़ियों के साथ निकटता से काम करते थे।',
     'Events': 'आयोजन',
@@ -37,6 +52,11 @@ export const FOUNDER_STR: Record<string, Record<string, string>> = {
     'Secretary, Chennai District Pickleball Association, for over two years.': 'चेन्नई ज़िला पिकलबॉल एसोसिएशन के सचिव, दो वर्ष से अधिक।',
   },
   ta: {
+    'Founder & CEO, India Sports Infra': 'நிறுவனர் & தலைமைச் செயல் அதிகாரி, இந்தியா ஸ்போர்ட்ஸ் இன்ஃப்ரா',
+    'BWF World Championships and the Thomas & Uber Cup': 'BWF உலக சாம்பியன்ஷிப் மற்றும் தாமஸ் & உபர் கோப்பை',
+    'Venues made ready with Star Sports and DD Sports': 'Star Sports, DD Sports உடன் அரங்குத் தயாரிப்பு',
+    'BWF-certified flooring for Indian conditions': 'இந்திய காலநிலைக்கான BWF சான்றளித்த தரைத்தளம்',
+    'Secretary, Chennai District Pickleball Association': 'செயலாளர், சென்னை மாவட்ட பிக்கிள்பால் சங்கம்',
     'Elevating the standards of sports infrastructure, execution and athlete development in India.': 'இந்தியாவில் விளையாட்டு உள்கட்டமைப்பு, நிகழ்வு நடத்துதல் மற்றும் வீரர் மேம்பாட்டின் தரத்தை உயர்த்துதல்.',
     'Before flooring, Manendra worked on the courts themselves. He managed venue operations at the BWF World Championships and the Thomas & Uber Cup, and was Total Event Organizer for Setup of the Tamil Nadu Badminton League, working closely with players such as Lin Dan, P.V. Sindhu and Kidambi Srikanth.': 'தரைத்தளத்திற்கு முன்பே, Manendra மைதானங்களிலேயே பணியாற்றினார். BWF உலக சாம்பியன்ஷிப் மற்றும் தாமஸ் & உபர் கோப்பையில் அரங்கு செயல்பாடுகளை நிர்வகித்தார்; தமிழ்நாடு பேட்மிண்டன் லீக்கின் அமைப்புப் பணிகளுக்கு மொத்த நிகழ்வு ஏற்பாட்டாளராக இருந்தார்; லின் டான், பி.வி. சிந்து, கிடாம்பி ஸ்ரீகாந்த் போன்ற வீரர்களுடன் நெருக்கமாகப் பணியாற்றினார்.',
     'Events': 'நிகழ்வுகள்',
@@ -49,6 +69,11 @@ export const FOUNDER_STR: Record<string, Record<string, string>> = {
     'Secretary, Chennai District Pickleball Association, for over two years.': 'சென்னை மாவட்ட பிக்கிள்பால் சங்கத்தின் செயலாளர், இரண்டு ஆண்டுகளுக்கும் மேலாக.',
   },
   te: {
+    'Founder & CEO, India Sports Infra': 'వ్యవస్థాపకుడు & సీఈఓ, ఇండియా స్పోర్ట్స్ ఇన్ఫ్రా',
+    'BWF World Championships and the Thomas & Uber Cup': 'BWF వరల్డ్ ఛాంపియన్‌షిప్స్ మరియు థామస్ & ఉబర్ కప్',
+    'Venues made ready with Star Sports and DD Sports': 'Star Sports, DD Sports తో వేదికల సన్నద్ధత',
+    'BWF-certified flooring for Indian conditions': 'భారతీయ వాతావరణానికి BWF సర్టిఫైడ్ ఫ్లోరింగ్',
+    'Secretary, Chennai District Pickleball Association': 'కార్యదర్శి, చెన్నై జిల్లా పికిల్‌బాల్ అసోసియేషన్',
     'Elevating the standards of sports infrastructure, execution and athlete development in India.': 'భారతదేశంలో క్రీడా మౌలిక సదుపాయాలు, నిర్వహణ మరియు క్రీడాకారుల అభివృద్ధి ప్రమాణాలను పెంచడం.',
     'Before flooring, Manendra worked on the courts themselves. He managed venue operations at the BWF World Championships and the Thomas & Uber Cup, and was Total Event Organizer for Setup of the Tamil Nadu Badminton League, working closely with players such as Lin Dan, P.V. Sindhu and Kidambi Srikanth.': 'ఫ్లోరింగ్‌కు ముందు, Manendra కోర్టులపైనే పనిచేశారు. BWF వరల్డ్ ఛాంపియన్‌షిప్స్ మరియు థామస్ & ఉబర్ కప్‌లో వేదిక కార్యకలాపాలు నిర్వహించారు, తమిళనాడు బ్యాడ్మింటన్ లీగ్ సెటప్‌కు టోటల్ ఈవెంట్ ఆర్గనైజర్‌గా ఉన్నారు, లిన్ డాన్, పి.వి. సింధు, కిదాంబి శ్రీకాంత్ వంటి ఆటగాళ్లతో దగ్గరగా పనిచేశారు.',
     'Events': 'కార్యక్రమాలు',
@@ -61,6 +86,11 @@ export const FOUNDER_STR: Record<string, Record<string, string>> = {
     'Secretary, Chennai District Pickleball Association, for over two years.': 'చెన్నై జిల్లా పికిల్‌బాల్ అసోసియేషన్ కార్యదర్శి, రెండు సంవత్సరాలకు పైగా.',
   },
   ml: {
+    'Founder & CEO, India Sports Infra': 'സ്ഥാപകനും സിഇഒയും, ഇന്ത്യ സ്പോർട്സ് ഇൻഫ്ര',
+    'BWF World Championships and the Thomas & Uber Cup': 'BWF വേൾഡ് ചാമ്പ്യൻഷിപ്പും തോമസ് & ഉബർ കപ്പും',
+    'Venues made ready with Star Sports and DD Sports': 'Star Sports, DD Sports എന്നിവയുമായി വേദി ഒരുക്കം',
+    'BWF-certified flooring for Indian conditions': 'ഇന്ത്യൻ കാലാവസ്ഥയ്ക്കായി BWF സർട്ടിഫൈഡ് ഫ്ലോറിങ്',
+    'Secretary, Chennai District Pickleball Association': 'സെക്രട്ടറി, ചെന്നൈ ജില്ലാ പിക്കിൾബോൾ അസോസിയേഷൻ',
     'Elevating the standards of sports infrastructure, execution and athlete development in India.': 'ഇന്ത്യയിലെ കായിക അടിസ്ഥാന സൗകര്യങ്ങൾ, സംഘാടനം, കായികതാരങ്ങളുടെ വികസനം എന്നിവയുടെ നിലവാരം ഉയർത്തുക.',
     'Before flooring, Manendra worked on the courts themselves. He managed venue operations at the BWF World Championships and the Thomas & Uber Cup, and was Total Event Organizer for Setup of the Tamil Nadu Badminton League, working closely with players such as Lin Dan, P.V. Sindhu and Kidambi Srikanth.': 'ഫ്ലോറിങ്ങിനു മുമ്പ്, Manendra കോർട്ടുകളിൽ തന്നെയാണ് പ്രവർത്തിച്ചത്. BWF വേൾഡ് ചാമ്പ്യൻഷിപ്പിലും തോമസ് & ഉബർ കപ്പിലും വേദി പ്രവർത്തനങ്ങൾ നിയന്ത്രിച്ചു, തമിഴ്‌നാട് ബാഡ്മിന്റൺ ലീഗിന്റെ സെറ്റപ്പിന് ടോട്ടൽ ഇവന്റ് ഓർഗനൈസറായിരുന്നു, ലിൻ ഡാൻ, പി.വി. സിന്ധു, കിഡംബി ശ്രീകാന്ത് തുടങ്ങിയ താരങ്ങളുമായി അടുത്ത് പ്രവർത്തിച്ചു.',
     'Events': 'പരിപാടികൾ',
@@ -73,6 +103,11 @@ export const FOUNDER_STR: Record<string, Record<string, string>> = {
     'Secretary, Chennai District Pickleball Association, for over two years.': 'ചെന്നൈ ജില്ലാ പിക്കിൾബോൾ അസോസിയേഷന്റെ സെക്രട്ടറി, രണ്ട് വർഷത്തിലേറെയായി.',
   },
   ms: {
+    'Founder & CEO, India Sports Infra': 'Pengasas & CEO, India Sports Infra',
+    'BWF World Championships and the Thomas & Uber Cup': 'Kejohanan Dunia BWF dan Piala Thomas & Uber',
+    'Venues made ready with Star Sports and DD Sports': 'Penyediaan venue bersama Star Sports dan DD Sports',
+    'BWF-certified flooring for Indian conditions': 'Lantai bersijil BWF untuk iklim India',
+    'Secretary, Chennai District Pickleball Association': 'Setiausaha, Persatuan Pickleball Daerah Chennai',
     'Elevating the standards of sports infrastructure, execution and athlete development in India.': 'Meningkatkan piawaian infrastruktur sukan, pelaksanaan acara dan pembangunan atlet di India.',
     'Before flooring, Manendra worked on the courts themselves. He managed venue operations at the BWF World Championships and the Thomas & Uber Cup, and was Total Event Organizer for Setup of the Tamil Nadu Badminton League, working closely with players such as Lin Dan, P.V. Sindhu and Kidambi Srikanth.': 'Sebelum lantai sukan, Manendra bekerja di gelanggang itu sendiri. Beliau menguruskan operasi venue di Kejohanan Dunia BWF dan Piala Thomas & Uber, dan merupakan Penganjur Acara Keseluruhan bagi pemasangan Liga Badminton Tamil Nadu, bekerja rapat dengan pemain seperti Lin Dan, P.V. Sindhu dan Kidambi Srikanth.',
     'Events': 'Acara',

@@ -108,10 +108,10 @@ export default function EntryForm() {
   if (!open) return null
   return (
     <div className={`entry ${leaving ? 'leaving' : ''}`} role="dialog" aria-modal="true" aria-label={t('Get in Touch')} onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}>
-      <div className="entry-card" ref={card} style={{ backgroundImage: `url(${A('entry-badminton.jpeg')})` }}>
+      <div className="entry-card" ref={card} style={{ backgroundImage: `url(${A('backgrounds/entry-badminton.jpeg')})` }}>
         <button className="entry-x" onClick={close} aria-label="Close"><X size={18} /></button>
-        <div className="entry-photo" style={{ backgroundImage: `url(${A('entry-badminton.jpeg')})` }}>
-          <span className="entry-blur" style={{ backgroundImage: `url(${A('entry-badminton.jpeg')})` }} aria-hidden="true" />
+        <div className="entry-photo" style={{ backgroundImage: `url(${A('backgrounds/entry-badminton.jpeg')})` }}>
+          <span className="entry-blur" style={{ backgroundImage: `url(${A('backgrounds/entry-badminton.jpeg')})` }} aria-hidden="true" />
           <span className="entry-kick">{t('India Sports Infra')}</span>
           <h2>{lang === 'en' ? <>Get a call back from our <em>Experts</em></> : t('Get a call back from our Experts')}</h2>
         </div>

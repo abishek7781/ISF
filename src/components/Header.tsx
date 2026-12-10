@@ -57,7 +57,7 @@ export default function Header({ theme, toggle }: { theme: string; toggle: (orig
     <header className={`header ${pathname === '/' ? 'home-header' : ''} ${scrolled || (pathname !== '/' && pathname !== '/designer' && !wide) ? 'scrolled' : ''} ${pathname === '/designer' || (pathname !== '/' && theme === 'light') ? 'designer' : ''}`}>
       <div className="container header-in">
         <Link to="/" className="brand" aria-label="India Sports Infra home">
-          <img src={A(theme === 'dark' ? 'logo-dark-240.webp' : 'logo-240.webp')} srcSet={`${A(theme === 'dark' ? 'logo-dark-240.webp' : 'logo-240.webp')} 1x, ${A(theme === 'dark' ? 'logo-dark-480.webp' : 'logo-480.webp')} 2x`} alt="India Sports Infra" width="240" height="92" fetchPriority="high" />
+          <img src={A(theme === 'dark' ? 'brand/logo-dark-240.webp' : 'brand/logo-240.webp')} srcSet={`${A(theme === 'dark' ? 'brand/logo-dark-240.webp' : 'brand/logo-240.webp')} 1x, ${A(theme === 'dark' ? 'brand/logo-dark-480.webp' : 'brand/logo-480.webp')} 2x`} alt="India Sports Infra" width="240" height="92" fetchPriority="high" />
         </Link>
         <nav className="nav" aria-label="Primary">
           {NAV.map(([l, h]) => <NavLink key={h} to={h} end>{t(l)}</NavLink>)}
