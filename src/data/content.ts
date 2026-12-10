@@ -101,8 +101,8 @@ export const VIDEOS = [
   { id: 'U71SKGrzVmo', title: 'Project showcase', by: 'India Sports Infra' },
   { id: 'U74EYoUzCJc', title: 'TNBA VP Appreciation', by: 'India Sports Infra (ISI)' },
   { id: 'AWNZknvuUhI', title: 'Kolathur Court Inauguration', by: 'India Sports Infra (ISI)' },
-  { id: 'CTsATYJz7yE', title: 'Narendra Varma Raju', by: 'Gayathri Sports Arena' },
   { id: '31yrUbdA_sM', title: 'Vidya Balan', by: 'Client testimonial' },
+  { id: 'CTsATYJz7yE', title: 'Narendra Varma Raju', by: 'Gayathri Sports Arena' },
 ]
 
 export const TESTIMONIALS = [
