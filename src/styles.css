@@ -3634,6 +3634,9 @@ html:not([lang=en]) .contact-side,html:not([lang=en]) .contact-side h2{min-width
   .bd-view .bd-hint,.bd-screen.rev .bd-view .bd-hint,.bd-screen.wide .bd-view .bd-hint{top:16px!important;bottom:auto!important;right:16px!important;left:auto!important}
 }
 
+/* Keep the flooring action control consistently pill-shaped across themes and breakpoints. */
+.bd-view .bd-toggle{border-radius:999px!important;padding-inline:1.35rem}
+
 /* footer on phones: soft curved top (instead of the slant) and a row of page links */
 @media (max-width:1080px){
   .foot-m{clip-path:none!important;border-radius:50% 50% 0 0/34px 34px 0 0;margin-top:0}
