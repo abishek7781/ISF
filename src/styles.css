@@ -321,7 +321,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 .faq-item{border-bottom:1px solid var(--line)}
 .faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.2rem 0;text-align:left;font-size:1.03rem;font-weight:600}
 .faq-n{color:var(--green);font-family:var(--head);margin-right:1rem}
-.pm{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid var(--line);transition:transform .3s,background .3s,color .3s}
+.pm{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;transition:transform .3s,background .3s,color .3s}
 .faq-item.open .pm{background:var(--navy);border-color:var(--navy);color:#fff}
 .pm svg{transition:transform .3s}
 .faq-item.open .pm svg{transform:rotate(45deg)}
