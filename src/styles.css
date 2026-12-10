@@ -1646,6 +1646,27 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 .foot-priv{margin-left:1rem;text-decoration:underline;text-underline-offset:3px;opacity:.85}.foot-priv:hover{opacity:1}
 
 /* video section: outlined chapters, centred player, up-next card */
+/* Portfolio mobile: let content determine height and keep every construction step reachable. */
+@media(max-width:900px){
+  #layers.bd-screen,#lighting.bd-screen,#fabrication.bd-screen{height:auto;min-height:0;overflow:visible;padding-bottom:1rem;scroll-margin-top:72px}
+  #layers .bd-copy,#lighting .bd-copy,#fabrication .bd-copy{width:100%;max-width:none;min-width:0;padding-top:38px}
+  #layers .bd-copy h3,#lighting .bd-copy h3,#fabrication .bd-copy h3{font-size:clamp(1.4rem,5.5vw,1.9rem);line-height:1.18;overflow-wrap:anywhere}
+  #layers .bd-copy p,#lighting .bd-copy p,#fabrication .bd-copy p{line-height:1.6;overflow-wrap:anywhere}
+  #lighting .bd-speclist,#fabrication .bd-speclist{display:grid;grid-template-columns:1fr;gap:.35rem}
+  #lighting .bd-speclist li,#fabrication .bd-speclist li{min-width:0;padding:.35rem 0 .35rem .65rem}
+  #lighting .bd-speclist strong,#fabrication .bd-speclist strong{font-size:.84rem;line-height:1.45;overflow-wrap:anywhere}
+  #layers .bd-view,#lighting .bd-view,#fabrication .bd-view{flex:none;height:clamp(290px,80vw,380px);min-height:0;margin:12px 0;overflow:hidden}
+  #layers .bd-bottom,#lighting .bd-bottom,#fabrication .bd-bottom{width:calc(100% - 32px);max-width:100%;padding:0;margin:0 auto 1rem}
+  #layers .bd-bar,#lighting .bd-bar,#fabrication .bd-bar{gap:.8rem;min-width:0}
+  #layers .bd-controls,#lighting .bd-controls,#fabrication .bd-controls{width:100%;min-width:0}
+  #layers .bd-steps,#lighting .bd-steps,#fabrication .bd-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:4px;width:100%}
+  #layers .bd-steps button,#lighting .bd-steps button,#fabrication .bd-steps button{width:100%;min-height:44px;padding:.5rem;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:.75rem;line-height:1.4}
+  #layers .bd-play,#lighting .bd-play,#fabrication .bd-play{width:44px;height:44px;flex:none}
+  #layers .bd-tabs,#fabrication .bd-tabs{display:flex;flex-wrap:wrap;max-width:100%;gap:4px}
+  #layers .bd-tabs button,#fabrication .bd-tabs button{flex:1 1 120px;min-height:44px;padding:.55rem .65rem;white-space:normal;line-height:1.35}
+  #layers .bl{max-width:100%;min-width:0}#layers .bl strong{overflow-wrap:anywhere;line-height:1.45}
+  #lighting .lux-control input{height:44px}
+}
 #layers .bd-tabs,#layers .bd-tabs button,#layers .bd-layers li,#layers .bd-toggle,#layers .bd-bottom button{border-radius:0}
 #layers .bd-tabs{border-radius:12px}#layers .bd-tabs button{border-radius:9px}
 #layers .bd-bottom button.bd-play{border-radius:10px}
