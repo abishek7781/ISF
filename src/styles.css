@@ -911,6 +911,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 
 .contact-sec .cform{position:relative;isolation:isolate;background:none;border:0;border-top:0;box-shadow:none;color:#fff;padding:clamp(1.8rem,3.4vw,3rem);gap:1rem;
   filter:drop-shadow(0 30px 40px rgba(0,0,0,.28))}
+@media (min-width:681px){.contact-sec .cform{width:calc(100% - 38px);justify-self:end}}
 .contact-sec .cform::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,#78E83B 0%,#78E83B 100%);
   clip-path:polygon(0 0,calc(100% - 52px) 0,100% 52px,100% 100%,0 100%)}
 .contact-sec .cform h3{font-size:clamp(1.9rem,3vw,2.4rem);color:#fff}
