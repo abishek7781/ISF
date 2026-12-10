@@ -413,21 +413,21 @@ export function LightingSection() {
 }
 
 /* ---------------------------- Fabrication ---------------------------- */
-const FAB_LABELS: Record<string, string> = { plates: 'Footings', posts: 'Posts', rails: 'Rails', net: 'Side nets', roof: 'Top net', done: 'Handover' }
+const FAB_LABELS: Record<string, string> = { plates: 'Footings', posts: 'Posts', rails: 'Roof trusses', net: 'Cladding & louvers', roof: 'Roof sheets', done: 'Handover' }
 
 export function FabricationSection() {
   const { t } = useI18n()
   const wrap = useRef<HTMLElement>(null)
-  const { host, api } = useScene(buildFabrication, [11.6, 6.1, 13.7], [0, 1.4, 0], { fov: 33, autoRotate: false, exposure: 1.05, env: 0.5 })
-  const specs = ['Hot-dip galvanised steel posts and rails', 'Bolted base plates on concrete footings', 'Knotless HDPE net, pulled tight on site', 'Built to the size of your turf or court']
+  const { host, api } = useScene(buildFabrication, [15.8, 9.4, 17.8], [0, 2, 0], { fov: 36, autoRotate: false, exposure: 1.05, env: 0.5 })
+  const specs = ['Steel portal frames and pitched roof trusses', 'Metal cladding with ventilation louvers', 'Green playing surface with non-play circulation space', 'Glass entrance, canopy and indoor lighting']
   return (
     <section id="fabrication" className="bd-screen alt" ref={wrap}>
       <CanvasArea host={host} />
       <div className="container bd-over">
         <Reveal className="bd-copy">
           <span className="bd-eyebrow">03 · {t('Fabrication')}</span>
-          <h3>{t('Steelwork, fabricated and erected on site.')}</h3>
-          <p>{t('Galvanised portal frames go up around the court on concrete footings, then the side nets and the top net are pulled tight to keep every shuttle in play.')}</p>
+          <h3>{t('A sports arena, built from the ground up.')}</h3>
+          <p>{t('Watch the steel frame, pitched roof, cladding and ventilation louvers assemble around the badminton court. A cutaway reveals the playing surface and surrounding non-play areas.')}</p>
           <ol className="bd-layers bd-speclist">{specs.map((s, i) => <li key={s}><span className="bd-n">{String(i + 1).padStart(2, '0')}</span><strong>{t(s)}</strong></li>)}</ol>
         </Reveal>
       </div>
