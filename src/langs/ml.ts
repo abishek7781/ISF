@@ -1,5 +1,6 @@
 // Machine translated; have a native speaker review before launch.
 export const ML: Record<string, string> = {
+  'Discover how ISF supports athletes, academies, and sports communities.': 'കായികതാരങ്ങൾക്കും അക്കാദമികൾക്കും കായിക സമൂഹങ്ങൾക്കും ISF എങ്ങനെ പിന്തുണ നൽകുന്നു എന്ന് കണ്ടെത്തൂ.',
   "Who we are": "ഞങ്ങൾ ആരാണ്",
   "Turnkey sports infrastructure built to global federation standards.": "ആഗോള ഫെഡറേഷൻ നിലവാരത്തിൽ നിർമിച്ച ടേൺകീ കായിക അടിസ്ഥാനസൗകര്യങ്ങൾ.",
   "We bring world-class sports infrastructure and specialised construction to India. Our solutions are shaped by international benchmarks and technical insights from Paris Olympic facilities, and every venue we design, engineer and build is made for athlete safety, consistent playability and long-term durability.": "ലോകനിലവാരമുള്ള കായിക അടിസ്ഥാനസൗകര്യങ്ങളും പ്രത്യേക നിർമാണവും ഞങ്ങൾ ഇന്ത്യയിലേക്ക് കൊണ്ടുവരുന്നു. ഞങ്ങളുടെ പരിഹാരങ്ങൾ അന്താരാഷ്ട്ര മാനദണ്ഡങ്ങളും പാരീസ് ഒളിമ്പിക് സൗകര്യങ്ങളുടെ സാങ്കേതിക അറിവും കൊണ്ട് രൂപപ്പെട്ടവയാണ്; ഞങ്ങൾ രൂപകൽപ്പന ചെയ്ത് എൻജിനീയറിങ് നടത്തി നിർമിക്കുന്ന ഓരോ വേദിയും കായികതാരങ്ങളുടെ സുരക്ഷ, സ്ഥിരമായ കളി അനുഭവം, ദീർഘകാല ഈട് എന്നിവയ്ക്കായാണ്.",

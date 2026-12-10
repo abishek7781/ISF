@@ -1,5 +1,6 @@
 // Machine translated; have a native speaker review before launch.
 export const TE: Record<string, string> = {
+  'Discover how ISF supports athletes, academies, and sports communities.': 'క్రీడాకారులు, అకాడమీలు మరియు క్రీడా సమాజాలకు ISF ఎలా మద్దతు ఇస్తుందో తెలుసుకోండి.',
   "Who we are": "మేము ఎవరం",
   "Turnkey sports infrastructure built to global federation standards.": "ప్రపంచ సమాఖ్య ప్రమాణాలతో నిర్మించిన టర్న్‌కీ క్రీడా మౌలిక సదుపాయాలు.",
   "We bring world-class sports infrastructure and specialised construction to India. Our solutions are shaped by international benchmarks and technical insights from Paris Olympic facilities, and every venue we design, engineer and build is made for athlete safety, consistent playability and long-term durability.": "మేము ప్రపంచ స్థాయి క్రీడా మౌలిక సదుపాయాల‌ను, ప్రత్యేక నిర్మాణాన్ని భారతదేశానికి తీసుకువస్తాం. మా పరిష్కారాలు అంతర్జాతీయ ప్రమాణాలు మరియు పారిస్ ఒలింపిక్ సదుపాయాల సాంకేతిక అనుభవంతో రూపొందాయి; మేము డిజైన్ చేసి, ఇంజినీరింగ్ చేసి, నిర్మించే ప్రతి వేదిక క్రీడాకారుల భద్రత, స్థిరమైన ఆట అనుభవం, దీర్ఘకాల మన్నిక కోసం తయారవుతుంది.",

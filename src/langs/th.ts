@@ -1,6 +1,7 @@
 import { TH_MORE } from '../translations'
 
 export const TH_BASE: Record<string, string> = {
+  'Discover how ISF supports athletes, academies, and sports communities.': 'ค้นพบว่า ISF สนับสนุนนักกีฬา สถาบันกีฬา และชุมชนกีฬาอย่างไร',
   Home: 'หน้าแรก', Products: 'ผลิตภัณฑ์', Portfolio: 'ผลงาน', About: 'เกี่ยวกับเรา', Contact: 'ติดต่อเรา',
   'Language': 'ภาษา', 'Switch to light mode': 'เปลี่ยนเป็นโหมดสว่าง', 'Switch to dark mode': 'เปลี่ยนเป็นโหมดมืด',
   'Sports infrastructure, Chennai — since 2017': 'โครงสร้างพื้นฐานด้านกีฬา เจนไน ตั้งแต่ปี 2017',

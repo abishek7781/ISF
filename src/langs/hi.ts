@@ -1,5 +1,6 @@
 // Machine translated; have a native speaker review before launch.
 export const HI: Record<string, string> = {
+  'Discover how ISF supports athletes, academies, and sports communities.': 'जानें कि ISF खिलाड़ियों, अकादमियों और खेल समुदायों का समर्थन कैसे करता है।',
   "Who we are": "हम कौन हैं",
   "Turnkey sports infrastructure built to global federation standards.": "वैश्विक महासंघ मानकों पर बना टर्नकी खेल इंफ्रास्ट्रक्चर।",
   "We bring world-class sports infrastructure and specialised construction to India. Our solutions are shaped by international benchmarks and technical insights from Paris Olympic facilities, and every venue we design, engineer and build is made for athlete safety, consistent playability and long-term durability.": "हम भारत में विश्वस्तरीय स्पोर्ट्स इन्फ्रास्ट्रक्चर और विशेष निर्माण लाते हैं। हमारे समाधान अंतरराष्ट्रीय मानकों और पेरिस ओलंपिक सुविधाओं की तकनीकी समझ से बने हैं, और हमारा हर वेन्यू खिलाड़ी की सुरक्षा, एकसमान खेल अनुभव और लंबे समय तक टिकाऊपन के लिए डिज़ाइन, इंजीनियर और निर्मित किया जाता है।",
