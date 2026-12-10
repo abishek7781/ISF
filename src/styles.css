@@ -1647,6 +1647,8 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 
 /* video section: outlined chapters, centred player, up-next card */
 #layers .bd-tabs,#layers .bd-tabs button,#layers .bd-layers li,#layers .bd-toggle,#layers .bd-bottom button{border-radius:0}
+#layers .bd-tabs{border-radius:12px}#layers .bd-tabs button{border-radius:9px}
+#layers .bd-bottom button.bd-play{border-radius:10px}
 .lux-control{display:grid;gap:.35rem;margin:1.4rem 0 1.6rem;padding:0;border:0;background:none;min-width:0}
 .lux-control>span,.lux-control small{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}.lux-control>span{font-size:.78rem;font-weight:600;letter-spacing:.03em}.lux-control output{color:var(--green);font:700 clamp(1.35rem,2vw,1.75rem)/1.2 var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}.lux-control output em{font:500 .72rem/1 var(--head);font-style:normal;letter-spacing:.04em}
 .lux-control input{appearance:none;-webkit-appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:pointer;border:0;padding:0;min-width:0}

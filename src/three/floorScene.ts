@@ -109,12 +109,21 @@ export function buildFloor(stage: Stage, initialMode: 'layers' | 'install'): Flo
     const len = Math.hypot(x2 - x1, z2 - z1)
     const geo = new THREE.BoxGeometry(len, 0.006, 0.04); geo.translate(len / 2, 0, 0)
     const m = new THREE.Mesh(geo, mats.lines); m.receiveShadow = true
-    m.position.set(x1, 0.003, z1); m.rotation.y = -Math.atan2(z2 - z1, x2 - x1); G[6].add(m); lines.push(m)
+    m.position.set(x1, H[6]+.004, z1); m.rotation.y = -Math.atan2(z2 - z1, x2 - x1); G[6].add(m); lines.push(m)
   }
-  void addLine
   const antiSkid=new THREE.MeshPhysicalMaterial({color:0xe7f1ec,transparent:true,opacity:.24,roughness:.65,clearcoat:.35,depthWrite:false})
   const topcoat=new THREE.Mesh(new THREE.BoxGeometry(L-.1,H[6],D-.36),antiSkid)
   topcoat.position.y=H[6]/2;G[6].add(topcoat);lines.push(topcoat)
+  // White badminton markings sit above the final finish and draw in at handover.
+  const cx=2.8,cz=1.27
+  addLine(-cx,-cz,cx,-cz);addLine(cx,-cz,cx,cz)
+  addLine(cx,cz,-cx,cz);addLine(-cx,cz,-cx,-cz)
+  addLine(-cx,-cz+.19,cx,-cz+.19);addLine(-cx,cz-.19,cx,cz-.19)
+  for(const side of [-1,1]) {
+    addLine(side*.83,-cz,side*.83,cz)
+    addLine(side*(cx-.32),-cz,side*(cx-.32),cz)
+    addLine(side*.83,0,side*cx,0)
+  }
 
   const roll0 = roll
   const gap = 0.7
