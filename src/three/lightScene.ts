@@ -12,7 +12,8 @@ export const LIGHT_STEPS = [
 export function buildLighting(stage: Stage): SceneApi & { setLux: (value: number) => void } {
   const root=new THREE.Group();stage.scene.add(root)
   const fill=new THREE.HemisphereLight(0xdceaff,0x283037,.25);stage.scene.add(fill)
-  const rim=new THREE.DirectionalLight(0xc8dcff,.65);rim.position.set(-4,8,5);stage.scene.add(rim)
+  const rim=new THREE.DirectionalLight(0xe1edff,2);rim.position.set(8,10,7);stage.scene.add(rim)
+  const exteriorFill=new THREE.DirectionalLight(0xd6e8ff,.85);exteriorFill.position.set(-7,5,-6);stage.scene.add(exteriorFill)
   const metal=new THREE.MeshStandardMaterial({color:0xaebbc6,metalness:.75,roughness:.35})
   const charcoal=new THREE.MeshStandardMaterial({color:0x263744,roughness:.7})
   const box=(parent:THREE.Object3D,w:number,h:number,d:number,x:number,y:number,z:number,mat:THREE.Material)=>{
@@ -90,7 +91,17 @@ export function buildLighting(stage: Stage): SceneApi & { setLux: (value: number
   box(wiring,.42,.2,.35,-4.8,4.8,0,charcoal)
   cable([new THREE.Vector3(-4.8,4.8,-2.65),new THREE.Vector3(-4.8,4.8,0),new THREE.Vector3(-4.8,4.8,2.65)])
   stage.scene.environmentIntensity=.08
-  const fixtures: {group:THREE.Group;light:THREE.SpotLight;lens:THREE.MeshStandardMaterial}[]=[]
+  const beamCanvas=document.createElement('canvas');beamCanvas.width=128;beamCanvas.height=256
+  const beamContext=beamCanvas.getContext('2d')!
+  const beamPixels=beamContext.createImageData(128,256)
+  for(let y=0;y<256;y++) for(let x=0;x<128;x++) {
+    const edge=Math.pow(Math.max(0,1-Math.abs(x-63.5)/63.5),1.5)
+    const fade=Math.pow(Math.sin(Math.PI*y/255),.65)
+    beamPixels.data.set([210,232,255,Math.round(125*edge*fade)],(y*128+x)*4)
+  }
+  beamContext.putImageData(beamPixels,0,0)
+  const beamTexture=new THREE.CanvasTexture(beamCanvas)
+  const fixtures: {group:THREE.Group;light:THREE.SpotLight;lens:THREE.MeshStandardMaterial;beam:THREE.MeshBasicMaterial}[]=[]
   const housing=new THREE.MeshStandardMaterial({color:0x24394a,metalness:.7,roughness:.35})
   const wire=new THREE.MeshStandardMaterial({color:0x8c99a2,metalness:.7,roughness:.4})
   for(const x of [-4.3,0,4.3]) for(const z of [-2.65,2.65]) {
@@ -109,16 +120,20 @@ export function buildLighting(stage: Stage): SceneApi & { setLux: (value: number
     const target=new THREE.Object3D();target.position.set(x,.23,z*.25);stage.scene.add(target);light.target=target
     // One shadowed fixture per side keeps GPU cost bounded.
     light.castShadow=x===0;light.shadow.mapSize.set(512,512);light.shadow.normalBias=.03
-    group.add(light);fixtures.push({group,light,lens})
+    const beamMat=new THREE.MeshBasicMaterial({map:beamTexture,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending})
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(1.5,3.75,32,1,true),beamMat)
+    cone.position.set(0,-1.98,-z*.12);cone.renderOrder=2;group.add(cone)
+    group.add(light);fixtures.push({group,light,lens,beam:beamMat})
   }
   let lux=1500, displayedLux=1500, progress=1
   const updateLights=()=>{
     const ramp=seg(progress,.72,1),power=ramp*ramp*(3-2*ramp)
-    const level=displayedLux/750
-    fixtures.forEach(f=>{f.light.intensity=45*level*power;f.lens.emissiveIntensity=2*level*power})
+    // Perceptual exposure preserves useful detail at 100 lux without washing out 1500 lux.
+    const level=Math.sqrt(displayedLux/1500)
+    fixtures.forEach(f=>{f.light.intensity=(20+75*level)*power;f.lens.emissiveIntensity=(.8+2*level)*power;f.beam.opacity=(.22+.5*level)*power})
     // Approximate reflected light fills the aisles and avoids black patches between fixtures.
-    fill.intensity=.18+.24*level*power
-    stage.scene.environmentIntensity=.08+.1*level*power
+    fill.intensity=.4+(.15+.3*level)*power
+    stage.scene.environmentIntensity=.3+.15*level*power
   }
   stage.onFrame(dt=>{displayedLux+=(lux-displayedLux)*(1-Math.exp(-dt*8));updateLights()})
   const setProgress=(t:number)=>{
@@ -142,5 +157,5 @@ export function buildLighting(stage: Stage): SceneApi & { setLux: (value: number
     updateLights()
   }
   setProgress(1)
-  return {setProgress,setLux:value=>{if(Number.isFinite(value))lux=THREE.MathUtils.clamp(value,100,1500)},dispose:()=>{}}
+  return {setProgress,setLux:value=>{if(Number.isFinite(value))lux=THREE.MathUtils.clamp(value,100,1500)},dispose:()=>beamTexture.dispose()}
 }

@@ -53,7 +53,7 @@ function useScene<T>(build: (s: Stage) => T, cam: [number, number, number], targ
       wanted = e.isIntersecting
       if (wanted) enqueue(create)
       else timer = window.setTimeout(destroy, 1500)
-    }, { rootMargin: '100% 0px' })
+    }, { rootMargin: '200px 0px' })
     io.observe(el)
     return () => { io.disconnect(); clearTimeout(timer); destroy() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -397,15 +397,15 @@ export function LightingSection() {
   const wrap = useRef<HTMLElement>(null)
   const { host, api } = useScene(buildLighting, [15.8, 9.4, 17.8], [0, 2, 0], { fov: 36, autoRotate: false, exposure: 1, env: 0.08 })
   useEffect(()=>{api?.setLux(lux)},[api,lux])
-  const specs = ['Twin mounting rails above the sidelines', 'Six suspended LED fixtures', 'Connected cabling and junction box', 'Adjustable brightness from 100 to 1,500 lux']
+  const specs = ['Twin mounting rails above the sidelines', 'Six suspended LED fixtures', 'Non-glare light for comfortable play', 'Connected cabling and junction box', 'Adjustable brightness from 100 to 1,500 lux']
   return (
     <section id="lighting" className="bd-screen" ref={wrap}>
       <CanvasArea host={host} />
       <div className="container bd-over">
         <Reveal className="bd-copy">
           <span className="bd-eyebrow">02 · {t('Lighting')}</span>
-          <h3>{t('See the court come to light.')}</h3>
-          <p>{t('Inside the completed arena, six LED fixtures lower into place, connect to the wiring and switch on. Adjust the light level to explore how the court illumination changes.')}</p>
+          <h3>{t('Clear light. Comfortable play.')}</h3>
+          <p>{t('Inside the completed arena, six LED fixtures lower into place, connect to the wiring and switch on. Their non-glare optics keep the court bright and clear, so players can track the shuttle and see their surroundings without visual discomfort. Adjust the light level to explore how the court illumination changes.')}</p>
           <label className="lux-control" style={{'--lux-fill':`${(lux-100)/14}%`} as CSSProperties}>
             <span>{t('Light level')} <output>{lux.toLocaleString()} <em>lux</em></output></span>
             <input type="range" min="100" max="1500" step="50" value={lux} onChange={e=>setLux(Number(e.target.value))} aria-label={t('Court lighting')} aria-valuetext={`${lux} lux`} />

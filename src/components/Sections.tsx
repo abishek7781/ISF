@@ -366,7 +366,6 @@ const LANES: { img: string; label: string; desc: string; to: string; pos?: strin
 export function Products() {
   const { t } = useI18n()
   const lightTheme = useLightTheme()
-  const [act, setAct] = useState<number | null>(null)
   const pgRef = useRef<HTMLElement>(null)
   // phones: when a product row scrolls into view, nudge it left and back to show it can be swiped
   useEffect(() => {
@@ -409,9 +408,9 @@ export function Products() {
           </ul>
         </div>
         <div className="ph2-art">
-          <div className={`ph2-strips ${act !== null ? 'has' : ''}`} onMouseLeave={() => setAct(null)}>
+          <div className="ph2-strips">
             {LANES.map((l, i) => (
-              <button key={l.label} type="button" className={`sp ${act === i ? 'on' : ''}`} style={{ ['--h' as string]: `${58 + i * 12}%` }} onMouseEnter={() => setAct(i)} onFocus={() => setAct(i)} onBlur={() => setAct(null)} onClick={() => (act === i ? document.getElementById(l.to)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) : setAct(i))} aria-label={t(l.label)}>
+              <button key={l.label} type="button" className="sp" style={{ ['--h' as string]: `${58 + i * 12}%` }} onClick={() => document.getElementById(l.to)?.scrollIntoView({ behavior: 'smooth', block: 'start' })} aria-label={t(l.label)}>
                 <img src={A(l.img)} alt="" width="800" height="600" loading={i ? 'lazy' : undefined} style={l.pos ? { objectPosition: l.pos } : undefined} />
               </button>
             ))}
@@ -644,7 +643,7 @@ export function Videos() {
               <iframe key={v.id} src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`} title={v.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
             ) : (
               <button onClick={() => setPlaying(true)} aria-label={`Play video: ${v.title}`}>
-                <img src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`} alt="" onError={(e) => { e.currentTarget.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` }} />
+                <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
                 <span className="play big"><Play size={26} fill="currentColor" /></span>
               </button>
             )}
@@ -945,7 +944,7 @@ export function Contact() {
   const lightTheme = useLightTheme()
   const { media } = useConsent()
   const channels = [
-    { icon: Phone, label: t('Phone Number'), value: CONTACT.phone, href: `tel:${CONTACT.tel}` },
+    { icon: Phone, label: t('Phone Number'), value: '1800 4190 106', href: 'tel:18004190106' },
     { icon: MessageCircle, label: 'WhatsApp', value: '+91 8793001900', href: `https://api.whatsapp.com/send?phone=${CONTACT.whatsapp}` },
     { icon: Mail, label: t('Email Address'), value: CONTACT.emails[1], href: `mailto:${CONTACT.emails[1]}` },
   ]
@@ -958,13 +957,15 @@ export function Contact() {
             <span className="c-kicker"><ChevronsRight size={16} /> {t('Contact')}</span>
             <h2>{(() => { const w = t('Contact with us').split(' '); return w.map((x, i) => (w.length > 1 && i >= w.length - 2 ? <span key={i} className="out">{x} </span> : <span key={i}>{x} </span>)) })()}</h2>
             <p className="lead">{t('Tell us about your court, turf or training facility. Our team will call you back at a time that suits you with a plan and a quote.')}</p>
-            <ul className="channels">
+            <ul className="channels contact-channels">
               {channels.map((c) => (
                 <li key={c.label}>
                   <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
                     <span className="ch-ico"><c.icon size={26} strokeWidth={1.6} /></span>
                     <span className="ch-txt"><strong>{c.label}</strong><em>{c.value}</em></span>
+                    <ArrowUpRight className="contact-channel-arrow" size={18} aria-hidden="true" />
                   </a>
+                  {c.href.startsWith('mailto:') && <a className="contact-extra-email" href={`mailto:${CONTACT.emails[0]}`}><span className="ch-txt"><em>{CONTACT.emails[0]}</em></span></a>}
                 </li>
               ))}
             </ul>
@@ -1035,7 +1036,7 @@ export function Footer() {
           {NAV.map(([l, h]) => <Link key={h} to={h}>{t(l)}</Link>)}
         </nav>
         <div className="foot-m-info">
-          <div><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a><small>{t('Chennai, India')}</small></div>
+          <div><a href="tel:18004190106">1800 4190 106</a><small>{t('Chennai, India')}</small></div>
           <div className="r"><span>© 2026</span><Link to="/sitemap">Sitemap</Link><Link to="/privacy">{t('Privacy Policy')}</Link></div>
         </div>
       </div>
@@ -1057,7 +1058,7 @@ export function Footer() {
           <div>
             <h4>{t('Contact')}</h4>
             <ul>
-              <li><span className="fl">{t('Phone')}</span><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></li>
+              <li><span className="fl">{t('Phone')}</span><a href="tel:18004190106">1800 4190 106</a></li>
               <li><span className="fl">WhatsApp</span><a href={`https://api.whatsapp.com/send?phone=${CONTACT.whatsapp}`} target="_blank" rel="noreferrer">+91 8793001900</a></li>
               <li><span className="fl">{t('Email')}</span><a href={`mailto:${CONTACT.emails[1]}`}>{CONTACT.emails[1]}</a></li>
             </ul>
