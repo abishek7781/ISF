@@ -329,6 +329,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 .faq-item:not(.open) .pm,.faq-item:not(.open) .pm svg{color:var(--text)!important}
 [data-theme=dark] .faq-item:not(.open) .pm,[data-theme=dark] .faq-item:not(.open) .pm svg{color:var(--green)!important}
 [data-theme=dark] .faq-item.open .pm svg{color:var(--green-ink)!important}
+:root:not([data-theme=dark]) .faq-item.open .pm svg{color:#fff!important}
 .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
 .faq-item.open .faq-a{grid-template-rows:1fr}
 .faq-a>div{overflow:hidden}.faq-a p{padding:0 3rem 1.3rem 0;color:var(--muted)}
