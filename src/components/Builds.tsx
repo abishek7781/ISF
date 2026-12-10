@@ -393,8 +393,10 @@ const LIGHT_LABELS: Record<string, string> = { steel: 'Roof steel', hang: 'Fixtu
 
 export function LightingSection() {
   const { t } = useI18n()
+  const [lux,setLux] = useState(750)
   const wrap = useRef<HTMLElement>(null)
-  const { host, api } = useScene(buildLighting, [10.4, 5.9, 12.2], [0, 1.2, 0], { fov: 33, autoRotate: false, exposure: 1.15, env: 0.3 })
+  const { host, api } = useScene(buildLighting, [15.8, 9.4, 17.8], [0, 2, 0], { fov: 36, autoRotate: false, exposure: 1.15, env: 0.08 })
+  useEffect(()=>{api?.setLux(lux)},[api,lux])
   const specs = ['Even light over the whole court', 'Glare-controlled LED optics', 'Fixtures set beside the court, never over the shuttle', 'Wired and commissioned on site']
   return (
     <section id="lighting" className="bd-screen" ref={wrap}>
@@ -403,6 +405,11 @@ export function LightingSection() {
         <Reveal className="bd-copy">
           <span className="bd-eyebrow">02 · {t('Lighting')}</span>
           <h3>{t('Lighting, installed and switched on.')}</h3>
+          <label className="lux-control">
+            <span>{t('Court lighting')} <output>{lux.toLocaleString()} lux</output></span>
+            <input type="range" min="100" max="1500" step="50" value={lux} onChange={e=>setLux(Number(e.target.value))} aria-label={t('Court lighting')} aria-valuetext={`${lux} lux`} />
+            <small><span>100 lux</span><span>1,500 lux</span></small>
+          </label>
           <p>{t('In a badminton hall the shuttle flies high, so the LED fixtures hang along both sides of the court, then are wired and commissioned for even, glare-free light.')}</p>
           <ol className="bd-layers bd-speclist">{specs.map((s, i) => <li key={s}><span className="bd-n">{String(i + 1).padStart(2, '0')}</span><strong>{t(s)}</strong></li>)}</ol>
         </Reveal>
