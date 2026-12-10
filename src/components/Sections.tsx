@@ -623,7 +623,7 @@ export function Videos() {
         <div className="vd-copy">
           <span className="vd-kicker">{t('Video')}</span>
           <h2>{t('On court with our clients.')}</h2>
-          <p>Related project walkthroughs and testimonials from academies using ISF floors.</p>
+          <p>Discover how ISF supports athletes, academies, and sports communities.</p>
           <ol className="vd-list">
             {VIDEOS.map((x, i) => (
               <li key={x.id}>
