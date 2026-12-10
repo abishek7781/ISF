@@ -31,9 +31,9 @@ export function Head({ num, label, title, aside }: { num?: string; label: string
   )
 }
 
-const ABOUT_FACTS: [number, string, string][] = [[2017, '', 'Founded in Chennai'], [700, '+', 'Badminton courts built'], [10000, '+', 'Players on ISF floors'], [2, '', 'Offices, India and China']]
+const ABOUT_FACTS: [number, string, string][] = [[2017, '', 'Founded in Chennai'], [1, '\u00a0Lakh+', 'Court infrastructure'], [10000, '+', 'Players on ISF floors'], [2, '', 'Offices, India and China']]
 const DOME_IMAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12].map(number => ({
-  src: A(`founders_gallery/img${number}.webp`),
+  src: A(`founder/gallery/img${number}.webp`),
   alt: `Founders gallery photo ${number}`,
 }))
 const PRINCIPLES = [
@@ -45,9 +45,9 @@ const PRINCIPLES = [
 const JOURNEY_PATH = 'M0 290 C140 290 200 140 330 150 C470 162 470 272 600 250 C720 230 760 90 860 110 C930 124 960 76 1000 54'
 const JOURNEY: { t: number; kind: 'start' | 'photo' | 'node'; up?: boolean; img?: string; icon?: 'medal' | 'flag' | 'globe'; label?: string; title?: string; note?: string }[] = [
   { t: 0.05, kind: 'start', label: '2017', title: 'Founded in Chennai', note: 'A workshop making solid wooden sports floors.' },
-  { t: 0.2, kind: 'photo', img: 'badminton4.jpg' },
-  { t: 0.33, kind: 'photo', img: 'squash.webp' },
-  { t: 0.45, kind: 'photo', img: 'tennis.webp' },
+  { t: 0.2, kind: 'photo', img: 'sports/badminton4.jpg' },
+  { t: 0.33, kind: 'photo', img: 'sports/squash.webp' },
+  { t: 0.45, kind: 'photo', img: 'sports/tennis.webp' },
   { t: 0.62, kind: 'node', icon: 'medal', title: 'Olympic standards', note: 'Built on technical insights from Paris Olympic facilities.' },
   { t: 0.77, kind: 'node', icon: 'flag', up: true, title: 'National level', note: 'Courts for academies, leagues and national-level players.' },
   { t: 0.95, kind: 'node', icon: 'globe', title: 'International level', note: 'Projects delivered in China, the USA and Thailand.' },
@@ -71,7 +71,7 @@ function GlobeImage() {
         <clipPath id="gl-c"><circle cx="50" cy="50" r="46" /></clipPath>
       </defs>
       <circle cx="50" cy="50" r="46" fill="url(#gl-o)" />
-      <g clipPath="url(#gl-c)" fill="#43b05c">
+      <g clipPath="url(#gl-c)" fill="#78E83B">
         <path d="M10 28C18 22 28 24 30 32C32 40 26 46 28 54C30 62 24 68 18 64C12 58 8 40 10 28Z" />
         <path d="M44 22C48 17 58 18 62 23C60 28 52 31 44 29Z" />
         <path d="M44 38C50 35 58 38 60 45C62 54 58 64 54 72C50 80 44 77 42 68C40 59 38 46 44 38Z" />
@@ -152,7 +152,7 @@ function Journey() {
         <div className={`jp-stage ${seen ? 'in' : ''}`} ref={stage}>
           <svg className="jp-svg" viewBox="0 0 1000 340" aria-hidden="true">
             <defs>
-              <linearGradient id="jp-g" x1="0" x2="1"><stop offset="0" stopColor="#9aa7bf" /><stop offset=".5" stopColor="#7AD680" /><stop offset="1" stopColor="#3564AE" /></linearGradient>
+              <linearGradient id="jp-g" x1="0" x2="1"><stop className="jp-s1" offset="0" stopColor="#9aa7bf" /><stop className="jp-s2" offset=".5" stopColor="#78E83B" /><stop className="jp-s3" offset="1" stopColor="#3564AE" /></linearGradient>
               <clipPath id="jp-clip"><rect className="jp-reveal" x="0" y="-40" height="420" /></clipPath>
               <filter id="jp-glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
             </defs>
@@ -236,7 +236,7 @@ export function About() {
           <Reveal>
             <span className="ab2-kicker"><i /> {t('About India Sports Infra')}</span>
             <h2 className="ab-title">
-              {t('Building the floors India plays on,')}{' '}
+              {t('Building the infrastructure India plays on,')}{' '}
               <em className="ab-hero-waterline">
                 {t('since 2017.')}
                 <svg className="ab-waterline-defs" width="0" height="0" aria-hidden="true">
@@ -256,7 +256,7 @@ export function About() {
             </div>
           </Reveal>
           <div className="ab2-logo" aria-hidden="true">
-            <img className="ab2-m" src={A('logo-m.svg')} alt="" />
+            <img className="ab2-m" src={A('brand/logo-m.svg')} alt="" />
             <span className="ab2-shadow" />
           </div>
         </div>
@@ -274,36 +274,22 @@ export function About() {
 
       <Journey />
 
-      <section className="ab-founder founder-redesign">
-        <div className="founder-bg" aria-hidden="true" />
-        <div className="container founder-grid">
-          <Reveal delay={0.05} className="founder-text">
-            <span className="ab-kicker">{t('The founder')}</span>
-            <h2 className="founder-name">Manendra</h2>
-            <p className="founder-role">{t('Founder, India Sports Infra')}</p>
-            <blockquote className="founder-quote">{t('Elevating the standards of sports infrastructure, execution and athlete development in India.')}</blockquote>
-            <p>{t('Before flooring, Manendra worked on the courts themselves. He managed venue operations at the BWF World Championships and the Thomas & Uber Cup, and was Total Event Organizer for Setup of the Tamil Nadu Badminton League, working closely with players such as Lin Dan, P.V. Sindhu and Kidambi Srikanth.')}</p>
-            <p>{t('From a humble background and without a big name behind him, Manendra started India Sports Infra in Chennai in 2017. He failed, learned and kept building, until the company was delivering BWF-certified badminton courts made in India.')}</p>
-            <p>{t('Today he leads the team that has built more than 700 courts, with the same belief he started with: players deserve floors that protect them.')}</p>
-          </Reveal>
-          <Reveal delay={0.16} className="founder-photo">
-            <figure className="founder-portrait">
-              <div className="founder-polaroid-stack">
-                <div className="founder-polaroid founder-polaroid-back"><img src={A('founder-manendra.jpeg')} alt="" aria-hidden="true" width="1440" height="1920" /></div>
-                <div className="founder-polaroid founder-polaroid-front"><span className="polaroid-tape" aria-hidden="true" /><img src={A('founder-manendra.jpeg')} alt={t('Manendra, founder of India Sports Infra')} loading="lazy" width="1440" height="1920" /><strong>Manendra</strong></div>
-              </div>
-            </figure>
-          </Reveal>
-        </div>
-      </section>
-      <section className="founder-credentials">
-        <div className="container">
-          <ul className="founder-facts">
-            {([['Events', 'Total Event Organizer for Setup, Tamil Nadu Badminton League. Venue operations at the BWF World Championships and the Thomas & Uber Cup.', CalendarDays], ['Broadcast', 'Worked with Star Sports and DD Sports so venues met international broadcast requirements.', Radio], ['Infrastructure', 'BWF-certified flooring systems, designed for athlete safety and for Indian climate conditions.', Layers], ['Administration', 'Secretary, Chennai District Pickleball Association, for over two years.', UsersRound]] as const).map(([h, b, Icon], i) => (
-              <Reveal key={h} delay={i * 0.06} className="founder-fact"><Icon size={21} /><div><b>{t(h)}</b><span>{t(b)}</span></div></Reveal>
+      <section className="fx-founder" aria-labelledby="fx-founder-name">
+        <div className="fx-art" aria-hidden="true"><span>Manendra</span><i /><b /></div>
+        <img className="fx-man" src={A('founder/founder-cutout.webp')} alt={t('Manendra, founder of India Sports Infra')} loading="lazy" width="1087" height="1446" />
+        <Reveal className="fx-text">
+          <p className="fx-role">{t('Founder & CEO, India Sports Infra')}</p>
+          <h2 id="fx-founder-name">Manendra <span className="fx-nick">Mani</span></h2>
+          <blockquote>{t('Elevating the standards of sports infrastructure, execution and athlete development in India.')}</blockquote>
+          <p>{t('Before flooring, Manendra worked on the courts themselves. He managed venue operations at the BWF World Championships and the Thomas & Uber Cup, and was Total Event Organizer for Setup of the Tamil Nadu Badminton League, working closely with players such as Lin Dan, P.V. Sindhu and Kidambi Srikanth.')}</p>
+          <p>{t('From a humble background and without a big name behind him, Manendra started India Sports Infra in Chennai in 2017. He failed, learned and kept building, until the company was delivering BWF-certified badminton courts made in India.')}</p>
+          <p>{t('Today he leads the team that has delivered 1 Lakh+ court infrastructure, with the same belief he started with: players deserve floors that protect them.')}</p>
+          <ul>
+            {([['Events', 'BWF World Championships and the Thomas & Uber Cup', CalendarDays], ['Broadcast', 'Venues made ready with Star Sports and DD Sports', Radio], ['Infrastructure', 'BWF-certified flooring for Indian conditions', Layers], ['Administration', 'Secretary, Chennai District Pickleball Association', UsersRound]] as const).map(([h, b, Icon]) => (
+              <li key={h}><Icon size={20} aria-hidden="true" /><div><b>{t(h)}</b><span>{t(b)}</span></div></li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </section>
 
       <section className="ab-principles" id="dome-gallery" aria-labelledby="dome-gallery-title">
@@ -355,8 +341,8 @@ export function About() {
               items={[t('Player safety'), t('Better play'), t('Court design'), t('Sports flooring')]}
               alwaysOpen
               closeOnSelect={false}
-              folderColor="color-mix(in srgb, #409e45 83%, black)"
-              frontColor="#409e45"
+              folderColor="color-mix(in srgb, #78E83B 83%, black)"
+              frontColor="#78E83B"
               labelColor="#111827"
               itemColor={lightTheme ? '#18181b' : '#fff'}
               itemTextColor={lightTheme ? '#fff' : '#18181b'}
@@ -371,9 +357,9 @@ export function About() {
 }
 
 const LANES: { img: string; label: string; desc: string; to: string; pos?: string }[] = [
-  { img: 'badminton4.jpg', label: 'Badminton', desc: 'BWF-approved sprung maple floor for competition and training halls.', to: 'flooring' },
+  { img: 'sports/badminton4.jpg', label: 'Badminton', desc: 'BWF-approved sprung maple floor for competition and training halls.', to: 'flooring' },
   { img: 'products/pickleball.webp', label: 'Pickleball', desc: 'Court surfaces and markings made for pickleball play.', to: 'flooring', pos: '80% 100%' },
-  { img: 'tt2.webp', label: 'Floodlights', desc: 'LED lighting installed, wired and commissioned on site.', to: 'lighting' },
+  { img: 'sports/tt2.webp', label: 'Floodlights', desc: 'LED lighting installed, wired and commissioned on site.', to: 'lighting' },
   { img: 'products/basketball.webp', label: 'Basketball', desc: 'Shock-absorbing flooring for indoor and outdoor basketball.', to: 'flooring', pos: '78% 50%' },
 ]
 
@@ -412,13 +398,11 @@ export function Products() {
           <h2>{heading.map((w, i) => <span key={i} className={heading.length > 1 && i >= heading.length - (heading.length > 4 ? 4 : 1) ? 'out' : ''}>{w} </span>)}</h2>
           <p>{t('Sports flooring, fabrication and lighting, supplied and installed by our own team.')}</p>
           <ul className="ph2-doors">
-            {CAPABILITIES.map((c, i) => (
+            {CAPABILITIES.map((c) => (
               <li key={c.key}>
                 <a href={`#${c.key}`} onClick={(e) => { e.preventDefault(); document.getElementById(c.key)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>
-                  <span className="n">{String(i + 1).padStart(2, '0')}</span>
                   <strong>{t(c.title)}</strong>
-                  <small>{c.items.length} {t('Products')}</small>
-                  <ArrowUpRight size={16} />
+                  <small aria-label={`${c.items.length} ${t('Products')}`}>{c.items.length}</small>
                 </a>
               </li>
             ))}
@@ -447,7 +431,7 @@ export function Products() {
             <div className="pg-grid">
               {c.items.map((p) => (
                 <Link key={p.name} to="/contact" className="pg-card">
-                  <span className="pg-img">{p.image ? <img src={A(p.image)} alt="" width="800" height="600" loading="lazy" /> : <img className="ph" src={A('logo-mark.png')} alt="" width="56" height="56" />}</span>
+                  <span className="pg-img">{p.image ? <img src={A(p.image)} alt="" width="800" height="600" loading="lazy" /> : <img className="ph" src={A('brand/logo-mark.png')} alt="" width="56" height="56" />}</span>
                   <strong>{t(p.name)}</strong>
                   <span className="pg-tx">{p.text ? t(p.text) : null}</span>
                   <em>{t('Learn more')} <ArrowUpRight size={15} /></em>
@@ -464,15 +448,15 @@ export function Products() {
 
 const PLACES = [
   { name: 'Chennai, India', role: 'Head office', flag: 'in', flagName: 'India', note: 'Manikandan Nagar, Kundrathur. Where every ISF project is planned and managed.', origin: true },
-  { name: 'Andaman & Nicobar Islands', role: 'Projects', flag: 'in', flagName: 'India', note: 'Sports flooring projects delivered in the Andaman and Nicobar Islands, India.' },
-  { name: 'Baoding, China', role: 'Sourcing office', flag: 'cn', flagName: 'China', note: 'Hebei Province. Our office in China.' },
-  { name: 'United States', role: 'Projects', flag: 'us', flagName: 'the United States', note: 'Sports flooring projects delivered in the USA.' },
-  { name: 'Thailand', role: 'Projects', flag: 'th', flagName: 'Thailand', note: 'Sports flooring projects delivered in Thailand.' },
+  { name: 'Andaman & Nicobar Islands', role: 'Projects', flag: 'in', flagName: 'India', note: 'Sports infrastructure projects delivered in the Andaman and Nicobar Islands, India.' },
+  { name: 'Baoding, China', role: 'Sourcing office', flag: 'cn', flagName: 'China', fromChina: true, note: 'Hebei Province. Our office in China.' },
+  { name: 'United States', role: 'Projects', flag: 'us', flagName: 'the United States', fromChina: true, note: 'Sports infrastructure projects delivered in the USA.' },
+  { name: 'Thailand', role: 'Projects', flag: 'th', flagName: 'Thailand', fromChina: true, note: 'Sports infrastructure projects delivered in Thailand.' },
 ]
 
 const SPORT_IMG: Record<string, string> = {
-  'Badminton courts': 'badminton4.jpg', 'Turf courts': 'tt1.webp', 'Tennis courts': 'tennis.webp',
-  'Squash courts': 'squash.webp', 'Skating rinks': 'skating.webp', 'Gym projects': 'hyrox.webp',
+  'Badminton courts': 'sports/badminton4.jpg', 'Turf courts': 'sports/tt1.webp', 'Tennis courts': 'sports/tennis.webp',
+  'Squash courts': 'sports/squash.webp', 'Skating rinks': 'sports/skating.webp', 'Gym projects': 'sports/hyrox.webp',
 }
 
 export function Reach() {
@@ -485,6 +469,7 @@ export function Reach() {
               <span className="reach-kicker">{t('Global footprint')}</span>
               <h2>{t('Where we')} <em>{t('have worked.')}</em></h2>
               <p>{t('Built in Chennai. Delivered wherever sport takes us.')}</p>
+              <p className="reach-india">{t('From Kanniyakumari to Jammu & Kashmir, we have built across India.')}</p>
             </div>
             <dl className="reach-stats">
               <div><dt>5</dt><dd>{t('Locations')}</dd></div>
@@ -504,8 +489,8 @@ export function Reach() {
                 </div>
                 <div className="ticket-stub">
                   <small>{t(pl.origin ? 'Origin' : 'From')}</small>
-                  <strong>MAA</strong>
-                  <span>{t('Chennai')}</span>
+                  <strong>{pl.fromChina ? 'CHN' : 'MAA'}</strong>
+                  <span>{t(pl.fromChina ? 'China' : 'Chennai')}</span>
                 </div>
               </Reveal>
             ))}
@@ -523,6 +508,26 @@ export function Certifications() {
   const go = (d: number) => setSel((i) => (i === null ? i : (i + d + n) % n))
   const [active, setActive] = useState(0)
   const [hovered, setHovered] = useState(false)
+  // Drag, or swipe sideways on a trackpad, to roll through the certificates.
+  const stage = useRef<HTMLDivElement>(null)
+  const drag = useRef({ x: 0, down: false, moved: false })
+  const roll = (d: number) => setActive((i) => (i + d + n) % n)
+  useEffect(() => {
+    const el = stage.current
+    if (!el) return
+    let sum = 0, last = 0
+    const wheel = (e: WheelEvent) => {
+      const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX
+      // Up and down scrolling is left to the page.
+      if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return
+      e.preventDefault()
+      sum += dx
+      if (Math.abs(sum) < 40 || e.timeStamp - last < 220) return
+      roll(Math.sign(sum)); sum = 0; last = e.timeStamp
+    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => el.removeEventListener('wheel', wheel)
+  }, [n])
   useEffect(() => {
     if (sel !== null || hovered || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const tick = window.setInterval(() => { if (!document.hidden) setActive(i => (i + 1) % n) }, 3200)
@@ -557,13 +562,31 @@ export function Certifications() {
           <p>{t('Explore our BWF equipment approvals, laboratory test reports and project completion certificates. Select a document to view it.')}</p>
         </div>
       </div>
-      <div className="proof-stage" aria-label={t('Certification')}>
+      <div
+        ref={stage} className="proof-stage" role="group" aria-label={t('Certification')}
+        onPointerEnter={() => setHovered(true)} onPointerLeave={() => { setHovered(false); drag.current.down = false }}
+        onPointerDown={(e) => { drag.current = { x: e.clientX, down: true, moved: false } }}
+        onPointerMove={(e) => {
+          const d = drag.current
+          if (!d.down) return
+          const dx = e.clientX - d.x
+          if (Math.abs(dx) < 70) return
+          roll(dx < 0 ? 1 : -1); d.x = e.clientX; d.moved = true
+        }}
+        onPointerUp={() => { drag.current.down = false }}
+        onPointerCancel={() => { drag.current.down = false }}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') roll(1); if (e.key === 'ArrowLeft') roll(-1) }}
+        onDragStart={(e) => e.preventDefault()}
+      >
           {CERTS.map((c, i) => {
             let offset = (i - active + n) % n
             if (offset > n / 2) offset -= n
+            const a = Math.abs(offset)
+            // A soft arc: each step outwards sits lower and tilts further.
+            const place = (step: number, drop: number) => a === 0 ? 'scale(1.06)' : `translateX(${offset * step}px) translateY(${drop * (4 + a * a)}px) rotate(${offset * 4.5}deg) scale(.74)`
             return (
-              <button key={c.title} className={`proof-card ${offset === 0 ? 'center' : ''}`} style={{ ['--x' as string]: `${Math.sign(offset) * (offset === 0 ? 0 : 290 + Math.max(0, Math.abs(offset) - 1) * 185)}px`, ['--xm' as string]: `${Math.sign(offset) * (offset === 0 ? 0 : 200 + Math.max(0, Math.abs(offset) - 1) * 130)}px`, ['--scale' as string]: offset === 0 ? 1 : Math.abs(offset) === 1 ? .84 : .7, ['--opacity' as string]: Math.abs(offset) === 3 ? .82 : 1, ['--depth' as string]: 4 - Math.abs(offset) }} onMouseEnter={() => { if (offset === 0) setHovered(true) }} onMouseLeave={() => setHovered(false)} onFocus={() => { if (offset === 0) setHovered(true) }} onBlur={() => setHovered(false)} onClick={(e) => { if (offset === 0) { certTrigger.current = e.currentTarget; setSel(i) } else setActive(i) }} aria-label={t(c.title)} aria-current={offset === 0 ? 'true' : undefined} tabIndex={Math.abs(offset) <= 2 ? 0 : -1}>
-                <span className="cert-paper"><img src={A(c.image)} alt="" width="800" height="1000" loading="lazy" /></span>
+              <button key={c.title} className={`proof-card ${offset === 0 ? 'center' : ''}`} style={{ ['--t' as string]: place(165, 7), ['--tm' as string]: place(48, 4), ['--dim' as string]: a === 0 ? 1 : .8 - a * .08, ['--depth' as string]: 4 - a }} onClick={(e) => { if (drag.current.moved) { drag.current.moved = false; return } if (offset === 0) { certTrigger.current = e.currentTarget; setSel(i) } else setActive(i) }} aria-label={t(c.title)} aria-current={offset === 0 ? 'true' : undefined} tabIndex={a <= 2 ? 0 : -1}>
+                <span className="cert-paper"><img src={A(c.image)} alt="" width="800" height="1000" loading="lazy" draggable={false} /></span>
                 <span className="cert-name">{t(c.title)}</span>
               </button>
             )
@@ -575,7 +598,7 @@ export function Certifications() {
             <button className="lb-close" aria-label="Close" autoFocus><X size={22} /></button>
             <button className="lb-arrow prev" aria-label="Previous document" onClick={(e) => { e.stopPropagation(); go(-1) }}><ChevronLeft size={24} /></button>
             <figure className="cert-fig" onClick={(e) => e.stopPropagation()}>
-              <img key={sel} src={A(`large/${CERTS[sel].image}`)} onError={(e) => { e.currentTarget.src = A(CERTS[sel].image) }} alt={t(CERTS[sel].title)} />
+              <img key={sel} src={A(CERTS[sel].image.replace('certificates/', 'certificates/large/'))} onError={(e) => { e.currentTarget.src = A(CERTS[sel].image) }} alt={t(CERTS[sel].title)} />
               <figcaption>{t(CERTS[sel].title)} <span>{sel + 1} / {n}</span></figcaption>
             </figure>
             <button className="lb-arrow next" aria-label="Next document" onClick={(e) => { e.stopPropagation(); go(1) }}><ChevronRight size={24} /></button>
@@ -641,26 +664,27 @@ const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('
 export function Testimonials() {
   const { t } = useI18n()
   const n = TESTIMONIALS.length
-  const [start, setStart] = useState(0)
   const gridRef = useRef<HTMLDivElement>(null)
+  const paused = useRef(false)
+  const drag = useRef<{ x: number; left: number } | null>(null)
   const words = t('What players and clients say.').split(' ')
-  const visible = [0, 1, 2].map((offset) => TESTIMONIALS[(start + offset) % n])
-  const shift = (amount: number) => setStart((value) => (value + amount + n) % n)
+  // Slides one card along, wrapping round at either end.
+  const shift = (amount: number) => {
+    const el = gridRef.current
+    const card = el?.querySelector<HTMLElement>('.tm-cell')
+    if (!el || !card) return
+    const max = el.scrollWidth - el.clientWidth
+    if (amount > 0 && el.scrollLeft >= max - 4) el.scrollTo({ left: 0, behavior: 'smooth' })
+    else if (amount < 0 && el.scrollLeft <= 4) el.scrollTo({ left: max, behavior: 'smooth' })
+    else el.scrollBy({ left: amount * (card.offsetWidth + parseFloat(getComputedStyle(el).columnGap)), behavior: 'smooth' })
+  }
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const mobile = window.matchMedia('(max-width: 680px)')
-    if (reduce) return
-    const timer = window.setInterval(() => {
-      if (!mobile.matches || document.hidden) return
-      const el = gridRef.current
-      const card = el?.querySelector<HTMLElement>('.tm-cell')
-      if (!el || !card) return
-      const step = card.offsetWidth + 10
-      if (el.scrollLeft >= step * 2 - 4) el.scrollTo({ left: 0, behavior: 'auto' })
-      else el.scrollBy({ left: step, behavior: 'smooth' })
-    }, 4200)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(() => { if (!paused.current && !document.hidden) shift(1) }, 4200)
     return () => window.clearInterval(timer)
   }, [])
+  // Touch screens swipe natively; this adds the same with a mouse.
+  const endDrag = () => { drag.current = null; gridRef.current?.classList.remove('dragging') }
   return (
     <section id="testimonials" className="section tm-sec tm-redesign">
       <div className="container">
@@ -678,15 +702,24 @@ export function Testimonials() {
             <div className="tm-nav"><button type="button" onClick={() => shift(-1)} aria-label={t('Previous')}>&lsaquo;</button><button type="button" onClick={() => shift(1)} aria-label={t('Next')}>&rsaquo;</button></div>
           </div>
         </div>
-        <div className="tm-grid" ref={gridRef}>
-          {[...visible, ...visible].map((x, i) => (
-            <Reveal key={`${x.name}-${start}-${i}`} delay={i * 0.06} className={`tm-cell ${i >= visible.length ? 'tm-duplicate' : ''}`}>
-              <figure className={`tm-card ${i === 1 ? 'alt' : ''}`}>
+        <div className="tm-grid" ref={gridRef} tabIndex={0}
+          onPointerEnter={() => { paused.current = true }}
+          onPointerLeave={() => { paused.current = false; endDrag() }}
+          onFocus={() => { paused.current = true }}
+          onBlur={() => { paused.current = false }}
+          onTouchStart={() => { paused.current = true }}
+          onTouchEnd={() => { paused.current = false }}
+          onPointerDown={(e) => { if (e.pointerType !== 'mouse') return; drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft }; e.currentTarget.classList.add('dragging') }}
+          onPointerMove={(e) => { if (drag.current) e.currentTarget.scrollLeft = drag.current.left - (e.clientX - drag.current.x) }}
+          onPointerUp={endDrag}>
+          {TESTIMONIALS.map((x, i) => (
+            <div key={x.name} className="tm-cell">
+              <figure className={`tm-card ${i % 3 === 1 ? 'alt' : ''}`}>
                 <span className="tm-mark" aria-hidden="true">&ldquo;</span>
                 <blockquote>{t(x.quote)}</blockquote>
                 <figcaption className="who"><span className="ini">{initials(x.name)}</span><span><strong>{x.name}</strong><small>{t(x.role)}</small></span></figcaption>
               </figure>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>
@@ -713,13 +746,13 @@ export function Network({ clients, partners }: { clients: string[]; partners: st
       <div className="container net-top">
         <Reveal>
           <div className="head-label">{t('Clients and partners')}</div>
-          <h2>{t('The names behind 700+ courts.')}</h2>
+          <h2>{t('The names behind our courts.')}</h2>
         </Reveal>
         <div className="net-stat"><strong>{clients.length}+</strong><span>{t('Clients featured')}</span></div>
         <div className="net-stat"><strong>{partners.length}</strong><span>{t('Partners')}</span></div>
       </div>
-      {row(clients, 'Clients')}
       {row(partners, 'Partners', true)}
+      {row(clients, 'Clients')}
     </section>
   )
 }
@@ -737,8 +770,8 @@ export function FAQ() {
           <h2>{t('Common questions.')}</h2>
           <div className="help">
             <strong>{t('Still have a question?')}</strong>
-            <p>{t('Speak to our court construction team on the toll-free line.')}</p>
-            <a className="btn btn-primary" href={`tel:${CONTACT.phone}`}><Phone size={16} /> {t('Call')} {CONTACT.phone}</a>
+            <p>{t('Speak to our sports infrastructure team on the toll-free line.')}</p>
+            <a className="btn btn-primary" href="tel:18004190106"><Phone size={16} /> {t('Call')} 1800 4190 106</a>
           </div>
         </div>
         <div className="faq">
@@ -864,7 +897,7 @@ export function ContactForm() {
   return (
   <form className="cform" onSubmit={submit} noValidate>
       <h3>{t('Get in Touch')}</h3>
-      <p className="cform-sub">{t('Hear from the experts in badminton court flooring and construction. Calls are made Monday to Saturday, 10:00 AM to 5:00 PM.')}</p>
+      <p className="cform-sub">{t('Hear from the experts in sports infrastructure. Calls are made Monday to Saturday, 10:00 AM to 5:00 PM.')}</p>
       <label className="field"><i className="fi"><User size={17} /></i><span className="sr">{t('Full name')}</span><input name="name" required maxLength={80} autoComplete="name" placeholder={t('Full Name')} /></label>
       <div className="field phone-field">
         <span className="sr">{t('WhatsApp number')}</span>
@@ -912,8 +945,8 @@ export function Contact() {
   const lightTheme = useLightTheme()
   const { media } = useConsent()
   const channels = [
-    { icon: Phone, label: t('Phone Number'), value: CONTACT.phone, href: `tel:${CONTACT.phone}` },
-    { icon: MessageCircle, label: 'WhatsApp', value: '+91 87545 52007', href: `https://api.whatsapp.com/send?phone=${CONTACT.whatsapp}` },
+    { icon: Phone, label: t('Phone Number'), value: CONTACT.phone, href: `tel:${CONTACT.tel}` },
+    { icon: MessageCircle, label: 'WhatsApp', value: '+91 8793001900', href: `https://api.whatsapp.com/send?phone=${CONTACT.whatsapp}` },
     { icon: Mail, label: t('Email Address'), value: CONTACT.emails[1], href: `mailto:${CONTACT.emails[1]}` },
   ]
   return (
@@ -961,11 +994,11 @@ export function Contact() {
                 <p>{CONTACT.address.join(', ')}</p>
                 <div className="visit-act">
                   <a className="btn btn-primary" href={CONTACT.map} target="_blank" rel="noreferrer">{t('Get directions')} <ArrowUpRight size={16} /></a>
-                  <a className="visit-call" href={`tel:${CONTACT.phone}`}><Phone size={16} /> {CONTACT.phone}</a>
+                  <a className="visit-call" href={`tel:${CONTACT.tel}`}><Phone size={16} /> {CONTACT.phone}</a>
                 </div>
               </div>
               <div className="visit-alt">
-                <img src={A('logo-mark.png')} alt="" className="visit-mark" />
+                <img src={A('brand/logo-mark.png')} alt="" className="visit-mark" />
                 <small>{t('Sourcing office')}</small>
                 <h3>{t('Baoding, China')}</h3>
                 <p>{CONTACT.overseas}</p>
@@ -1002,14 +1035,14 @@ export function Footer() {
           {NAV.map(([l, h]) => <Link key={h} to={h}>{t(l)}</Link>)}
         </nav>
         <div className="foot-m-info">
-          <div><a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a><small>{t('Chennai, India')}</small></div>
+          <div><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a><small>{t('Chennai, India')}</small></div>
           <div className="r"><span>© 2026</span><Link to="/sitemap">Sitemap</Link><Link to="/privacy">{t('Privacy Policy')}</Link></div>
         </div>
       </div>
       <div className="container foot-desk">
         <div className="foot-grid">
           <div className="foot-brand">
-            <img src={A('logo-dark-480.webp')} alt="India Sports Infra" width="480" height="183" loading="lazy" />
+            <img src={A('brand/logo-dark-480.webp')} alt="India Sports Infra" width="480" height="183" loading="lazy" />
             <div className="foot-soc">
               {(Object.keys(soc) as (keyof typeof soc)[]).map((k) => {
                 const I = soc[k]
@@ -1024,8 +1057,8 @@ export function Footer() {
           <div>
             <h4>{t('Contact')}</h4>
             <ul>
-              <li><span className="fl">{t('Phone')}</span><a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></li>
-              <li><span className="fl">WhatsApp</span><a href={`https://api.whatsapp.com/send?phone=${CONTACT.whatsapp}`} target="_blank" rel="noreferrer">+91 87545 52007</a></li>
+              <li><span className="fl">{t('Phone')}</span><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></li>
+              <li><span className="fl">WhatsApp</span><a href={`https://api.whatsapp.com/send?phone=${CONTACT.whatsapp}`} target="_blank" rel="noreferrer">+91 8793001900</a></li>
               <li><span className="fl">{t('Email')}</span><a href={`mailto:${CONTACT.emails[1]}`}>{CONTACT.emails[1]}</a></li>
             </ul>
           </div>
@@ -1059,7 +1092,8 @@ export function FloatingActions() {
   }, [])
   return (
     <a className={`wa-fab ${hide ? 'wa-hide' : ''}`} href={`https://api.whatsapp.com/send?phone=${CONTACT.whatsapp}`} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" tabIndex={hide ? -1 : 0}>
-      <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.01L4 29l8.12-1.57a12 12 0 0 0 3.92.66C22.68 28.09 28 22.69 28 16.05 28 9.4 22.68 3 16.04 3Zm0 22.03c-1.2 0-2.37-.32-3.4-.93l-.5-.29-4.82.93.95-4.7-.32-.52a9.9 9.9 0 0 1-1.52-5.27c0-5.5 4.48-9.98 9.99-9.98 5.5 0 9.98 4.48 9.98 9.98 0 5.5-4.48 9.78-9.98 9.78Zm5.47-7.46c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.41-1.49-.89-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+      <span className="wa-dot"><svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.01L4 29l8.12-1.57a12 12 0 0 0 3.92.66C22.68 28.09 28 22.69 28 16.05 28 9.4 22.68 3 16.04 3Zm0 22.03c-1.2 0-2.37-.32-3.4-.93l-.5-.29-4.82.93.95-4.7-.32-.52a9.9 9.9 0 0 1-1.52-5.27c0-5.5 4.48-9.98 9.99-9.98 5.5 0 9.98 4.48 9.98 9.98 0 5.5-4.48 9.78-9.98 9.78Zm5.47-7.46c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.41-1.49-.89-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg></span>
+      <span className="wa-text" aria-hidden="true">Chat on WhatsApp</span>
     </a>
   )
 }

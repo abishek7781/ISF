@@ -46,7 +46,7 @@ export default function BranchedMenu({
   defaultActive = '',
   onSelect,
   color = '#EEF5F0',
-  accentColor = '#70D17A',
+  accentColor = '#78E83B',
   lineColor = '#29493D',
   rowHeight = 52,
   indent = 54,

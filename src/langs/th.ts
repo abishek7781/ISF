@@ -22,7 +22,7 @@ export const TH_BASE: Record<string, string> = {
   'Running Track': 'ลู่วิ่ง', 'Skating Rink': 'ลานสเก็ต', 'Gym Flooring': 'พื้นยิม', 'Archery Flooring': 'พื้นสนามยิงธนู',
   'Outdoor Sports Flooring': 'พื้นสนามกีฬากลางแจ้ง', 'Swimming Pool': 'สระว่ายน้ำ', 'Cricket Net Enclosures': 'ตาข่ายล้อมสนามคริกเก็ต',
   'Court and Turf Enclosures': 'ตาข่ายล้อมสนามและสนามหญ้า', 'Indoor Court Lighting': 'ไฟสนามในร่ม', 'Outdoor Turf Floodlighting': 'ไฟสปอตไลต์สนามกลางแจ้ง',
-  'Hear from the experts in badminton court flooring and construction.': 'รับคำแนะนำจากผู้เชี่ยวชาญด้านพื้นและการก่อสร้างสนามแบดมินตัน',
+  'Hear from the experts in sports infrastructure.': 'รับคำแนะนำจากผู้เชี่ยวชาญด้านโครงสร้างพื้นฐานกีฬา',
   'Planning a sports facility?': 'กำลังวางแผนสร้างสถานที่กีฬาใช่ไหม',
   'Tell us what you are building and we will get back with a plan and a quote.': 'บอกเราว่าคุณกำลังสร้างอะไร แล้วเราจะส่งแผนงานและใบเสนอราคากลับไป',
   Company: 'บริษัท', Offices: 'สำนักงาน', Phone: 'โทรศัพท์', WhatsApp: 'WhatsApp', Email: 'อีเมล',
@@ -30,5 +30,12 @@ export const TH_BASE: Record<string, string> = {
   'More about ISF': 'เกี่ยวกับ ISF เพิ่มเติม', 'Contact with us': 'ติดต่อเรา',
   'Tell us about your court, turf or training facility. Our team will call you back at a time that suits you with a plan and a quote.': 'บอกเราเกี่ยวกับสนาม สนามหญ้า หรือสถานที่ฝึกซ้อมของคุณ ทีมงานจะโทรกลับในเวลาที่คุณสะดวกพร้อมแผนงานและใบเสนอราคา',
   'Phone Number': 'หมายเลขโทรศัพท์', 'Email Address': 'อีเมล',
+  "Turnkey sports venues built to global federation standards, with 1 Lakh+ court infrastructure delivered.": "สนามกีฬาแบบครบวงจรตามมาตรฐานสหพันธ์กีฬาระดับโลก ส่งมอบโครงสร้างพื้นฐานสนามแล้วกว่า 1 แสน",
+  "Take our brochure with you.": "รับโบรชัวร์ของเราไปดู",
+  "Flooring systems, technical data, outdoor surfaces, turf and our BWF approval certificates, in one PDF.": "ระบบพื้น ข้อมูลทางเทคนิค พื้นสนามกลางแจ้ง หญ้าเทียม และใบรับรอง BWF ของเรา รวมใน PDF เดียว",
+  "Download brochure": "ดาวน์โหลดโบรชัวร์",
+  "Thank you. Your download has started.": "ขอบคุณ การดาวน์โหลดเริ่มแล้ว",
+  "Thank you. Our team will send the brochure to your WhatsApp shortly.": "ขอบคุณ ทีมงานจะส่งโบรชัวร์ไปยัง WhatsApp ของคุณในไม่ช้า",
+  "Something went wrong. Please try again.": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
 }
 export const TH = { ...TH_BASE, ...TH_MORE }

@@ -19,7 +19,7 @@ function PreLogo() {
   return (
     <div className="pre-logo">
       <div className="pre-ext">{[1, 2, 3, 4, 5].map((n) => <i key={n} className="abm-mk" style={{ ['--n' as string]: n }} />)}</div>
-      <div className="pre-draw"><img src={A('logo-m.svg')} alt="" /></div>
+      <div className="pre-draw"><img src={A('brand/logo-m.svg')} alt="" /></div>
       <div className="pre-gloss" />
     </div>
   )
