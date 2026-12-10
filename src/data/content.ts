@@ -104,6 +104,7 @@ export const VIDEOS = [
   { id: '31yrUbdA_sM', title: 'Vidya Balan', by: 'Client testimonial' },
   { id: '5zh6Ud7Th34', title: 'PV Sindhu Visits Atlanta Courts', by: 'India Sports Infra (ISI)' },
   { id: 'CTsATYJz7yE', title: 'Narendra Varma Raju', by: 'Gayathri Sports Arena' },
+  { id: 'cntveD0SqNA', title: 'Manendra MD Interview', by: 'India Sports Infra (ISI)' },
 ]
 
 export const TESTIMONIALS = [
