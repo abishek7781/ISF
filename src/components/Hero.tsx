@@ -36,7 +36,7 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <div className="hero-media" aria-hidden="true">
-        <img src={A('sports/skating-1100.webp')} srcSet={`${A('sports/skating-640.webp')} 640w, ${A('sports/skating-1100.webp')} 1100w, ${A('sports/skating.webp')} 2000w`} sizes="100vw" width="2000" height="1125" alt="" fetchPriority="high" />
+        <img src={A('backgrounds/badminton-hero.png')} width="1536" height="1024" alt="" fetchPriority="high" />
         {video && media && <iframe title="ISF showreel" tabIndex={-1} className={playing ? 'on' : ''}
           onLoad={(e) => e.currentTarget.contentWindow?.postMessage(JSON.stringify({ event: 'listening' }), '*')}
           src="https://www.youtube-nocookie.com/embed/QskICZm-AD0?autoplay=1&mute=1&loop=1&playlist=QskICZm-AD0&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&enablejsapi=1"
@@ -60,7 +60,7 @@ export default function Hero() {
           ))}
         </h1>
         <div className="hero-bottom rise" style={{ animationDelay: '.6s' }}>
-          <p>{t('Turnkey sports venues built to global federation standards, with 1 Lakh+ court infrastructure delivered.')}</p>
+          <p>FIRST INDIAN COMPANY TO DO B2C 700 badminton courts</p>
           <div className="hero-cta">
             <Link to="/contact" className="visit-btn"><span className="vb-ico"><CalendarDays size={17} /></span><span className="vb-label">{t('Request a site visit')}</span><span className="vb-ico"><ArrowUpRight size={20} /></span></Link>
             <Link to="/portfolio" className="work-btn"><Play size={16} fill="currentColor" />{t('View our work')}</Link>
@@ -70,8 +70,8 @@ export default function Hero() {
 
       <div className="hero-bar fade" style={{ animationDelay: '.9s' }}>
         <div className="container hero-bar-in">
-          <div className="hb-stat"><strong>1 Lakh+</strong><span>{t('Court infrastructure')}</span></div>
-          <div className="hb-stat"><strong>10,000+</strong><span>{t('Players on ISF floors')}</span></div>
+          <div className="hb-stat"><strong>700+</strong><span>{t('Court infrastructure')}</span></div>
+          <div className="hb-stat"><strong>1 Lakh+</strong><span>{t('Players on ISF floors')}</span></div>
           <div className="hb-stat hide-sm"><strong>BWF</strong><span>{t('Approved systems')}</span></div>
           <div className="hb-places hide-sm">
             <span className="hb-label">{t('Projects in')}</span>
