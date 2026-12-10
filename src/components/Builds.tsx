@@ -436,7 +436,7 @@ export function FabricationSection() {
           <ol className="bd-layers bd-speclist">{specs.map((s, i) => <li key={s}><span className="bd-n">{String(i + 1).padStart(2, '0')}</span><strong>{t(s)}</strong></li>)}</ol>
         </Reveal>
       </div>
-      <div className="container bd-bottom"><Timeline api={api} steps={FAB_STEPS} duration={18} labels={FAB_LABELS} wrap={wrap} /></div>
+      <div className="container bd-bottom"><Timeline api={api} steps={FAB_STEPS} duration={10} labels={FAB_LABELS} wrap={wrap} /></div>
     </section>
   )
 }

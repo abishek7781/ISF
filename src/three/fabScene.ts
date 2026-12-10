@@ -75,11 +75,7 @@ export function buildFabrication(stage: Stage): SceneApi & { setView: (view: 'ex
   box(groups[3], 11.6, .35, .1, 0, .4, edge, white)
   for(let x=-5.65;x<5.8;x+=.18) box(groups[3], .025, 3.1, .045, x, 2.97, -edge+.05, silver)
   for(let z=-3.4;z<3.5;z+=.18) box(groups[3], .045, 3.1, .025, -5.73, 2.97, z, silver)
-  // Louver housings with individually modelled angled aluminium blades.
-  ;[-4.35,-1.45,1.45,4.35].forEach(x => {
-    box(groups[3], 1.15, .66, .12, x, 3.55, -edge+.11, steel)
-    for(let j=0;j<5;j++) { const blade=box(groups[3],1.03,.045,.18,x,3.3+j*.12,-edge+.2,silver); blade.rotation.x=-.35 }
-  })
+  // Each louver is a single assembly: frame and blades arrive together.
   // Entrance facade, glass doors, canopy and steps, facing the long court axis.
   ;[-2.55,2.55].forEach(z => {
     box(groups[3], .1, 1.25, 1.9, 5.8, .845, z, white)
@@ -129,7 +125,7 @@ export function buildFabrication(stage: Stage): SceneApi & { setView: (view: 'ex
   })
   const canvas=document.createElement('canvas'); canvas.width=1024; canvas.height=256
   const ctx=canvas.getContext('2d')!; ctx.fillStyle='#104a76';ctx.fillRect(0,0,1024,256)
-  ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 72px sans-serif';ctx.fillText('BADMINTON ARENA',512,145)
+  ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 72px sans-serif';ctx.fillText('India Sports Infra',512,145)
   const texture=new THREE.CanvasTexture(canvas); texture.colorSpace=THREE.SRGBColorSpace
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(3,.75),new THREE.MeshStandardMaterial({map:texture,roughness:.6}))
   sign.rotation.y=Math.PI/2; sign.position.set(-5.7,3.1,0);groups[5].add(sign)
@@ -146,9 +142,19 @@ export function buildFabrication(stage: Stage): SceneApi & { setView: (view: 'ex
     // Wall girts and external ventilation units along both long elevations.
     for(const y of [1.45,2.65,4.2]) beam(groups[2],[-5.8,y,side*3.45],[5.8,y,side*3.45],.055)
     for(const x of [-4.35,-1.45,1.45,4.35]) {
-      const vent=new THREE.Group();groups[3].add(vent)
-      box(vent,1.12,.62,.08,x,3.55,side*3.56,steel)
-      for(let j=0;j<5;j++){const b=box(vent,1.02,.035,.13,x,3.31+j*.115,side*3.63,silver);b.rotation.x=-.4}
+      const vent=new THREE.Group();vent.position.set(x,3.55,side*3.5);groups[3].add(vent)
+      const frame=material(0x8d9ca5,.55,.4)
+      const bladeMaterial=material(0xcbd5dc,.6,.4)
+      // Open rectangular frame: no opaque backing plate or flattened mesh to cast black rectangles.
+      for(const z of [-.12,.12]) {
+        box(vent,1.16,.045,.035,0,.33,z,frame)
+        box(vent,1.16,.045,.035,0,-.33,z,frame)
+      }
+      for(const end of [-1,1]) box(vent,.045,.66,.27,end*.57,0,0,frame)
+      for(let j=0;j<5;j++) {
+        const blade=box(vent,1.09,.035,.24,0,-.25+j*.125,0,bladeMaterial)
+        blade.rotation.x=-.4;blade.castShadow=false
+      }
       if(side>0) vent.userData.near=true
     }
   }
@@ -170,15 +176,20 @@ export function buildFabrication(stage: Stage): SceneApi & { setView: (view: 'ex
   stage.onFrame((dt)=>{
     exterior+=(targetExterior-exterior)*(1-Math.exp(-dt*5))
     cutRoof.opacity=.18+.82*exterior;cutWall.opacity=exterior
-    groups[3].children.forEach(o=>{if(o.userData.near){o.scale.z=exterior;}})
+    groups[3].children.forEach(o=>{
+      if(o.userData.near) o.visible=Boolean(o.userData.assembled)&&exterior>.95
+    })
   })
   const intervals=[[0,.12],[.12,.32],[.32,.5],[.5,.76],[.76,.94],[.94,1]]
   const positions=groups.map(g=>g.children.map(c=>c.position.clone()))
   const setProgress=(t:number)=>groups.forEach((g,i)=>{
     const [a,b]=intervals[i]
     g.children.forEach((part,j)=>{
-      const local=seg(seg(t,a,b),j/g.children.length*.55,j/g.children.length*.55+.45)
-      part.visible=local>0
+      const count=g.children.length
+      // Equal start intervals with a short overlap create a steady assembly rhythm.
+      const local=seg(seg(t,a,b),j/(count+2),(j+3)/(count+2))
+      part.userData.assembled=local>0
+      part.visible=local>0&&(!part.userData.near||exterior>.95)
       const smooth=local*local*local*(local*(local*6-15)+10)
       part.position.copy(positions[i][j]);part.position.y+=(1-smooth)*(i===0?.18:1.25)
       // Components retain real dimensions while being lowered into their final positions.
