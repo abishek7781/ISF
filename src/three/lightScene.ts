@@ -39,8 +39,28 @@ export function buildLighting(stage: Stage): SceneApi & { setLux: (value: number
     const sheet=box(root,11.8,.07,3.66,0,5.4,side*1.75,side>0?cutRoof:roof);sheet.rotation.x=side*slope;sheet.castShadow=side<0
   }
   for(const end of [-1,1]) {
-    box(root,.12,1.5,7,end*5.85,.91,0,end>0?cutaway:plaster).castShadow=end<0
-    box(root,.12,3.25,7,end*5.85,3.285,0,end>0?cutaway:blue).castShadow=end<0
+    if(end<0) {
+      box(root,.12,1.5,7,end*5.85,.91,0,plaster)
+      box(root,.12,3.25,7,end*5.85,3.285,0,blue)
+    } else {
+      // Solid front elevation surrounds a glazed entrance; only the long side is cut away.
+      for(const side of [-1,1]) {
+        box(root,.12,1.5,2,5.85,.91,side*2.5,plaster)
+        box(root,.12,3.25,2,5.85,3.285,side*2.5,blue)
+        box(root,.18,4.8,.18,5.88,2.56,side*3.45,blue)
+      }
+      box(root,.12,2.6,3,5.85,3.6,0,blue)
+      const glass=new THREE.MeshPhysicalMaterial({color:0x92b6c3,transparent:true,opacity:.3,roughness:.12,metalness:.15})
+      for(const z of [-.72,.72]) {
+        box(root,.045,2.08,1.4,5.88,1.2,z,glass).castShadow=false
+        box(root,.065,2.14,.045,5.93,1.2,z-.7,metal)
+        box(root,.025,.45,.025,5.98,1.15,z*.12,metal)
+      }
+      box(root,.08,.06,2.9,5.93,2.28,0,metal)
+      box(root,1.15,.14,3.8,6.25,2.55,0,blue)
+      box(root,.8,.14,3.5,6.2,.13,0,plaster)
+      box(root,1.1,.08,3.8,6.35,.04,0,plaster)
+    }
     const shape=new THREE.Shape();shape.moveTo(-3.5,4.9);shape.lineTo(0,5.9);shape.lineTo(3.5,4.9);shape.closePath()
     const gable=new THREE.Mesh(new THREE.ShapeGeometry(shape),blue);gable.material=blue.clone();gable.material.side=THREE.DoubleSide
     gable.rotation.y=Math.PI/2;gable.position.x=end*5.85;root.add(gable)
