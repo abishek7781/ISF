@@ -389,7 +389,7 @@ export function LayersSection() {
 const FLOOR_LABELS: Record<string, string> = { slab: 'Slab', membrane: 'Membrane', pads: 'Shock pads', battens: 'Battens', plywood: 'Plywood', boards: 'Boards', markings: 'Markings' }
 
 /* ----------------------------- Lighting ----------------------------- */
-const LIGHT_LABELS: Record<string, string> = { steel: 'Roof steel', hang: 'Fixtures', wire: 'Wiring', on: 'Power on' }
+const LIGHT_LABELS: Record<string, string> = { steel: 'Mounting rails', hang: 'Install fixtures', wire: 'Connect wiring', on: 'Power on' }
 
 export function LightingSection() {
   const { t } = useI18n()
@@ -404,7 +404,7 @@ export function LightingSection() {
       <div className="container bd-over">
         <Reveal className="bd-copy">
           <span className="bd-eyebrow">02 · {t('Lighting')}</span>
-          <h3>{t('Lighting, installed and switched on.')}</h3>
+          <h3>{t('From mounting rails to match-ready lighting.')}</h3>
           <label className="lux-control">
             <span>{t('Court lighting')} <output>{lux.toLocaleString()} lux</output></span>
             <input type="range" min="100" max="1500" step="50" value={lux} onChange={e=>setLux(Number(e.target.value))} aria-label={t('Court lighting')} aria-valuetext={`${lux} lux`} />
