@@ -152,6 +152,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 @keyframes lineUp{from{transform:translateY(105%)}}@keyframes fadeIn{from{opacity:0}}@keyframes riseIn{from{opacity:0;transform:translateY(20px)}}
 .hero-bottom{display:block;margin-top:2.5rem}
 .hero-bottom p{max-width:520px;color:#D2DBEA;font-size:1.05rem}
+@media (min-width:681px){.hero-bottom p{max-width:none;white-space:nowrap}}
 .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.35rem}
 .hero-bar{position:relative;background:rgba(6,14,30,.72);backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.12)}
 .hero-bar-in{display:flex;align-items:stretch}
