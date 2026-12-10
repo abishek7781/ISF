@@ -2110,7 +2110,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 
 /* founder cinematic redesign */
 .founder-redesign{position:relative;isolation:isolate;overflow:hidden;background:#061A2A;color:#fff;padding:clamp(80px,9vw,110px) 0 70px}
-.founder-redesign .founder-bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(6,26,42,.96) 0%,rgba(6,26,42,.86) 47%,rgba(6,26,42,.38)),url('/assets/backgrounds/founder-bg.png') center bottom/cover no-repeat}
+.founder-redesign .founder-bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(6,26,42,.96) 0%,rgba(6,26,42,.86) 47%,rgba(6,26,42,.38)),url('/assets/backgrounds/founder-bg.webp') center bottom/cover no-repeat}
 .founder-redesign .founder-grid{grid-template-columns:1.2fr .8fr;gap:clamp(2rem,5vw,5rem);align-items:start}
 .founder-redesign .founder-text{order:1}.founder-redesign .founder-photo{order:2;max-width:500px}
 .founder-redesign .ab-kicker{color:#78E83B}.founder-redesign .founder-name{color:#fff}.founder-redesign .founder-role,.founder-redesign .founder-text>p{color:#D6E0E8}
@@ -2125,7 +2125,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 
 /* founder: restrained editorial composition */
 .founder-redesign{padding:clamp(86px,8vw,118px) 0 0}
-.founder-redesign .founder-bg{background:linear-gradient(90deg,rgba(3,18,31,.98) 0%,rgba(3,18,31,.91) 48%,rgba(3,18,31,.42) 100%),url('/assets/backgrounds/founder-bg.png') center bottom/cover no-repeat}
+.founder-redesign .founder-bg{background:linear-gradient(90deg,rgba(3,18,31,.98) 0%,rgba(3,18,31,.91) 48%,rgba(3,18,31,.42) 100%),url('/assets/backgrounds/founder-bg.webp') center bottom/cover no-repeat}
 .founder-redesign .founder-grid{grid-template-columns:minmax(0,1.18fr) minmax(340px,.82fr);gap:clamp(2.5rem,7vw,7rem);align-items:center}
 .founder-redesign .founder-text{max-width:680px}.founder-redesign .ab-kicker{display:flex;align-items:center;gap:.75rem;margin:0 0 1.25rem;color:#78E83B}.founder-redesign .ab-kicker::before{content:'';width:44px;height:2px;background:currentColor}
 .founder-redesign .founder-name{margin:0;font-size:clamp(4rem,6vw,5.3rem);line-height:.88;letter-spacing:-.065em}.founder-redesign .founder-role{margin:.75rem 0 2rem;font-size:1.15rem;font-weight:600}

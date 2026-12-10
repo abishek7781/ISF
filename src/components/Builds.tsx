@@ -53,7 +53,7 @@ function useScene<T>(build: (s: Stage) => T, cam: [number, number, number], targ
       wanted = e.isIntersecting
       if (wanted) enqueue(create)
       else timer = window.setTimeout(destroy, 1500)
-    }, { rootMargin: '100% 0px' })
+    }, { rootMargin: '200px 0px' })
     io.observe(el)
     return () => { io.disconnect(); clearTimeout(timer); destroy() }
     // eslint-disable-next-line react-hooks/exhaustive-deps

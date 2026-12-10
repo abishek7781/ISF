@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Reveal } from './ui'
 import { useI18n } from '../i18n'
-import countriesTopology from 'world-atlas/countries-50m.json'
+import countriesTopology from 'world-atlas/countries-110m.json'
 import { feature } from 'topojson-client'
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson'
 import { geoArea, geoEquirectangular, geoPath } from 'd3-geo'

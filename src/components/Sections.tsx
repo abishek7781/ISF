@@ -644,7 +644,7 @@ export function Videos() {
               <iframe key={v.id} src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`} title={v.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
             ) : (
               <button onClick={() => setPlaying(true)} aria-label={`Play video: ${v.title}`}>
-                <img src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`} alt="" onError={(e) => { e.currentTarget.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` }} />
+                <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
                 <span className="play big"><Play size={26} fill="currentColor" /></span>
               </button>
             )}

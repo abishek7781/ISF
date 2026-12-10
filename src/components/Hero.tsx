@@ -12,14 +12,14 @@ export default function Hero() {
   const [video, setVideo] = useState(false)
   const { media } = useConsent()
   useEffect(() => {
-    const nav = navigator as Navigator & { connection?: { saveData?: boolean } }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || nav.connection?.saveData) return
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+    if (!media || window.matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)').matches || nav.connection?.saveData || /(^|-)2g$/.test(nav.connection?.effectiveType || '')) return
     let t = 0
-    const go = () => { t = window.setTimeout(() => setVideo(true), 700) }
+    const go = () => { t = window.setTimeout(() => setVideo(true), 5000) }
     if (document.readyState === 'complete') go()
     else window.addEventListener('load', go, { once: true })
     return () => { clearTimeout(t); window.removeEventListener('load', go) }
-  }, [])
+  }, [media])
   useEffect(() => {
     let timer = 0
     const on = (e: MessageEvent) => {
@@ -36,7 +36,7 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <div className="hero-media" aria-hidden="true">
-        <img src={A('backgrounds/badminton-hero.png')} width="1536" height="1024" alt="" fetchPriority="high" />
+        <img src={A('backgrounds/badminton-hero-1100.webp')} srcSet={`${A('backgrounds/badminton-hero-640.webp')} 640w, ${A('backgrounds/badminton-hero-1100.webp')} 1100w, ${A('backgrounds/badminton-hero.webp')} 1536w`} sizes="100vw" width="1536" height="1024" alt="" decoding="async" fetchPriority="high" />
         {video && media && <iframe title="ISF showreel" tabIndex={-1} className={playing ? 'on' : ''}
           onLoad={(e) => e.currentTarget.contentWindow?.postMessage(JSON.stringify({ event: 'listening' }), '*')}
           src="https://www.youtube-nocookie.com/embed/QskICZm-AD0?autoplay=1&mute=1&loop=1&playlist=QskICZm-AD0&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&enablejsapi=1"
