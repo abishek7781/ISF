@@ -13,7 +13,6 @@ import { AboutPage, ContactPage, HomePage, PortfolioPage, ProductsPage, SitemapP
 import { NotFound } from './components/Tools'
 
 const PrivacyPage = lazy(() => import('./components/Privacy'))
-const CourtDesignerPage = lazy(() => import('./components/CourtDesigner').then(m => ({ default: m.CourtDesignerPage })))
 
 function PreLogo() {
   return (
@@ -65,7 +64,7 @@ function PageRoutes({ location }: { location: Location }) {
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/sitemap" element={<SitemapPage />} />
-      <Route path="/designer" element={<Suspense fallback={null}><CourtDesignerPage /></Suspense>} />
+      <Route path="/designer" element={<Navigate to="/portfolio" replace />} />
       <Route path="/privacy" element={<Suspense fallback={null}><PrivacyPage /></Suspense>} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

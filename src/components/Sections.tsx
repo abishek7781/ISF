@@ -366,7 +366,6 @@ const LANES: { img: string; label: string; desc: string; to: string; pos?: strin
 export function Products() {
   const { t } = useI18n()
   const lightTheme = useLightTheme()
-  const [act, setAct] = useState<number | null>(null)
   const pgRef = useRef<HTMLElement>(null)
   // phones: when a product row scrolls into view, nudge it left and back to show it can be swiped
   useEffect(() => {
@@ -409,9 +408,9 @@ export function Products() {
           </ul>
         </div>
         <div className="ph2-art">
-          <div className={`ph2-strips ${act !== null ? 'has' : ''}`} onMouseLeave={() => setAct(null)}>
+          <div className="ph2-strips">
             {LANES.map((l, i) => (
-              <button key={l.label} type="button" className={`sp ${act === i ? 'on' : ''}`} style={{ ['--h' as string]: `${58 + i * 12}%` }} onMouseEnter={() => setAct(i)} onFocus={() => setAct(i)} onBlur={() => setAct(null)} onClick={() => (act === i ? document.getElementById(l.to)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) : setAct(i))} aria-label={t(l.label)}>
+              <button key={l.label} type="button" className="sp" style={{ ['--h' as string]: `${58 + i * 12}%` }} onClick={() => document.getElementById(l.to)?.scrollIntoView({ behavior: 'smooth', block: 'start' })} aria-label={t(l.label)}>
                 <img src={A(l.img)} alt="" width="800" height="600" loading={i ? 'lazy' : undefined} style={l.pos ? { objectPosition: l.pos } : undefined} />
               </button>
             ))}

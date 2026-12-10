@@ -89,7 +89,6 @@ export default function PrivacyPage() {
     ['Project details', 'The type of project (badminton court, cricket turf, pickleball court or other) and any sport you describe.', 'Contact form'],
     ['Call preference', 'The date and time you would like us to call you back.', 'Contact form'],
     ['Conversations', 'What you tell us when you message, call or email us directly, including WhatsApp.', 'Direct contact'],
-    ['Design choices', 'Court options you pick in Craft Your Court. These stay in your browser and are not sent to us unless you share them.', 'Court designer'],
     ['Device and usage data', 'Pages viewed and how the contact form is used, collected only if you accept analytics.', 'Analytics (optional)'],
   ]
   const rows: [string, string, string, string][] = [

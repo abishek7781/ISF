@@ -12,7 +12,8 @@ export const LIGHT_STEPS = [
 export function buildLighting(stage: Stage): SceneApi & { setLux: (value: number) => void } {
   const root=new THREE.Group();stage.scene.add(root)
   const fill=new THREE.HemisphereLight(0xdceaff,0x283037,.25);stage.scene.add(fill)
-  const rim=new THREE.DirectionalLight(0xc8dcff,.65);rim.position.set(-4,8,5);stage.scene.add(rim)
+  const rim=new THREE.DirectionalLight(0xe1edff,2);rim.position.set(8,10,7);stage.scene.add(rim)
+  const exteriorFill=new THREE.DirectionalLight(0xd6e8ff,.85);exteriorFill.position.set(-7,5,-6);stage.scene.add(exteriorFill)
   const metal=new THREE.MeshStandardMaterial({color:0xaebbc6,metalness:.75,roughness:.35})
   const charcoal=new THREE.MeshStandardMaterial({color:0x263744,roughness:.7})
   const box=(parent:THREE.Object3D,w:number,h:number,d:number,x:number,y:number,z:number,mat:THREE.Material)=>{
@@ -114,11 +115,12 @@ export function buildLighting(stage: Stage): SceneApi & { setLux: (value: number
   let lux=1500, displayedLux=1500, progress=1
   const updateLights=()=>{
     const ramp=seg(progress,.72,1),power=ramp*ramp*(3-2*ramp)
-    const level=displayedLux/750
-    fixtures.forEach(f=>{f.light.intensity=45*level*power;f.lens.emissiveIntensity=2*level*power})
+    // Perceptual exposure preserves useful detail at 100 lux without washing out 1500 lux.
+    const level=Math.sqrt(displayedLux/1500)
+    fixtures.forEach(f=>{f.light.intensity=(20+75*level)*power;f.lens.emissiveIntensity=(.8+2*level)*power})
     // Approximate reflected light fills the aisles and avoids black patches between fixtures.
-    fill.intensity=.18+.24*level*power
-    stage.scene.environmentIntensity=.08+.1*level*power
+    fill.intensity=.4+(.15+.3*level)*power
+    stage.scene.environmentIntensity=.3+.15*level*power
   }
   stage.onFrame(dt=>{displayedLux+=(lux-displayedLux)*(1-Math.exp(-dt*8));updateLights()})
   const setProgress=(t:number)=>{
