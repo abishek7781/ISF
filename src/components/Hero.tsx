@@ -60,7 +60,7 @@ export default function Hero() {
           ))}
         </h1>
         <div className="hero-bottom rise" style={{ animationDelay: '.6s' }}>
-          <p>{t('Turnkey sports venues built to global federation standards, with 1 Lakh+ court infrastructure delivered.')}</p>
+          <p>FIRST INDIAN COMPANY TO DO B2C 700 badminton courts</p>
           <div className="hero-cta">
             <Link to="/contact" className="visit-btn"><span className="vb-ico"><CalendarDays size={17} /></span><span className="vb-label">{t('Request a site visit')}</span><span className="vb-ico"><ArrowUpRight size={20} /></span></Link>
             <Link to="/portfolio" className="work-btn"><Play size={16} fill="currentColor" />{t('View our work')}</Link>
@@ -70,8 +70,8 @@ export default function Hero() {
 
       <div className="hero-bar fade" style={{ animationDelay: '.9s' }}>
         <div className="container hero-bar-in">
-          <div className="hb-stat"><strong>1 Lakh+</strong><span>{t('Court infrastructure')}</span></div>
-          <div className="hb-stat"><strong>10,000+</strong><span>{t('Players on ISF floors')}</span></div>
+          <div className="hb-stat"><strong>700+</strong><span>{t('Court infrastructure')}</span></div>
+          <div className="hb-stat"><strong>1 Lakh+</strong><span>{t('Players on ISF floors')}</span></div>
           <div className="hb-stat hide-sm"><strong>BWF</strong><span>{t('Approved systems')}</span></div>
           <div className="hb-places hide-sm">
             <span className="hb-label">{t('Projects in')}</span>
