@@ -99,10 +99,12 @@ export const GALLERY = [
 
 export const VIDEOS = [
   { id: 'U71SKGrzVmo', title: 'Project showcase', by: 'India Sports Infra' },
-  { id: 'DNBAU1VIOT8', title: 'Wooden flooring testimonial', by: 'TT Sports Academy' },
-  { id: 'CTsATYJz7yE', title: 'Narendra Varma Raju', by: 'Gayathri Sports Arena' },
+  { id: 'U74EYoUzCJc', title: 'TNBA VP Appreciation', by: 'India Sports Infra (ISI)' },
+  { id: 'AWNZknvuUhI', title: 'Kolathur Court Inauguration', by: 'India Sports Infra (ISI)' },
   { id: '31yrUbdA_sM', title: 'Vidya Balan', by: 'Client testimonial' },
-  { id: '41PBi6qvgNk', title: 'Academy walkthrough', by: 'TT Sports Academy' },
+  { id: '5zh6Ud7Th34', title: 'PV Sindhu Visits Atlanta Courts', by: 'India Sports Infra (ISI)' },
+  { id: 'CTsATYJz7yE', title: 'Narendra Varma Raju', by: 'Gayathri Sports Arena' },
+  { id: 'cntveD0SqNA', title: 'Manendra MD Interview', by: 'India Sports Infra (ISI)' },
 ]
 
 export const TESTIMONIALS = [
