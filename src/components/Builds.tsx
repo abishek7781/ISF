@@ -393,9 +393,9 @@ const LIGHT_LABELS: Record<string, string> = { steel: 'Mounting rails', hang: 'I
 
 export function LightingSection() {
   const { t } = useI18n()
-  const [lux,setLux] = useState(750)
+  const [lux,setLux] = useState(1500)
   const wrap = useRef<HTMLElement>(null)
-  const { host, api } = useScene(buildLighting, [15.8, 9.4, 17.8], [0, 2, 0], { fov: 36, autoRotate: false, exposure: 1.15, env: 0.08 })
+  const { host, api } = useScene(buildLighting, [15.8, 9.4, 17.8], [0, 2, 0], { fov: 36, autoRotate: false, exposure: 1, env: 0.08 })
   useEffect(()=>{api?.setLux(lux)},[api,lux])
   const specs = ['Even light over the whole court', 'Glare-controlled LED optics', 'Fixtures set beside the court, never over the shuttle', 'Wired and commissioned on site']
   return (

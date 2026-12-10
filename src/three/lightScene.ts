@@ -20,7 +20,34 @@ export function buildLighting(stage: Stage): SceneApi & { setLux: (value: number
   }
   box(root,11.7,.16,7,0,.08,0,charcoal)
   addBadmintonCourt(root,{scale:.7,y:.18,surface:0x198454,apron:0x697981,apronPad:.9})
-  // An open installation diagram: only the existing ceiling mounting channels, no shed shell.
+  // Finished enclosure stays in place throughout the electrical installation.
+  const blue=new THREE.MeshStandardMaterial({color:0x164c76,metalness:.35,roughness:.55})
+  const plaster=new THREE.MeshStandardMaterial({color:0xb9bfc3,roughness:.85})
+  const roof=new THREE.MeshStandardMaterial({color:0x939fa8,metalness:.35,roughness:.6,side:THREE.DoubleSide})
+  const cutaway=blue.clone();cutaway.transparent=true;cutaway.opacity=.12;cutaway.depthWrite=false
+  const cutRoof=roof.clone();cutRoof.transparent=true;cutRoof.opacity=.16;cutRoof.depthWrite=false
+  for(const side of [-1,1]) {
+    box(root,11.7,1.5,.1,0,.91,side*3.5,side>0?cutaway:plaster).castShadow=side<0
+    box(root,11.7,3.25,.1,0,3.285,side*3.5,side>0?cutaway:blue).castShadow=side<0
+    if(side<0) for(let x=-5.7;x<5.8;x+=.2) box(root,.024,3.25,.045,x,3.285,side*3.43,blue)
+    for(const x of [-5.7,-2.85,0,2.85,5.7]) box(root,.14,4.8,.16,x,2.56,side*3.38,blue)
+    if(side<0) for(const x of [-4.25,-1.4,1.4,4.25]) {
+      box(root,1,.5,.08,x,3.65,side*3.4,charcoal)
+      for(let j=0;j<4;j++) {const blade=box(root,.92,.035,.12,x,3.46+j*.12,side*3.32,metal);blade.rotation.x=-.4}
+    }
+    const slope=Math.atan2(1,3.5)
+    const sheet=box(root,11.8,.07,3.66,0,5.4,side*1.75,side>0?cutRoof:roof);sheet.rotation.x=side*slope;sheet.castShadow=side<0
+  }
+  for(const end of [-1,1]) {
+    box(root,.12,1.5,7,end*5.85,.91,0,end>0?cutaway:plaster).castShadow=end<0
+    box(root,.12,3.25,7,end*5.85,3.285,0,end>0?cutaway:blue).castShadow=end<0
+    const shape=new THREE.Shape();shape.moveTo(-3.5,4.9);shape.lineTo(0,5.9);shape.lineTo(3.5,4.9);shape.closePath()
+    const gable=new THREE.Mesh(new THREE.ShapeGeometry(shape),blue);gable.material=blue.clone();gable.material.side=THREE.DoubleSide
+    gable.rotation.y=Math.PI/2;gable.position.x=end*5.85;root.add(gable)
+  }
+  for(const x of [-5.7,-2.85,0,2.85,5.7]) for(const side of [-1,1]) {
+    const beam=box(root,.09,.12,3.66,x,5.38,side*1.75,blue);beam.rotation.x=side*Math.atan2(1,3.5)
+  }
   const rails=[-2.65,2.65].map(z=>{
     const group=new THREE.Group();root.add(group)
     box(group,10,.12,.12,0,4.7,z,metal)
@@ -64,18 +91,20 @@ export function buildLighting(stage: Stage): SceneApi & { setLux: (value: number
     light.castShadow=x===0;light.shadow.mapSize.set(512,512);light.shadow.normalBias=.03
     group.add(light);fixtures.push({group,light,lens})
   }
-  let lux=750, displayedLux=750, progress=1
+  let lux=1500, displayedLux=1500, progress=1
   const updateLights=()=>{
-    const power=seg(progress,.72,1)
+    const ramp=seg(progress,.72,1),power=ramp*ramp*(3-2*ramp)
     const level=displayedLux/750
-    fixtures.forEach(f=>{f.light.intensity=65*level*power;f.lens.emissiveIntensity=3*level*power})
+    fixtures.forEach(f=>{f.light.intensity=45*level*power;f.lens.emissiveIntensity=2*level*power})
+    // Approximate reflected light fills the aisles and avoids black patches between fixtures.
+    fill.intensity=.18+.24*level*power
+    stage.scene.environmentIntensity=.08+.1*level*power
   }
   stage.onFrame(dt=>{displayedLux+=(lux-displayedLux)*(1-Math.exp(-dt*8));updateLights()})
   const setProgress=(t:number)=>{
     progress=t
     rails.forEach((rail,i)=>{
-      const q=seg(t,i*.07,.13+i*.07),smooth=q*q*(3-2*q)
-      rail.visible=q>0;rail.position.y=(1-smooth)*.6
+      rail.visible=true;rail.position.y=0
     })
     const wirePhase=seg(t,.62,.72)
     wiring.children.forEach((part,i)=>{
