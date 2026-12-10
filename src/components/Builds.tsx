@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowDownRight, Hammer, Lightbulb, Layers, Pause, Play, RotateCcw } from 'lucide-react'
 import { A } from '../data/content'
 import { useI18n } from '../i18n'
@@ -397,20 +397,20 @@ export function LightingSection() {
   const wrap = useRef<HTMLElement>(null)
   const { host, api } = useScene(buildLighting, [15.8, 9.4, 17.8], [0, 2, 0], { fov: 36, autoRotate: false, exposure: 1, env: 0.08 })
   useEffect(()=>{api?.setLux(lux)},[api,lux])
-  const specs = ['Even light over the whole court', 'Glare-controlled LED optics', 'Fixtures set beside the court, never over the shuttle', 'Wired and commissioned on site']
+  const specs = ['Twin mounting rails above the sidelines', 'Six suspended LED fixtures', 'Connected cabling and junction box', 'Adjustable brightness from 100 to 1,500 lux']
   return (
     <section id="lighting" className="bd-screen" ref={wrap}>
       <CanvasArea host={host} />
       <div className="container bd-over">
         <Reveal className="bd-copy">
           <span className="bd-eyebrow">02 · {t('Lighting')}</span>
-          <h3>{t('From mounting rails to match-ready lighting.')}</h3>
-          <label className="lux-control">
-            <span>{t('Court lighting')} <output>{lux.toLocaleString()} lux</output></span>
+          <h3>{t('See the court come to light.')}</h3>
+          <p>{t('Inside the completed arena, six LED fixtures lower into place, connect to the wiring and switch on. Adjust the light level to explore how the court illumination changes.')}</p>
+          <label className="lux-control" style={{'--lux-fill':`${(lux-100)/14}%`} as CSSProperties}>
+            <span>{t('Light level')} <output>{lux.toLocaleString()} <em>lux</em></output></span>
             <input type="range" min="100" max="1500" step="50" value={lux} onChange={e=>setLux(Number(e.target.value))} aria-label={t('Court lighting')} aria-valuetext={`${lux} lux`} />
             <small><span>100 lux</span><span>1,500 lux</span></small>
           </label>
-          <p>{t('In a badminton hall the shuttle flies high, so the LED fixtures hang along both sides of the court, then are wired and commissioned for even, glare-free light.')}</p>
           <ol className="bd-layers bd-speclist">{specs.map((s, i) => <li key={s}><span className="bd-n">{String(i + 1).padStart(2, '0')}</span><strong>{t(s)}</strong></li>)}</ol>
         </Reveal>
       </div>
@@ -428,18 +428,18 @@ export function FabricationSection() {
   const wrap = useRef<HTMLElement>(null)
   const { host, api } = useScene(buildFabrication, [15.8, 9.4, 17.8], [0, 2, 0], { fov: 36, autoRotate: false, exposure: 1.05, env: 0.5 })
   useEffect(() => { api?.setView(view) }, [api, view])
-  const specs = ['Steel portal frames and pitched roof trusses', 'Metal cladding with ventilation louvers', 'Green playing surface with non-play circulation space', 'Glass entrance, canopy and indoor lighting']
+  const specs = ['Anchored steel columns and roof trusses', 'Corrugated roof and wall cladding', 'Ventilation louvers along the side walls', 'Glazed entrance, canopy and court surrounds']
   return (
     <section id="fabrication" className="bd-screen alt" ref={wrap}>
       <CanvasArea host={host} />
       <div className="container bd-over">
         <Reveal className="bd-copy">
           <span className="bd-eyebrow">03 · {t('Fabrication')}</span>
-          <h3>{t('A sports arena, built from the ground up.')}</h3>
+          <h3>{t('From steel frame to finished arena.')}</h3>
           <div className="bd-tabs" role="tablist" aria-label="Arena view">
             {(['interior', 'exterior'] as const).map(mode => <button key={mode} role="tab" aria-selected={view === mode} onClick={() => setView(mode)}>{t(mode === 'interior' ? 'Interior cutaway' : 'Complete exterior')}</button>)}
           </div>
-          <p>{t('Watch the steel frame, pitched roof, cladding and ventilation louvers assemble around the badminton court. A cutaway reveals the playing surface and surrounding non-play areas.')}</p>
+          <p>{t('Follow the assembly from anchored columns and roof trusses to metal cladding, louvers and entrance details. Switch between the exterior and cutaway to see the court and surrounding circulation space.')}</p>
           <ol className="bd-layers bd-speclist">{specs.map((s, i) => <li key={s}><span className="bd-n">{String(i + 1).padStart(2, '0')}</span><strong>{t(s)}</strong></li>)}</ol>
         </Reveal>
       </div>
