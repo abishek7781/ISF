@@ -24,11 +24,13 @@ type Opts = {
 
 /** A WebGL stage with physically based rendering, image-based light, soft shadows and a render loop that sleeps off-screen. */
 export function createStage(host: HTMLElement, o: Opts): Stage {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+  const constrained = Boolean(connection?.saveData || connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g')
+  const renderer = new THREE.WebGLRenderer({ antialias: !constrained, alpha: true, powerPreference: constrained ? 'low-power' : 'high-performance' })
   // phones and tablets draw fewer pixels and use cheaper shadows, which keeps the 3D views at a steady frame rate
   const touch = window.matchMedia('(pointer: coarse)').matches
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, touch ? 1.25 : 1.5))
-  renderer.shadowMap.enabled = true
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, constrained ? 1 : touch ? 1.25 : 1.5))
+  renderer.shadowMap.enabled = !constrained
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = o.exposure ?? 1

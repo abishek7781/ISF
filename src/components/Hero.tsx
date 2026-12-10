@@ -36,7 +36,10 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <div className="hero-media" aria-hidden="true">
-        <img src={A('backgrounds/badminton-hero-1100.webp')} srcSet={`${A('backgrounds/badminton-hero-640.webp')} 640w, ${A('backgrounds/badminton-hero-1100.webp')} 1100w, ${A('backgrounds/badminton-hero.webp')} 1536w`} sizes="100vw" width="1536" height="1024" alt="" decoding="async" fetchPriority="high" />
+        <picture>
+          <source media="(max-width: 680px)" srcSet={`${A('backgrounds/badminton-hero-480.webp')} 480w, ${A('backgrounds/badminton-hero-640.webp')} 640w`} sizes="100vw" />
+          <img src={A('backgrounds/badminton-hero-1100.webp')} srcSet={`${A('backgrounds/badminton-hero-640.webp')} 640w, ${A('backgrounds/badminton-hero-1100.webp')} 1100w, ${A('backgrounds/badminton-hero.webp')} 1536w`} sizes="100vw" width="1536" height="1024" alt="" decoding="async" fetchPriority="high" />
+        </picture>
         {video && media && <iframe title="ISF showreel" tabIndex={-1} className={playing ? 'on' : ''}
           onLoad={(e) => e.currentTarget.contentWindow?.postMessage(JSON.stringify({ event: 'listening' }), '*')}
           src="https://www.youtube-nocookie.com/embed/QskICZm-AD0?autoplay=1&mute=1&loop=1&playlist=QskICZm-AD0&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&enablejsapi=1"

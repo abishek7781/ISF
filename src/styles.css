@@ -1519,6 +1519,16 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 .bd-speclist li{cursor:default}
 .bd-speclist li:hover{transform:none;border-left-color:rgba(255,255,255,.14)}
 :root:not([data-theme=dark]) .bd-speclist li:hover{border-left-color:rgba(14,36,71,.16)}
+
+/* lighting: keep the complete experience within one desktop viewport while giving the court more room */
+@media (min-width:901px){
+  #lighting .bd-view{width:72%}
+  #lighting .bd-copy{max-width:420px;padding-top:32px}
+  #lighting .bd-copy h3{font-size:clamp(1.85rem,3.2vw,2.65rem)}
+  #lighting .bd-copy>p{margin-top:.65rem;line-height:1.55}
+  #lighting .bd-speclist{margin-top:.8rem;margin-bottom:0;gap:0}
+  #lighting .bd-speclist li{padding-top:.3rem;padding-bottom:.3rem}
+}
 .bd-speclist li:first-child{border-left-color:#78E83B}
 .bd-speclist strong{opacity:1;font-weight:600;font-size:.95rem}
 @media (max-width:900px){.bd-speclist{display:none}}
@@ -1646,6 +1656,20 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 .foot-priv{margin-left:1rem;text-decoration:underline;text-underline-offset:3px;opacity:.85}.foot-priv:hover{opacity:1}
 
 /* video section: outlined chapters, centred player, up-next card */
+:root .contact-sec .contact-channels{gap:.4rem;margin:1.5rem 0 0;padding:0;max-width:540px}
+:root .contact-sec .contact-channels li{border:0}
+:root .contact-sec .contact-channels a{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:1rem;align-items:center;padding:.85rem 0;min-height:76px;transform:none;border:0;transition:color .2s}
+:root .contact-sec .contact-channels .ch-ico{width:44px!important;height:44px!important;border-radius:0;background:none;border:0;border-left:2px solid var(--green);box-shadow:none;transform:none}
+:root .contact-sec .contact-channels .ch-ico svg{width:20px!important;height:20px!important;color:var(--green)!important}
+:root[data-theme=light] .contact-sec .contact-channels .ch-ico svg{color:var(--green-text)!important}
+:root .contact-sec .contact-channels .ch-txt{min-width:0;display:grid;gap:.3rem}
+:root .contact-sec .contact-channels .ch-txt strong{margin:0;font:600 .7rem/1.4 var(--head)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+:root .contact-sec .contact-channels .ch-txt em{font:400 clamp(1rem,1.5vw,1.25rem)/1.45 var(--head);letter-spacing:-.02em;color:var(--text);overflow-wrap:anywhere}
+:root .contact-sec .contact-channels a.contact-extra-email{display:block;min-height:44px;padding:0 0 1rem 60px;margin-top:-.4rem}
+.contact-channel-arrow{opacity:.45;transition:opacity .2s,transform .2s}
+:root .contact-sec .contact-channels a:hover .contact-channel-arrow{opacity:1;transform:translate(2px,-2px)}
+:root .contact-sec .contact-channels a:focus-visible{outline:2px solid var(--green);outline-offset:5px;border-radius:4px}
+@media(max-width:680px){:root .contact-sec .contact-channels a{gap:.75rem;padding:.95rem 0;grid-template-columns:40px minmax(0,1fr) 16px}:root .contact-sec .contact-channels .ch-ico{width:40px!important;height:40px!important}:root .contact-sec .contact-channels .ch-txt em{font-size:.9rem}}
 /* Portfolio mobile: let content determine height and keep every construction step reachable. */
 @media(max-width:900px){
   #layers.bd-screen,#lighting.bd-screen,#fabrication.bd-screen{height:auto;min-height:0;overflow:visible;padding-bottom:1rem;scroll-margin-top:72px}

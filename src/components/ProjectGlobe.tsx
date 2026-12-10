@@ -6,14 +6,6 @@ import { feature } from 'topojson-client'
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson'
 import { geoArea, geoEquirectangular, geoPath } from 'd3-geo'
 
-// Kept in lockstep with the five destination cards in Reach.
-const LOCATIONS: [flag: string, lon: number, lat: number][] = [
-  ['in', 80.27, 13.08], // Chennai, India
-  ['in', 92.66, 11.74], // Andaman & Nicobar Islands
-  ['cn', 115.46, 38.87], // Baoding, China
-  ['us', -98.58, 39.83], // United States
-  ['th', 100.99, 15.87], // Thailand
-]
 const area = ([[x0, y0], [x1, y1]]: [[number, number], [number, number]]) => (x1 - x0) * (y1 - y0)
 
 const countries = feature(countriesTopology as never, countriesTopology.objects.countries as never) as unknown as FeatureCollection<Polygon | MultiPolygon>
@@ -91,7 +83,6 @@ export default function ProjectGlobe() {
       context.clearRect(0, 0, element.width, element.height)
       context.drawImage(base, 0, 0)
       context.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const dots = LOCATIONS.map(([flag, ...location]) => ({ flag, at: projection(location)! }))
       // The hovered country is drawn last so it sits above its neighbours.
       const order = [...lift.keys()].sort((a, b) => lift.get(a)! - lift.get(b)!)
       order.forEach((flag) => {
@@ -127,13 +118,6 @@ export default function ProjectGlobe() {
           context.restore()
         })
         context.restore()
-        const [[x0, y0], [x1, y1]] = main.box
-        const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2
-        dots.filter((d) => d.flag === flag).forEach(({ at: [x, y] }) => {
-          context.beginPath(); context.arc(cx + (x - cx) * zoom, cy + (y - cy) * zoom - up * 7, Math.max(2.5, width * .0028), 0, Math.PI * 2)
-          context.fillStyle = dark ? '#80D5FF' : '#1769D2'; context.fill()
-          context.strokeStyle = dark ? '#071426' : '#fff'; context.lineWidth = 1.3; context.stroke()
-        })
       })
       order.forEach((flag) => {
         const up = lift.get(flag)!
