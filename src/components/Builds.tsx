@@ -417,8 +417,10 @@ const FAB_LABELS: Record<string, string> = { plates: 'Footings', posts: 'Posts',
 
 export function FabricationSection() {
   const { t } = useI18n()
+  const [view, setView] = useState<'exterior' | 'interior'>('interior')
   const wrap = useRef<HTMLElement>(null)
   const { host, api } = useScene(buildFabrication, [15.8, 9.4, 17.8], [0, 2, 0], { fov: 36, autoRotate: false, exposure: 1.05, env: 0.5 })
+  useEffect(() => { api?.setView(view) }, [api, view])
   const specs = ['Steel portal frames and pitched roof trusses', 'Metal cladding with ventilation louvers', 'Green playing surface with non-play circulation space', 'Glass entrance, canopy and indoor lighting']
   return (
     <section id="fabrication" className="bd-screen alt" ref={wrap}>
@@ -427,11 +429,14 @@ export function FabricationSection() {
         <Reveal className="bd-copy">
           <span className="bd-eyebrow">03 · {t('Fabrication')}</span>
           <h3>{t('A sports arena, built from the ground up.')}</h3>
+          <div className="bd-tabs" role="tablist" aria-label="Arena view">
+            {(['interior', 'exterior'] as const).map(mode => <button key={mode} role="tab" aria-selected={view === mode} onClick={() => setView(mode)}>{t(mode === 'interior' ? 'Interior cutaway' : 'Complete exterior')}</button>)}
+          </div>
           <p>{t('Watch the steel frame, pitched roof, cladding and ventilation louvers assemble around the badminton court. A cutaway reveals the playing surface and surrounding non-play areas.')}</p>
           <ol className="bd-layers bd-speclist">{specs.map((s, i) => <li key={s}><span className="bd-n">{String(i + 1).padStart(2, '0')}</span><strong>{t(s)}</strong></li>)}</ol>
         </Reveal>
       </div>
-      <div className="container bd-bottom"><Timeline api={api} steps={FAB_STEPS} duration={11} labels={FAB_LABELS} wrap={wrap} /></div>
+      <div className="container bd-bottom"><Timeline api={api} steps={FAB_STEPS} duration={18} labels={FAB_LABELS} wrap={wrap} /></div>
     </section>
   )
 }
