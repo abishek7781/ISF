@@ -1646,16 +1646,26 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
 .foot-priv{margin-left:1rem;text-decoration:underline;text-underline-offset:3px;opacity:.85}.foot-priv:hover{opacity:1}
 
 /* video section: outlined chapters, centred player, up-next card */
+#layers .bd-tabs,#layers .bd-tabs button,#layers .bd-layers li,#layers .bd-toggle,#layers .bd-bottom button{border-radius:0}
+#layers .bd-tabs{border-radius:12px}#layers .bd-tabs button{border-radius:9px}
+#layers .bd-bottom button.bd-play{border-radius:10px}
+.lux-control{display:grid;gap:.35rem;margin:1.4rem 0 1.6rem;padding:0;border:0;background:none;min-width:0}
+.lux-control>span,.lux-control small{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}.lux-control>span{font-size:.78rem;font-weight:600;letter-spacing:.03em}.lux-control output{color:var(--green);font:700 clamp(1.35rem,2vw,1.75rem)/1.2 var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}.lux-control output em{font:500 .72rem/1 var(--head);font-style:normal;letter-spacing:.04em}
+.lux-control input{appearance:none;-webkit-appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:pointer;border:0;padding:0;min-width:0}
+.lux-control input::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(to right,var(--green) 0 var(--lux-fill),color-mix(in srgb,var(--text) 20%,transparent) var(--lux-fill) 100%)}
+.lux-control input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:17px;margin-top:-6.5px;border:3px solid var(--green);border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 12%,transparent);transition:box-shadow .18s,transform .18s}
+.lux-control input::-moz-range-track{height:4px;border-radius:99px;background:color-mix(in srgb,var(--text) 20%,transparent)}.lux-control input::-moz-range-progress{height:4px;border-radius:99px;background:var(--green)}.lux-control input::-moz-range-thumb{width:11px;height:11px;border:3px solid var(--green);border-radius:50%;background:var(--navy)}
+.lux-control input:hover::-webkit-slider-thumb{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 18%,transparent)}.lux-control input:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:4px}.lux-control small{font-size:.68rem;font-variant-numeric:tabular-nums;opacity:.65}
 .vd-grid{display:grid;grid-template-columns:.8fr 1.6fr;gap:clamp(1.6rem,3vw,3rem);align-items:center}
 .vd-copy .vd-kicker{display:block;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#78E83B;margin-bottom:.7rem}
 .vd-copy h2{font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.06;letter-spacing:-.03em;color:#fff}
-.vd-copy>p{color:#b6c3da;line-height:1.6;margin-top:.9rem;max-width:34ch}
+.vd-copy>p{color:#b6c3da;line-height:1.6;margin-top:.9rem;max-width:34ch;overflow-wrap:anywhere}
 .vd-list{list-style:none;margin:1.3rem 0 1.2rem;padding:0}
 .vd-list button{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;width:100%;text-align:left;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;transition:opacity .25s}
 .vd-list button:hover,.vd-list button.on{opacity:1}
 .vd-n{font-family:var(--head);font-weight:800;font-size:2.4rem;line-height:.9;color:transparent;-webkit-text-stroke:1px #78E83B;min-width:1.4ch;transition:color .25s}
 .vd-list button.on .vd-n{color:#78E83B}
-.vd-list b{display:block;font-family:var(--head);font-size:1rem}
+.vd-list b{display:block;font-family:var(--head);font-size:1rem;overflow-wrap:anywhere}
 .vd-list small{display:block;font-size:.8rem;color:#aebbd1;margin-top:.15rem}
 .vd-stage{position:relative}
 .vd-frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
@@ -1684,7 +1694,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em}
   .vd-grid{gap:.8rem;width:calc(100% - 32px)}
   .vd-copy .vd-kicker{margin-bottom:.2rem;font-size:.68rem}
   .vd-copy h2{font-size:1.45rem}
-  .vd-copy>p{display:none}
+  .vd-copy>p{display:block;max-width:36ch;font-size:.85rem;line-height:1.45;margin:.45rem 0 .55rem}
   .vd-list{margin:.5rem 0 .4rem}
   .vd-list button{padding:.5rem 0;gap:.7rem}
   .vd-n{font-size:1.5rem}

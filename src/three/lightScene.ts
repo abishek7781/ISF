@@ -1,100 +1,146 @@
 import * as THREE from 'three'
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-import { type Stage, easeOut, easeInOut, seg } from './stage'
-import { beamTexture, woodBoard } from './textures'
+import { type Stage, seg } from './stage'
 import { addBadmintonCourt } from './badminton'
 
+export type SceneApi = { setProgress: (t: number) => void; dispose: () => void }
 export const LIGHT_STEPS = [
-  { key: 'steel', a: 0, b: 0.2 }, { key: 'hang', a: 0.2, b: 0.62 }, { key: 'wire', a: 0.62, b: 0.72 }, { key: 'on', a: 0.72, b: 1 },
+  { key: 'steel', a: 0, b: .2 }, { key: 'hang', a: .2, b: .62 },
+  { key: 'wire', a: .62, b: .72 }, { key: 'on', a: .72, b: 1 },
 ] as const
 
-export type SceneApi = { setProgress: (t: number) => void; dispose: () => void }
-
-const L = 9, W = 5.4, SL = 0.12, RIG_H = 3.4, FIX_Y = 2.85
-
-/** One badminton court on a sprung floor with an overhead steel rig. Two rows of linear LED battens hang along the sides of the court, then power on. */
-export function buildLighting(stage: Stage): SceneApi {
-  const scene = stage.scene
-  const hemi = new THREE.HemisphereLight(0xbcd2ff, 0x1a1208, 0.25)
-  scene.add(hemi)
-  const moon = new THREE.DirectionalLight(0xa9c4ff, 0.7); moon.position.set(-5, 9, 7); moon.castShadow = true
-  moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 }); moon.shadow.bias = -0.0004; moon.shadow.normalBias = 0.02
-  scene.add(moon)
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(16, 64), new THREE.ShadowMaterial({ opacity: 0.45 }))
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.002; ground.receiveShadow = true; scene.add(ground)
-
-  // the floor: a wooden court slab, nothing else in the scene
-  const wood = woodBoard(61, 0); wood.map.repeat.set(1, 8); wood.bump.repeat.set(1, 8)
-  const floorTop = new THREE.MeshPhysicalMaterial({ map: wood.map, bumpMap: wood.bump, bumpScale: 0.8, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.1 })
-  const side = new THREE.MeshStandardMaterial({ color: 0x6b4f30, roughness: 0.8 })
-  const slab = new THREE.Mesh(new RoundedBoxGeometry(L, SL, W, 3, 0.012), [side, side, floorTop, side, side, side])
-  slab.position.y = SL / 2; slab.castShadow = true; slab.receiveShadow = true; scene.add(slab)
-  const root = new THREE.Group(); root.position.y = SL; scene.add(root)
-  addBadmintonCourt(root, { scale: 0.6, y: 0.002 })
-
-  const steel = new THREE.MeshStandardMaterial({ color: 0x8e969e, metalness: 0.9, roughness: 0.38 })
-  const sh = <T extends THREE.Mesh>(m: T): T => { m.castShadow = true; m.receiveShadow = true; return m }
-  const posts = [[-L / 2 + 0.2, -W / 2 + 0.2], [L / 2 - 0.2, -W / 2 + 0.2], [-L / 2 + 0.2, W / 2 - 0.2], [L / 2 - 0.2, W / 2 - 0.2]].map(([x, z]) => {
-    const g = new THREE.Group(); g.position.set(x, SL, z); scene.add(g)
-    const pl = sh(new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.03, 0.3, 2, 0.006), steel)); pl.position.y = 0.015; g.add(pl)
-    const p = sh(new THREE.Mesh(new RoundedBoxGeometry(0.13, RIG_H, 0.13, 2, 0.01), steel)); p.geometry.translate(0, RIG_H / 2, 0); p.position.y = 0.03; g.add(p)
-    return p
+/** Interactive illuminance illustration; lux is a visual target, not a photometric certification. */
+export function buildLighting(stage: Stage): SceneApi & { setLux: (value: number) => void } {
+  const root=new THREE.Group();stage.scene.add(root)
+  const fill=new THREE.HemisphereLight(0xdceaff,0x283037,.25);stage.scene.add(fill)
+  const rim=new THREE.DirectionalLight(0xc8dcff,.65);rim.position.set(-4,8,5);stage.scene.add(rim)
+  const metal=new THREE.MeshStandardMaterial({color:0xaebbc6,metalness:.75,roughness:.35})
+  const charcoal=new THREE.MeshStandardMaterial({color:0x263744,roughness:.7})
+  const box=(parent:THREE.Object3D,w:number,h:number,d:number,x:number,y:number,z:number,mat:THREE.Material)=>{
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh
+  }
+  box(root,11.7,.16,7,0,.08,0,charcoal)
+  addBadmintonCourt(root,{scale:.7,y:.18,surface:0x198454,apron:0x697981,apronPad:.9})
+  // Finished enclosure stays in place throughout the electrical installation.
+  const blue=new THREE.MeshStandardMaterial({color:0x164c76,metalness:.35,roughness:.55})
+  const plaster=new THREE.MeshStandardMaterial({color:0xb9bfc3,roughness:.85})
+  const roof=new THREE.MeshStandardMaterial({color:0x939fa8,metalness:.35,roughness:.6,side:THREE.DoubleSide})
+  const cutaway=blue.clone();cutaway.transparent=true;cutaway.opacity=.12;cutaway.depthWrite=false
+  const cutRoof=roof.clone();cutRoof.transparent=true;cutRoof.opacity=.16;cutRoof.depthWrite=false
+  for(const side of [-1,1]) {
+    box(root,11.7,1.5,.1,0,.91,side*3.5,side>0?cutaway:plaster).castShadow=side<0
+    box(root,11.7,3.25,.1,0,3.285,side*3.5,side>0?cutaway:blue).castShadow=side<0
+    if(side<0) for(let x=-5.7;x<5.8;x+=.2) box(root,.024,3.25,.045,x,3.285,side*3.43,blue)
+    for(const x of [-5.7,-2.85,0,2.85,5.7]) box(root,.14,4.8,.16,x,2.56,side*3.38,blue)
+    if(side<0) for(const x of [-4.25,-1.4,1.4,4.25]) {
+      box(root,1,.5,.08,x,3.65,side*3.4,charcoal)
+      for(let j=0;j<4;j++) {const blade=box(root,.92,.035,.12,x,3.46+j*.12,side*3.32,metal);blade.rotation.x=-.4}
+    }
+    const slope=Math.atan2(1,3.5)
+    const sheet=box(root,11.8,.07,3.66,0,5.4,side*1.75,side>0?cutRoof:roof);sheet.rotation.x=side*slope;sheet.castShadow=side<0
+  }
+  for(const end of [-1,1]) {
+    if(end<0) {
+      box(root,.12,1.5,7,end*5.85,.91,0,plaster)
+      box(root,.12,3.25,7,end*5.85,3.285,0,blue)
+    } else {
+      // Solid front elevation surrounds a glazed entrance; only the long side is cut away.
+      for(const side of [-1,1]) {
+        box(root,.12,1.5,2,5.85,.91,side*2.5,plaster)
+        box(root,.12,3.25,2,5.85,3.285,side*2.5,blue)
+        box(root,.18,4.8,.18,5.88,2.56,side*3.45,blue)
+      }
+      box(root,.12,2.6,3,5.85,3.6,0,blue)
+      const glass=new THREE.MeshPhysicalMaterial({color:0x92b6c3,transparent:true,opacity:.3,roughness:.12,metalness:.15})
+      for(const z of [-.72,.72]) {
+        box(root,.045,2.08,1.4,5.88,1.2,z,glass).castShadow=false
+        box(root,.065,2.14,.045,5.93,1.2,z-.7,metal)
+        box(root,.025,.45,.025,5.98,1.15,z*.12,metal)
+      }
+      box(root,.08,.06,2.9,5.93,2.28,0,metal)
+      box(root,1.15,.14,3.8,6.25,2.55,0,blue)
+      box(root,.8,.14,3.5,6.2,.13,0,plaster)
+      box(root,1.1,.08,3.8,6.35,.04,0,plaster)
+    }
+    const shape=new THREE.Shape();shape.moveTo(-3.5,4.9);shape.lineTo(0,5.9);shape.lineTo(3.5,4.9);shape.closePath()
+    const gable=new THREE.Mesh(new THREE.ShapeGeometry(shape),blue);gable.material=blue.clone();gable.material.side=THREE.DoubleSide
+    gable.rotation.y=Math.PI/2;gable.position.x=end*5.85;root.add(gable)
+  }
+  for(const x of [-5.7,-2.85,0,2.85,5.7]) for(const side of [-1,1]) {
+    const beam=box(root,.09,.12,3.66,x,5.38,side*1.75,blue);beam.rotation.x=side*Math.atan2(1,3.5)
+  }
+  const rails=[-2.65,2.65].map(z=>{
+    const group=new THREE.Group();root.add(group)
+    box(group,10,.12,.12,0,4.7,z,metal)
+    for(const x of [-4.3,0,4.3]) {
+      box(group,.24,.04,.3,x,4.78,z,metal)
+      box(group,.04,.45,.04,x,5,z,metal)
+    }
+    return group
   })
-  const beams = [-W / 2 + 0.2, W / 2 - 0.2].map((z) => {
-    const g = new THREE.Group(); g.position.set(-L / 2 + 0.2, SL + RIG_H + 0.03, z); scene.add(g)
-    const bm = sh(new THREE.Mesh(new RoundedBoxGeometry(L - 0.4, 0.2, 0.13, 2, 0.012), steel)); bm.position.x = (L - 0.4) / 2; g.add(bm)
-    return g
-  })
-  const cross = [-L / 2 + 0.2, L / 2 - 0.2].map((x) => { const c = sh(new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.14, W - 0.4, 2, 0.01), steel)); c.position.set(x, SL + RIG_H + 0.03, 0); scene.add(c); return c })
-
-  const beam = beamTexture()
-  const housingMat = new THREE.MeshStandardMaterial({ color: 0x23272c, metalness: 0.85, roughness: 0.34 })
-  const rodMat = new THREE.MeshStandardMaterial({ color: 0xc8ced4, metalness: 1, roughness: 0.25 })
-  const cableMat = new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.7 })
-  type Fix = { g: THREE.Group; lens: THREE.MeshStandardMaterial; light: THREE.SpotLight; cone: THREE.Mesh; rods: THREE.Mesh[] }
-  const fixes: Fix[] = []
-  const top = SL + RIG_H - 0.07
-  ;[-W / 2 + 0.55, W / 2 - 0.55].forEach((z) => [-3.3, -1.1, 1.1, 3.3].forEach((x) => {
-    const g = new THREE.Group(); g.position.set(x, SL + FIX_Y, z); scene.add(g)
-    const body = sh(new THREE.Mesh(new RoundedBoxGeometry(1.6, 0.1, 0.2, 3, 0.03), housingMat)); g.add(body)
-    const lensMat = new THREE.MeshStandardMaterial({ color: 0xf4f4f0, emissive: 0xfff0d6, emissiveIntensity: 0, roughness: 0.3 })
-    const lens = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.14), lensMat); lens.rotation.x = Math.PI / 2; lens.position.y = -0.052; g.add(lens)
-    const rods = [-0.65, 0.65].map((dx) => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 8), rodMat); r.position.set(dx, 0, 0); g.add(r); return r })
-    const light = new THREE.SpotLight(0xfff1dc, 0, 9, 1.0, 0.85, 1.5)
-    light.position.set(0, -0.1, 0); const tgt = new THREE.Object3D(); tgt.position.set(0, -FIX_Y, -z * 0.45); g.add(tgt); light.target = tgt; g.add(light)
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(1.1, FIX_Y, 36, 1, true), new THREE.MeshBasicMaterial({ map: beam, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }))
-    cone.position.y = -FIX_Y / 2 - 0.06; g.add(cone)
-    fixes.push({ g, lens: lensMat, light, cone, rods })
-  }))
-  void top
-  const cables = [-W / 2 + 0.2, W / 2 - 0.2].map((z) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 8), cableMat); c.geometry.translate(0, 0.5, 0); c.rotation.z = -Math.PI / 2; c.position.set(-L / 2 + 0.3, SL + RIG_H - 0.12, z + (z > 0 ? -0.1 : 0.1)); scene.add(c); return c })
-
-  const setProgress = (t: number) => {
-    const s0 = seg(t, 0, 0.2)
-    posts.forEach((p, i) => { const q = easeOut(seg(s0, i * 0.12, i * 0.12 + 0.5)); p.visible = q > 0; p.scale.y = Math.max(0.001, q) })
-    beams.forEach((b, i) => { const q = easeInOut(seg(s0, 0.45 + i * 0.1, 0.9 + i * 0.1)); b.visible = q > 0; b.scale.x = Math.max(0.001, q) })
-    cross.forEach((c, i) => { const q = easeOut(seg(s0, 0.6 + i * 0.1, 1)); c.visible = q > 0; c.scale.set(1, 1, Math.max(0.001, q)) })
-    const hang = seg(t, 0.2, 0.62)
-    fixes.forEach((f, i) => {
-      const q = easeInOut(seg(hang, (i / fixes.length) * 0.7, (i / fixes.length) * 0.7 + 0.3))
-      f.g.visible = q > 0
-      const y0 = SL + RIG_H - 0.07
-      const y = y0 + (SL + FIX_Y - y0) * q
-      f.g.position.y = y
-      const len = Math.max(0.01, y0 - y)
-      f.rods.forEach((r) => { r.scale.y = len; r.position.y = len / 2 + 0.05 })
+  const wiring=new THREE.Group();root.add(wiring)
+  const cableMaterial=new THREE.MeshStandardMaterial({color:0x131d25,roughness:.6})
+  const cable=(points:THREE.Vector3[])=>{
+    const curve=new THREE.CatmullRomCurve3(points)
+    const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,20,.016,6,false),cableMaterial);wiring.add(mesh);return mesh
+  }
+  for(const z of [-2.65,2.65]) {
+    cable([new THREE.Vector3(-4.8,4.8,z),new THREE.Vector3(0,4.8,z),new THREE.Vector3(4.8,4.8,z)])
+    for(const x of [-4.3,0,4.3]) cable([new THREE.Vector3(x,4.8,z),new THREE.Vector3(x+.12,4.5,z),new THREE.Vector3(x,4.15,z)])
+  }
+  box(wiring,.42,.2,.35,-4.8,4.8,0,charcoal)
+  cable([new THREE.Vector3(-4.8,4.8,-2.65),new THREE.Vector3(-4.8,4.8,0),new THREE.Vector3(-4.8,4.8,2.65)])
+  stage.scene.environmentIntensity=.08
+  const fixtures: {group:THREE.Group;light:THREE.SpotLight;lens:THREE.MeshStandardMaterial}[]=[]
+  const housing=new THREE.MeshStandardMaterial({color:0x24394a,metalness:.7,roughness:.35})
+  const wire=new THREE.MeshStandardMaterial({color:0x8c99a2,metalness:.7,roughness:.4})
+  for(const x of [-4.3,0,4.3]) for(const z of [-2.65,2.65]) {
+    const group=new THREE.Group();group.position.set(x,4.1,z);stage.scene.add(group)
+    const body=new THREE.Mesh(new THREE.BoxGeometry(.95,.1,.36),housing);body.castShadow=true;group.add(body)
+    // Heat-sink fins, mounting brackets and a framed diffuser distinguish the fixture assembly.
+    for(let j=0;j<10;j++) box(group,.025,.06,.33,-.42+j*.093,.08,0,housing)
+    for(const dx of [-.35,.35]) box(group,.13,.05,.3,dx,.13,0,metal)
+    const lens=new THREE.MeshStandardMaterial({color:0xf3f7ff,emissive:0xe6f0ff,emissiveIntensity:0,roughness:.3})
+    const panel=new THREE.Mesh(new THREE.BoxGeometry(.87,.025,.3),lens);panel.position.y=-.055;group.add(panel)
+    for(const dx of [-.35,.35]) {
+      const cable=new THREE.Mesh(new THREE.CylinderGeometry(.009,.009,.4,6),wire);cable.position.set(dx,.35,0);group.add(cable)
+    }
+    const light=new THREE.SpotLight(0xe6f0ff,0,14,Math.PI/3,.7,2)
+    light.position.y=-.1
+    const target=new THREE.Object3D();target.position.set(x,.23,z*.25);stage.scene.add(target);light.target=target
+    // One shadowed fixture per side keeps GPU cost bounded.
+    light.castShadow=x===0;light.shadow.mapSize.set(512,512);light.shadow.normalBias=.03
+    group.add(light);fixtures.push({group,light,lens})
+  }
+  let lux=1500, displayedLux=1500, progress=1
+  const updateLights=()=>{
+    const ramp=seg(progress,.72,1),power=ramp*ramp*(3-2*ramp)
+    const level=displayedLux/750
+    fixtures.forEach(f=>{f.light.intensity=45*level*power;f.lens.emissiveIntensity=2*level*power})
+    // Approximate reflected light fills the aisles and avoids black patches between fixtures.
+    fill.intensity=.18+.24*level*power
+    stage.scene.environmentIntensity=.08+.1*level*power
+  }
+  stage.onFrame(dt=>{displayedLux+=(lux-displayedLux)*(1-Math.exp(-dt*8));updateLights()})
+  const setProgress=(t:number)=>{
+    progress=t
+    rails.forEach((rail,i)=>{
+      rail.visible=true;rail.position.y=0
     })
-    const w = easeOut(seg(t, 0.62, 0.72))
-    cables.forEach((c) => { c.visible = w > 0; c.scale.y = Math.max(0.001, w * (L - 0.6)) })
-    const on = easeOut(seg(t, 0.72, 1))
-    fixes.forEach((f) => {
-      f.light.intensity = 26 * on
-      f.lens.emissiveIntensity = 3.2 * on
-      ;(f.cone.material as THREE.MeshBasicMaterial).opacity = 0.1 * on
+    const wirePhase=seg(t,.62,.72)
+    wiring.children.forEach((part,i)=>{
+      const q=seg(wirePhase,i/(wiring.children.length+1),(i+2)/(wiring.children.length+1))
+      part.visible=q>0
+      const mesh=part as THREE.Mesh
+      const count=mesh.geometry.index?.count??0
+      mesh.geometry.setDrawRange(0,Math.floor(count*q/3)*3)
     })
-    hemi.intensity = 0.18 + 0.12 * on
-    stage.scene.environmentIntensity = 0.12 + 0.2 * on
+    fixtures.forEach((f,i)=>{
+      const q=seg(seg(t,.2,.62),i/(fixtures.length+1),(i+2)/(fixtures.length+1))
+      const smooth=q*q*(3-2*q)
+      f.group.visible=q>0;f.group.position.y=4.1+(1-smooth)*.8
+    })
+    updateLights()
   }
   setProgress(1)
-  return { setProgress, dispose: () => { beam.dispose() } }
+  return {setProgress,setLux:value=>{if(Number.isFinite(value))lux=THREE.MathUtils.clamp(value,100,1500)},dispose:()=>{}}
 }

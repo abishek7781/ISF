@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowDownRight, Hammer, Lightbulb, Layers, Pause, Play, RotateCcw } from 'lucide-react'
 import { A } from '../data/content'
 import { useI18n } from '../i18n'
@@ -270,12 +270,12 @@ export function PortfolioHero() {
 /* -------------------------- Flooring layers -------------------------- */
 const LAYER_COPY: Record<string, [string, string]> = {
   slab: ['Concrete slab', 'A level, cured RCC base. Flatness is checked before anything is laid.'],
-  membrane: ['Moisture membrane', 'A polythene damp-proof layer that keeps ground moisture away from the timber.'],
-  pads: ['Shock pads', 'Rubber pads set on a grid. They give the floor its spring and absorb impact.'],
-  battens: ['Battens', 'Treated timber battens carry the load across the pads.'],
-  plywood: ['Plywood sub-floor', 'Plywood sheets spread the load and give a flat, stable base.'],
-  boards: ['Maple boards', 'Prefinished solid wood boards with a lacquered, anti-slip finish.'],
-  markings: ['Court markings', 'Lines are set out to BWF dimensions and sealed under the finish.'],
+  membrane: ['Moisture-control sheet', 'A polyurethane moisture-control sheet separates the concrete and timber system.'],
+  pads: ['Air-thrust pads', 'Square resilient pads support the runners above the concrete slab.'],
+  battens: ['Treated wooden runners', 'Treated runners sit on the pads, with stainless-steel pins at the support points.'],
+  plywood: ['Treated wooden planks', 'Tongue-jointed planks cross the runners and are secured with angled cleat nails. An expansion gap is left at the edge.'],
+  boards: ['Sealer coat', 'A thin sealer coat covers the treated wooden playing surface.'],
+  markings: ['Anti-skid coat', 'The final anti-skid coat finishes the playing surface above the sealer.'],
 }
 
 const LAYER_COLOR: Record<string, string> = { slab: '#9aa3a8', membrane: '#2f3f4a', pads: '#4a7bc4', battens: '#c9a26a', plywood: '#d8b887', boards: '#e8c48e', markings: '#ffffff' }
@@ -386,24 +386,31 @@ export function LayersSection() {
 }
 
 /* --------------------------- Installation labels --------------------------- */
-const FLOOR_LABELS: Record<string, string> = { slab: 'Slab', membrane: 'Membrane', pads: 'Shock pads', battens: 'Battens', plywood: 'Plywood', boards: 'Boards', markings: 'Markings' }
+const FLOOR_LABELS: Record<string, string> = { slab: 'Slab', membrane: 'Moisture sheet', pads: 'Air-thrust pads', battens: 'Wooden runners', plywood: 'Wooden planks', boards: 'Sealer coat', markings: 'Anti-skid coat' }
 
 /* ----------------------------- Lighting ----------------------------- */
-const LIGHT_LABELS: Record<string, string> = { steel: 'Roof steel', hang: 'Fixtures', wire: 'Wiring', on: 'Power on' }
+const LIGHT_LABELS: Record<string, string> = { steel: 'Mounting rails', hang: 'Install fixtures', wire: 'Connect wiring', on: 'Power on' }
 
 export function LightingSection() {
   const { t } = useI18n()
+  const [lux,setLux] = useState(1500)
   const wrap = useRef<HTMLElement>(null)
-  const { host, api } = useScene(buildLighting, [10.4, 5.9, 12.2], [0, 1.2, 0], { fov: 33, autoRotate: false, exposure: 1.15, env: 0.3 })
-  const specs = ['Even light over the whole court', 'Glare-controlled LED optics', 'Fixtures set beside the court, never over the shuttle', 'Wired and commissioned on site']
+  const { host, api } = useScene(buildLighting, [15.8, 9.4, 17.8], [0, 2, 0], { fov: 36, autoRotate: false, exposure: 1, env: 0.08 })
+  useEffect(()=>{api?.setLux(lux)},[api,lux])
+  const specs = ['Twin mounting rails above the sidelines', 'Six suspended LED fixtures', 'Connected cabling and junction box', 'Adjustable brightness from 100 to 1,500 lux']
   return (
     <section id="lighting" className="bd-screen" ref={wrap}>
       <CanvasArea host={host} />
       <div className="container bd-over">
         <Reveal className="bd-copy">
           <span className="bd-eyebrow">02 · {t('Lighting')}</span>
-          <h3>{t('Lighting, installed and switched on.')}</h3>
-          <p>{t('In a badminton hall the shuttle flies high, so the LED fixtures hang along both sides of the court, then are wired and commissioned for even, glare-free light.')}</p>
+          <h3>{t('See the court come to light.')}</h3>
+          <p>{t('Inside the completed arena, six LED fixtures lower into place, connect to the wiring and switch on. Adjust the light level to explore how the court illumination changes.')}</p>
+          <label className="lux-control" style={{'--lux-fill':`${(lux-100)/14}%`} as CSSProperties}>
+            <span>{t('Light level')} <output>{lux.toLocaleString()} <em>lux</em></output></span>
+            <input type="range" min="100" max="1500" step="50" value={lux} onChange={e=>setLux(Number(e.target.value))} aria-label={t('Court lighting')} aria-valuetext={`${lux} lux`} />
+            <small><span>100 lux</span><span>1,500 lux</span></small>
+          </label>
           <ol className="bd-layers bd-speclist">{specs.map((s, i) => <li key={s}><span className="bd-n">{String(i + 1).padStart(2, '0')}</span><strong>{t(s)}</strong></li>)}</ol>
         </Reveal>
       </div>
@@ -413,25 +420,30 @@ export function LightingSection() {
 }
 
 /* ---------------------------- Fabrication ---------------------------- */
-const FAB_LABELS: Record<string, string> = { plates: 'Footings', posts: 'Posts', rails: 'Rails', net: 'Side nets', roof: 'Top net', done: 'Handover' }
+const FAB_LABELS: Record<string, string> = { plates: 'Footings', posts: 'Posts', rails: 'Roof trusses', net: 'Cladding & louvers', roof: 'Roof sheets', done: 'Handover' }
 
 export function FabricationSection() {
   const { t } = useI18n()
+  const [view, setView] = useState<'exterior' | 'interior'>('interior')
   const wrap = useRef<HTMLElement>(null)
-  const { host, api } = useScene(buildFabrication, [11.6, 6.1, 13.7], [0, 1.4, 0], { fov: 33, autoRotate: false, exposure: 1.05, env: 0.5 })
-  const specs = ['Hot-dip galvanised steel posts and rails', 'Bolted base plates on concrete footings', 'Knotless HDPE net, pulled tight on site', 'Built to the size of your turf or court']
+  const { host, api } = useScene(buildFabrication, [15.8, 9.4, 17.8], [0, 2, 0], { fov: 36, autoRotate: false, exposure: 1.05, env: 0.5 })
+  useEffect(() => { api?.setView(view) }, [api, view])
+  const specs = ['Anchored steel columns and roof trusses', 'Corrugated roof and wall cladding', 'Ventilation louvers along the side walls', 'Glazed entrance, canopy and court surrounds']
   return (
     <section id="fabrication" className="bd-screen alt" ref={wrap}>
       <CanvasArea host={host} />
       <div className="container bd-over">
         <Reveal className="bd-copy">
           <span className="bd-eyebrow">03 · {t('Fabrication')}</span>
-          <h3>{t('Steelwork, fabricated and erected on site.')}</h3>
-          <p>{t('Galvanised portal frames go up around the court on concrete footings, then the side nets and the top net are pulled tight to keep every shuttle in play.')}</p>
+          <h3>{t('From steel frame to finished arena.')}</h3>
+          <div className="bd-tabs" role="tablist" aria-label="Arena view">
+            {(['interior', 'exterior'] as const).map(mode => <button key={mode} role="tab" aria-selected={view === mode} onClick={() => setView(mode)}>{t(mode === 'interior' ? 'Interior cutaway' : 'Complete exterior')}</button>)}
+          </div>
+          <p>{t('Follow the assembly from anchored columns and roof trusses to metal cladding, louvers and entrance details. Switch between the exterior and cutaway to see the court and surrounding circulation space.')}</p>
           <ol className="bd-layers bd-speclist">{specs.map((s, i) => <li key={s}><span className="bd-n">{String(i + 1).padStart(2, '0')}</span><strong>{t(s)}</strong></li>)}</ol>
         </Reveal>
       </div>
-      <div className="container bd-bottom"><Timeline api={api} steps={FAB_STEPS} duration={11} labels={FAB_LABELS} wrap={wrap} /></div>
+      <div className="container bd-bottom"><Timeline api={api} steps={FAB_STEPS} duration={10} labels={FAB_LABELS} wrap={wrap} /></div>
     </section>
   )
 }

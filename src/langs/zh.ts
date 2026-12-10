@@ -1,6 +1,7 @@
 import { ZH_MORE } from '../translations'
 
 export const ZH_BASE: Record<string, string> = {
+  'Discover how ISF supports athletes, academies, and sports communities.': '了解ISF如何支持运动员、学院和体育社区。',
   Home: '首页', Products: '产品', Portfolio: '项目案例', About: '关于我们', Contact: '联系我们',
   'Language': '语言', 'Switch to light mode': '切换到浅色模式', 'Switch to dark mode': '切换到深色模式',
   'Sports infrastructure, Chennai — since 2017': '体育基础设施 · 金奈 · 始于2017年',
