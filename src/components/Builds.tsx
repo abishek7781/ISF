@@ -270,12 +270,12 @@ export function PortfolioHero() {
 /* -------------------------- Flooring layers -------------------------- */
 const LAYER_COPY: Record<string, [string, string]> = {
   slab: ['Concrete slab', 'A level, cured RCC base. Flatness is checked before anything is laid.'],
-  membrane: ['Moisture membrane', 'A polythene damp-proof layer that keeps ground moisture away from the timber.'],
-  pads: ['Shock pads', 'Rubber pads set on a grid. They give the floor its spring and absorb impact.'],
-  battens: ['Battens', 'Treated timber battens carry the load across the pads.'],
-  plywood: ['Plywood sub-floor', 'Plywood sheets spread the load and give a flat, stable base.'],
-  boards: ['Maple boards', 'Prefinished solid wood boards with a lacquered, anti-slip finish.'],
-  markings: ['Court markings', 'Lines are set out to BWF dimensions and sealed under the finish.'],
+  membrane: ['Moisture-control sheet', 'A polyurethane moisture-control sheet separates the concrete and timber system.'],
+  pads: ['Air-thrust pads', 'Square resilient pads support the runners above the concrete slab.'],
+  battens: ['Treated wooden runners', 'Treated runners sit on the pads, with stainless-steel pins at the support points.'],
+  plywood: ['Treated wooden planks', 'Tongue-jointed planks cross the runners and are secured with angled cleat nails. An expansion gap is left at the edge.'],
+  boards: ['Sealer coat', 'A thin sealer coat covers the treated wooden playing surface.'],
+  markings: ['Anti-skid coat', 'The final anti-skid coat finishes the playing surface above the sealer.'],
 }
 
 const LAYER_COLOR: Record<string, string> = { slab: '#9aa3a8', membrane: '#2f3f4a', pads: '#4a7bc4', battens: '#c9a26a', plywood: '#d8b887', boards: '#e8c48e', markings: '#ffffff' }
@@ -386,7 +386,7 @@ export function LayersSection() {
 }
 
 /* --------------------------- Installation labels --------------------------- */
-const FLOOR_LABELS: Record<string, string> = { slab: 'Slab', membrane: 'Membrane', pads: 'Shock pads', battens: 'Battens', plywood: 'Plywood', boards: 'Boards', markings: 'Markings' }
+const FLOOR_LABELS: Record<string, string> = { slab: 'Slab', membrane: 'Moisture sheet', pads: 'Air-thrust pads', battens: 'Wooden runners', plywood: 'Wooden planks', boards: 'Sealer coat', markings: 'Anti-skid coat' }
 
 /* ----------------------------- Lighting ----------------------------- */
 const LIGHT_LABELS: Record<string, string> = { steel: 'Mounting rails', hang: 'Install fixtures', wire: 'Connect wiring', on: 'Power on' }

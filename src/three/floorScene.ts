@@ -20,7 +20,7 @@ export type FloorApi = {
 
 const L = 6.4
 const D = 4.2
-const H = [0.34, 0.016, 0.12, 0.09, 0.08, 0.06, 0.004]
+const H = [0.34, 0.016, 0.12, 0.09, 0.08, 0.006, 0.004]
 const YS = H.reduce<number[]>((a, h, i) => { a.push(i === 0 ? 0 : a[i - 1] + H[i - 1]); return a }, [])
 
 export function buildFloor(stage: Stage, initialMode: 'layers' | 'install'): FloorApi {
@@ -66,6 +66,9 @@ export function buildFloor(stage: Stage, initialMode: 'layers' | 'install'): Flo
   // 0 slab (origin at its base so it can grow upward)
   const slabGeo = new RoundedBoxGeometry(L, H[0], D, 3, 0.012); slabGeo.translate(0, H[0] / 2, 0)
   const slab = shade(new THREE.Mesh(slabGeo, mats.slab)); G[0].add(slab)
+  // A perimeter upstand makes the expansion clearance beside the timber visible.
+  const upstand=shade(new THREE.Mesh(new THREE.BoxGeometry(L,.65,.12),mats.slab))
+  upstand.position.set(0,H[0]+.325,-D/2+.06);G[0].add(upstand)
   // 1 membrane
   const memW = L - 0.1
   const membrane = shade(new THREE.Mesh(new THREE.BoxGeometry(memW, H[1], D - 0.1), mats.membrane)); membrane.position.y = H[1] / 2; G[1].add(membrane)
@@ -75,19 +78,30 @@ export function buildFloor(stage: Stage, initialMode: 'layers' | 'install'): Flo
   const zs = Array.from({ length: 7 }, (_, j) => -1.8 + j * 0.6)
   const padPos: THREE.Vector3[] = []
   xs.forEach((x) => zs.forEach((z) => padPos.push(new THREE.Vector3(x, H[2] / 2, z))))
-  const pads = shade(new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.105, H[2], 28), mats.pads, padPos.length)); G[2].add(pads)
+  const pads = shade(new THREE.InstancedMesh(new THREE.BoxGeometry(.22, H[2], .22), mats.pads, padPos.length)); G[2].add(pads)
   const dummy = new THREE.Object3D()
   const setPad = (i: number, dy: number, s: number) => { dummy.position.set(padPos[i].x, padPos[i].y + dy, padPos[i].z); dummy.scale.setScalar(s); dummy.updateMatrix(); pads.setMatrixAt(i, dummy.matrix) }
   padPos.forEach((_, i) => setPad(i, 0, 1))
   // 3 battens
-  const battens = zs.map((z) => { const m = shade(new THREE.Mesh(new RoundedBoxGeometry(L - 0.2, H[3], 0.1, 2, 0.008), mats.battens)); m.position.set(0, H[3] / 2, z); G[3].add(m); return m })
+  const pinMat=new THREE.MeshStandardMaterial({color:0xd0d5da,metalness:.9,roughness:.3})
+  const battens = zs.map((z) => { const m = shade(new THREE.Mesh(new RoundedBoxGeometry(L - 0.2, H[3], 0.22, 2, 0.008), mats.battens)); m.position.set(0, H[3] / 2, z); G[3].add(m)
+    xs.forEach(x=>{const pin=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.14,8),pinMat);pin.position.set(x,0,0);m.add(pin)})
+    return m })
   // 4 plywood
-  const panels = [-1, 1].map((s) => { const m = shade(new THREE.Mesh(new RoundedBoxGeometry(3.12, H[4], D - 0.2, 2, 0.01), mats.plywood)); m.position.set(s * 1.58, H[4] / 2, 0); G[4].add(m); return m })
+  const panels = Array.from({length:15},(_,i)=>{
+    // Planks cross the runners, with an exposed tongue and angled cleat at each fixing.
+    const m=shade(new THREE.Mesh(new THREE.BoxGeometry(.406,H[4],D-.36),mats.boards[i%4]))
+    m.position.set(-2.94+i*.42,H[4]/2,0);G[4].add(m)
+    const tongue=new THREE.Mesh(new THREE.BoxGeometry(.028,.023,D-.36),mats.boards[i%4]);tongue.position.set(.215,0,0);m.add(tongue)
+    zs.forEach(z=>{const nail=new THREE.Mesh(new THREE.CylinderGeometry(.009,.009,.1,6),pinMat);nail.position.set(.2,-.005,z);nail.rotation.z=-Math.PI/4;m.add(nail)})
+    return m
+  })
   // 5 boards
-  const nb = 15
+  const nb = 1
   const boards = Array.from({ length: nb }, (_, i) => {
-    const m = shade(new THREE.Mesh(new RoundedBoxGeometry(L - 0.1, H[5], 0.268, 2, 0.006), mats.boards[i % 4]))
-    m.position.set(0, H[5] / 2, -1.96 + i * 0.28); G[5].add(m); return m
+    const coat=new THREE.MeshPhysicalMaterial({color:0xf2c879,transparent:true,opacity:.32,roughness:.28,clearcoat:1,depthWrite:false})
+    const m = new THREE.Mesh(new THREE.BoxGeometry(L-.1,H[5],D-.36),coat)
+    m.position.set(0, H[5] / 2, 0); G[5].add(m); return m
   })
   // 6 court markings (badminton court, simplified)
   const lines: THREE.Mesh[] = []
@@ -97,13 +111,10 @@ export function buildFloor(stage: Stage, initialMode: 'layers' | 'install'): Flo
     const m = new THREE.Mesh(geo, mats.lines); m.receiveShadow = true
     m.position.set(x1, 0.003, z1); m.rotation.y = -Math.atan2(z2 - z1, x2 - x1); G[6].add(m); lines.push(m)
   }
-  const cx = 2.8, cz = 1.27
-  addLine(-cx, -cz, cx, -cz); addLine(cx, -cz, cx, cz); addLine(cx, cz, -cx, cz); addLine(-cx, cz, -cx, -cz)
-  addLine(-cx, -cz + 0.19, cx, -cz + 0.19); addLine(-cx, cz - 0.19, cx, cz - 0.19)
-  addLine(0, -cz, 0, cz)
-  ;[-0.83, 0.83].forEach((x) => addLine(x, -cz, x, cz))
-  ;[-1, 1].forEach((s) => addLine(s * 0.83, 0, s * cx, 0))
-  ;[-1, 1].forEach((s) => addLine(s * (cx - 0.32), -cz, s * (cx - 0.32), cz))
+  void addLine
+  const antiSkid=new THREE.MeshPhysicalMaterial({color:0xe7f1ec,transparent:true,opacity:.24,roughness:.65,clearcoat:.35,depthWrite:false})
+  const topcoat=new THREE.Mesh(new THREE.BoxGeometry(L-.1,H[6],D-.36),antiSkid)
+  topcoat.position.y=H[6]/2;G[6].add(topcoat);lines.push(topcoat)
 
   const roll0 = roll
   const gap = 0.7
@@ -175,7 +186,7 @@ export function buildFloor(stage: Stage, initialMode: 'layers' | 'install'): Flo
     battens.forEach((m, j) => { const q = seg(s3, (j / 7) * 0.6, (j / 7) * 0.6 + 0.4); m.visible = q > 0; m.position.z = zs[j] + (1 - easeOut(q)) * 3.4 })
     const s4 = seg(t, 0.48, 0.62)
     G[4].visible = s4 > 0
-    panels.forEach((m, k) => { const q = seg(s4, k * 0.45, k * 0.45 + 0.55); m.visible = q > 0; m.position.y = H[4] / 2 + (1 - easeOut(q)) * 1.7; m.rotation.z = (1 - q) * (k ? 0.1 : -0.1) })
+    panels.forEach((m, k) => { const q = seg(s4, k/(panels.length+2),(k+3)/(panels.length+2)); m.visible = q > 0; m.position.y = H[4] / 2 + (1 - easeOut(q)) * 1.1; m.rotation.z = (1 - q) * .05 })
     const s5 = seg(t, 0.62, 0.88)
     G[5].visible = s5 > 0
     boards.forEach((m, i) => { const q = seg(s5, (i / nb) * 0.78, (i / nb) * 0.78 + 0.22); m.visible = q > 0; m.position.y = H[5] / 2 + (1 - easeOut(q)) * 1.1; m.rotation.z = (1 - q) * (i % 2 ? 0.06 : -0.06) })
@@ -187,7 +198,7 @@ export function buildFloor(stage: Stage, initialMode: 'layers' | 'install'): Flo
     applyFall()
   }
 
-  const all: THREE.MeshStandardMaterial[][] = [[mats.slab], [mats.membrane], [mats.pads], [mats.battens], [mats.plywood], mats.boards, [mats.lines]]
+  const all: THREE.MeshStandardMaterial[][] = [[mats.slab], [mats.membrane], [mats.pads], [mats.battens], mats.boards, boards.map(m=>m.material as THREE.MeshStandardMaterial), [antiSkid]]
   // Hovering a layer in the list paints it dark red and glossy; leaving restores its own finish.
   const saved = new Map<THREE.MeshStandardMaterial, { color: THREE.Color; rough: number; coat?: number; coatRough?: number; metal: number }>()
   const restore = () => {
