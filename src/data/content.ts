@@ -99,10 +99,10 @@ export const GALLERY = [
 
 export const VIDEOS = [
   { id: 'U71SKGrzVmo', title: 'Project showcase', by: 'India Sports Infra' },
+  { id: 'U74EYoUzCJc', title: 'Sports infrastructure showcase', by: 'India Sports Infra' },
   { id: 'DNBAU1VIOT8', title: 'Wooden flooring testimonial', by: 'TT Sports Academy' },
   { id: 'CTsATYJz7yE', title: 'Narendra Varma Raju', by: 'Gayathri Sports Arena' },
   { id: '31yrUbdA_sM', title: 'Vidya Balan', by: 'Client testimonial' },
-  { id: '41PBi6qvgNk', title: 'Academy walkthrough', by: 'TT Sports Academy' },
 ]
 
 export const TESTIMONIALS = [
