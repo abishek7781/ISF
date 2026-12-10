@@ -99,9 +99,9 @@ export const GALLERY = [
 
 export const VIDEOS = [
   { id: 'U71SKGrzVmo', title: 'Project showcase', by: 'India Sports Infra' },
-  { id: 'U74EYoUzCJc', title: 'TNBA VP Appreciation', by: 'India Sports Infra (ISI)' },
-  { id: 'AWNZknvuUhI', title: 'Kolathur Court Inauguration', by: 'India Sports Infra (ISI)' },
   { id: '31yrUbdA_sM', title: 'Vidya Balan', by: 'Client testimonial' },
+  { id: 'AWNZknvuUhI', title: 'M.K. Stalin Court Inauguration – Kolathur', by: 'India Sports Infra (ISI)' },
+  { id: 'U74EYoUzCJc', title: 'TNBA VP Appreciation', by: 'India Sports Infra (ISI)' },
   { id: '5zh6Ud7Th34', title: 'PV Sindhu Visits Atlanta Courts', by: 'India Sports Infra (ISI)' },
   { id: 'CTsATYJz7yE', title: 'Narendra Varma Raju', by: 'Gayathri Sports Arena' },
   { id: 'cntveD0SqNA', title: 'Manendra MD Interview', by: 'India Sports Infra (ISI)' },
