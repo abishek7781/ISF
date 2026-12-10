@@ -100,7 +100,7 @@ export const GALLERY = [
 export const VIDEOS = [
   { id: 'U71SKGrzVmo', title: 'Project showcase', by: 'India Sports Infra' },
   { id: 'U74EYoUzCJc', title: 'Sports infrastructure showcase', by: 'India Sports Infra' },
-  { id: 'AWNZknvuUhI', title: 'Wooden flooring testimonial', by: 'India Sports Infra' },
+  { id: 'AWNZknvuUhI', title: 'Kolathur Badminton Court Inaugurated by M K Stalin sir, the Honorable Chief Minister of Tamil Nadu', by: 'India Sports Infra (ISI)' },
   { id: 'CTsATYJz7yE', title: 'Narendra Varma Raju', by: 'Gayathri Sports Arena' },
   { id: '31yrUbdA_sM', title: 'Vidya Balan', by: 'Client testimonial' },
 ]
