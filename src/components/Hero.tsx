@@ -37,7 +37,7 @@ export default function Hero() {
     <section id="home" className="hero">
       <div className="hero-media" aria-hidden="true">
         <picture>
-          <source media="(max-width: 680px)" srcSet={`${A('backgrounds/badminton-hero-480.webp')} 480w, ${A('backgrounds/badminton-hero-640.webp')} 640w`} sizes="100vw" />
+          <source media="(max-width: 680px)" srcSet={A('backgrounds/badminton-hero-320.webp')} />
           <img src={A('backgrounds/badminton-hero-1100.webp')} srcSet={`${A('backgrounds/badminton-hero-640.webp')} 640w, ${A('backgrounds/badminton-hero-1100.webp')} 1100w, ${A('backgrounds/badminton-hero.webp')} 1536w`} sizes="100vw" width="1536" height="1024" alt="" decoding="async" fetchPriority="high" />
         </picture>
         {video && media && <iframe title="ISF showreel" tabIndex={-1} className={playing ? 'on' : ''}

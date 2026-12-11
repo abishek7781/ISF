@@ -1,6 +1,7 @@
 import { COOKIE_STR } from './langs/cookie'
 import { FOUNDER_STR } from './langs/founder'
 import { CERTIFICATION_STR } from './langs/certification'
+import { COVERAGE } from './langs/coverage'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
 export type Lang = 'en' | 'zh' | 'th' | 'hi' | 'ta' | 'te' | 'ml' | 'ms'
@@ -18,13 +19,13 @@ export const LANGS: { code: Lang; short: string; name: string; flag: string }[] 
 // Dictionaries are keyed by the English text. Anything not listed falls back to English.
 /** Dictionaries are keyed by the English text and loaded on demand, so a visitor only downloads the language they use. */
 const LOADERS: Record<Exclude<Lang, 'en'>, () => Promise<Record<string, string>>> = {
-  zh: () => import('./langs/zh').then((m) => ({ ...m.ZH, ...COOKIE_STR.zh, ...FOUNDER_STR.zh, ...CERTIFICATION_STR.zh })),
-  th: () => import('./langs/th').then((m) => ({ ...m.TH, ...COOKIE_STR.th, ...FOUNDER_STR.th, ...CERTIFICATION_STR.th })),
-  hi: () => import('./langs/hi').then((m) => ({ ...m.HI, ...COOKIE_STR.hi, ...FOUNDER_STR.hi, ...CERTIFICATION_STR.hi })),
-  ta: () => import('./langs/ta').then((m) => ({ ...m.TA, ...COOKIE_STR.ta, ...FOUNDER_STR.ta, ...CERTIFICATION_STR.ta })),
-  te: () => import('./langs/te').then((m) => ({ ...m.TE, ...COOKIE_STR.te, ...FOUNDER_STR.te, ...CERTIFICATION_STR.te })),
-  ml: () => import('./langs/ml').then((m) => ({ ...m.ML, ...COOKIE_STR.ml, ...FOUNDER_STR.ml, ...CERTIFICATION_STR.ml })),
-  ms: () => import('./langs/ms').then((m) => ({ ...m.MS, ...COOKIE_STR.ms, ...FOUNDER_STR.ms, ...CERTIFICATION_STR.ms })),
+  zh: () => import('./langs/zh').then((m) => ({ ...m.ZH, ...COVERAGE.zh, ...COOKIE_STR.zh, ...FOUNDER_STR.zh, ...CERTIFICATION_STR.zh })),
+  th: () => import('./langs/th').then((m) => ({ ...m.TH, ...COVERAGE.th, ...COOKIE_STR.th, ...FOUNDER_STR.th, ...CERTIFICATION_STR.th })),
+  hi: () => import('./langs/hi').then((m) => ({ ...m.HI, ...COVERAGE.hi, ...COOKIE_STR.hi, ...FOUNDER_STR.hi, ...CERTIFICATION_STR.hi })),
+  ta: () => import('./langs/ta').then((m) => ({ ...m.TA, ...COVERAGE.ta, ...COOKIE_STR.ta, ...FOUNDER_STR.ta, ...CERTIFICATION_STR.ta })),
+  te: () => import('./langs/te').then((m) => ({ ...m.TE, ...COVERAGE.te, ...COOKIE_STR.te, ...FOUNDER_STR.te, ...CERTIFICATION_STR.te })),
+  ml: () => import('./langs/ml').then((m) => ({ ...m.ML, ...COVERAGE.ml, ...COOKIE_STR.ml, ...FOUNDER_STR.ml, ...CERTIFICATION_STR.ml })),
+  ms: () => import('./langs/ms').then((m) => ({ ...m.MS, ...COVERAGE.ms, ...COOKIE_STR.ms, ...FOUNDER_STR.ms, ...CERTIFICATION_STR.ms })),
 }
 // Indian-script fonts are fetched only for visitors who pick that language.
 const INDIC_FONT: Partial<Record<Lang, string>> = { hi: 'Devanagari', ta: 'Tamil', te: 'Telugu', ml: 'Malayalam' }
